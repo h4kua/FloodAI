@@ -202,6 +202,12 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   (`fetch_news_flood_days.py --start 2026-11 --end <month> --out data/processed/news_flood_reports_2026.csv`). 5-17 Nov 2026:
   no flood reported; Waspada on 7 days (learned) and 7 (rules), not the same days. Re-run monthly through the season.
 
+- Low ground from DEMNAS (2026-11-30, `scripts/build_low_ground.py`, `artifacts/reports/low_ground.md`): simplified HAND (height
+  above the nearest OSM river/canal), raw elevation and local hollows (TPI 0.3-2 km) checked against BPBD's 154 flood-prone
+  points and kelurahan flood days 2013-2025. Points sit at the 0.43-0.51 mean percentile (0.5 = random) and every measure
+  ranks kelurahan the wrong way (Spearman -0.13 to -0.39): DEMNAS carries buildings in the city, the low north is pumped
+  polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
+
 ## Resolved
 - 2026-11-30: false "Bahaya!" again (six one-snapshot flashes on 30 Nov, also 27-28 Nov) and the map showed no flood-prone area.
   Cause: rule L1.6 (rapid rise) fired on P.A. Jembatan Merah 1, a gate-operated post that jumps 33-38 cm in one 15-minute step
