@@ -4,7 +4,7 @@ import {
   postClass, byPostSeverity, cleanStationName,
 } from "../../lib/dashboardHelpers";
 
-const GAUGE_LEVELS = [["s1", "SIAGA_1"], ["s2", "SIAGA_2"], ["wsp", "WASPADA"], ["ok", "NORMAL"]];
+const GAUGE_LEVELS = [["s1", "SIAGA_1"], ["s2", "SIAGA_2"], ["wsp", "SIAGA_3"], ["ok", "NORMAL"]];
 
 /* ── Post gauge — every monitoring post as one coloured segment ───────────
    Worst first, so the eye lands on trouble; the legend gives exact counts.
@@ -80,10 +80,10 @@ export default function DecisionHero({ riskData, siaga1Count = 0, siaga2Count = 
   const snapshotFetchedAt = riskData?.snapshotFetchedAt;
 
   const cfgMap = {
-    aman:    { label: isId ? "Aman"    : "Safe" },
-    waspada: { label: isId ? "Waspada" : "Watch" },
-    siaga:   { label: isId ? "Siaga"   : "Alert" },
-    bahaya:  { label: isId ? "Bahaya!" : "Danger!" },
+    aman:    { label: isId ? "Rendah"        : "Low" },
+    waspada: { label: isId ? "Sedang"        : "Medium" },
+    siaga:   { label: isId ? "Tinggi"        : "High" },
+    bahaya:  { label: isId ? "Sangat tinggi" : "Very high" },
     unknown: { label: isId ? "Belum diketahui" : "Unknown" },
   };
   const dynamicDesc = buildStatusDesc(riskData, isId);
@@ -125,7 +125,7 @@ export default function DecisionHero({ riskData, siaga1Count = 0, siaga2Count = 
         <div className="decision-hero-eyebrow">
           {isStale
             ? (isId ? "Status terakhir yang diketahui" : "Last known status")
-            : (isId ? "Status Jakarta saat ini" : "Jakarta right now")}
+            : (isId ? "Peluang banjir Jakarta saat ini" : "Chance of flooding in Jakarta now")}
           {snapTimeStr && (
             <span className="decision-hero-time">
               {isId ? `data pukul ${snapTimeStr}` : `data from ${snapTimeStr}`}
@@ -137,7 +137,7 @@ export default function DecisionHero({ riskData, siaga1Count = 0, siaga2Count = 
         </div>
         {!isStale && LEVEL_IDX[level] != null && (
           <ol className="level-scale" aria-label={isId ? `Tingkat ${LEVEL_IDX[level] + 1} dari 4` : `Level ${LEVEL_IDX[level] + 1} of 4`}>
-            {(isId ? ["Aman", "Waspada", "Siaga", "Bahaya"] : ["Safe", "Watch", "Alert", "Danger"]).map((n, i) => (
+            {(isId ? ["Rendah", "Sedang", "Tinggi", "Sangat tinggi"] : ["Low", "Medium", "High", "Very high"]).map((n, i) => (
               <li key={n} className={`${i <= LEVEL_IDX[level] ? "on" : ""}${i === LEVEL_IDX[level] ? " cur" : ""}`}
                   aria-current={i === LEVEL_IDX[level] ? "true" : undefined}>{n}</li>
             ))}

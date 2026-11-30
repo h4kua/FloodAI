@@ -23,7 +23,7 @@ logger = logging.getLogger("flood.telegram")
 STATE_ID = "notify:telegram"
 SITE_URL = "https://deflood.vercel.app"
 LEVEL_RANK = {"UNKNOWN": -1, "SAFE": 0, "PRE_ALERT": 1, "WARNING": 2, "DANGER": 3}
-LEVEL_ID = {"SAFE": "Aman", "PRE_ALERT": "Waspada", "WARNING": "Siaga", "DANGER": "Bahaya", "UNKNOWN": "Tidak diketahui"}
+LEVEL_ID = {"SAFE": "Rendah", "PRE_ALERT": "Sedang", "WARNING": "Tinggi", "DANGER": "Sangat tinggi", "UNKNOWN": "Tidak diketahui"}
 
 
 def configured() -> bool:
@@ -42,10 +42,10 @@ def decide_message(level: str, last_level: str | None, interpretation: str, min_
         return None  # missing data is not news for residents; the site says so itself
     if rank >= floor and rank > last:
         icon = "🔴" if level == "DANGER" else "🟠"
-        return (f"{icon} deFlood.ai · Status banjir Jakarta naik ke {LEVEL_ID[level].upper()}\n\n"
+        return (f"{icon} deFlood.ai · Peluang banjir Jakarta naik ke {LEVEL_ID[level].upper()}\n\n"
                 f"{interpretation}\n\nCek daerahmu dan rute aman: {SITE_URL}")
     if last >= floor and rank < floor:
-        return (f"🟢 deFlood.ai · Status banjir Jakarta turun ke {LEVEL_ID.get(level, level)}\n\n"
+        return (f"🟢 deFlood.ai · Peluang banjir Jakarta turun ke {LEVEL_ID.get(level, level)}\n\n"
                 f"{interpretation}\n\n{SITE_URL}")
     return None
 

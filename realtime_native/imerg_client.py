@@ -119,9 +119,11 @@ def parse_subset(text: str, cells: list[str], lon0: int, lat0: int) -> dict[str,
 
 
 def fetch_recent(cells: list[str], start: pd.Timestamp, end: pd.Timestamp, *, token: str | None = None,
-                 cache: dict | None = None, timeout: float = 60.0, workers: int = 4) -> dict[str, pd.Series]:
+                 cache: dict | None = None, timeout: float = 60.0, workers: int = 4,
+                 only: set | None = None) -> dict[str, pd.Series]:
     """Half-hourly rate per cell from the GES DISC Early files whose half-hour starts in [start, end)
-    (UTC). ``cache`` ({half-hour: {cell: rate}}) keeps files already read; Early files do not change."""
+    (UTC). ``cache`` ({half-hour: {cell: rate}}) keeps files already read; Early files do not change.
+    ``only`` (UTC half-hour stamps) limits the reads to those half-hours, e.g. holes in Giovanni's series."""
     token = _token(token)
     cache = {} if cache is None else cache
     start, end = pd.Timestamp(start), pd.Timestamp(end)
@@ -134,7 +136,7 @@ def fetch_recent(cells: list[str], start: pd.Timestamp, end: pd.Timestamp, *, to
     wanted = {}
     for day in pd.date_range(start.floor("D"), end.floor("D"), freq="D"):
         for ts, name in list_early_files(day, token, timeout).items():
-            if start <= ts < end and ts not in cache:
+            if start <= ts < end and ts not in cache and (only is None or ts in only):
                 wanted[ts] = name
 
     def one(item):

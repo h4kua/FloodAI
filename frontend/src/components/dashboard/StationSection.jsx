@@ -25,7 +25,7 @@ function StationRow({ s }) {
       </div>
       <div className="station-bar"><i style={{ width: `${Math.min(pct, 100)}%`, background: color }} /></div>
       <span className="station-pct" style={{ color }}>{pct}%</span>
-      <RiskBadge level={postRiskLevel(s)} />
+      <RiskBadge level={postRiskLevel(s)} post />
     </li>
   );
 }

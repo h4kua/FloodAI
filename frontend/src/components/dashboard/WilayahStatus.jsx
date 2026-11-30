@@ -35,7 +35,7 @@ export default function WilayahStatus({ riskData }) {
             <span className="wilayah-status-name">{wilayahLabel(g.key, isId)}</span>
             {g.worst ? (
               <>
-                <RiskBadge level={postRiskLevel(g.worst)} />
+                <RiskBadge level={postRiskLevel(g.worst)} post />
                 <small>{isId ? `${g.stations.length} pos pantau` : `${g.stations.length} post${g.stations.length > 1 ? "s" : ""}`}</small>
               </>
             ) : (

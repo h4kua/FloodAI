@@ -111,11 +111,11 @@ def test_endpoints(monkeypatch):
 
 def test_telegram_message_rules():
     msg = telegram_alerts.decide_message
-    assert "naik ke SIAGA" in msg("WARNING", "PRE_ALERT", "x", "WARNING")
-    assert "naik ke BAHAYA" in msg("DANGER", "WARNING", "x", "WARNING")
+    assert "naik ke TINGGI" in msg("WARNING", "PRE_ALERT", "x", "WARNING")
+    assert "naik ke SANGAT TINGGI" in msg("DANGER", "WARNING", "x", "WARNING")
     assert msg("PRE_ALERT", "SAFE", "x", "WARNING") is None  # below the announced level
     assert msg("WARNING", "WARNING", "x", "WARNING") is None  # no change
-    assert "turun ke Waspada" in msg("PRE_ALERT", "DANGER", "x", "WARNING")
+    assert "turun ke Sedang" in msg("PRE_ALERT", "DANGER", "x", "WARNING")
     assert msg("UNKNOWN", "SAFE", "x", "WARNING") is None
 
 

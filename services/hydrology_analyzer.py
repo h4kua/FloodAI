@@ -76,11 +76,22 @@ def status_siaga_level(siaga_level: str, station_name: str) -> str:
 _NEAR_THRESHOLD_MARGIN = 0.10   # within 10% of next siaga level value
 _MIN_REAL_THRESHOLD_CM = 1.0    # smaller thresholds are DSDA placeholders
 _RAPID_DELTA_THRESHOLD = 0.10   # normalised ratio delta for rapid escalation
-# A rapid rise only counts on a post that is itself at Siaga 3 or higher (same bar as domain.decision's
-# _HYDRO_RAPID_SEVERITY): 25 Nov 2026 Bendung Katulampa went 10.6 -> 33.6 cm (0.115 of its Siaga 1), a trivial
+# A rapid rise only counts on a post that is itself high (Siaga 2+ since 30 Nov 2026; domain.decision's
+# _HYDRO_RAPID_SEVERITY still checks the overall severity): 25 Nov 2026 Bendung Katulampa went 10.6 -> 33.6 cm (0.115 of its Siaga 1), a trivial
 # change at a near-empty weir, and the rule paired it with a different, chronically high post (Cengkareng
 # Drain) to declare Bahaya at 31 % chance with no rain.
-_RAPID_MIN_POST_SEVERITY = 0.50
+# Raised to Siaga 2 on 30 Nov 2026: a Siaga 3 post rising fast set Bahaya six times that morning, each for one
+# 15-minute snapshot, with no rain and the daily chance at 8 %.
+_RAPID_MIN_POST_SEVERITY = 0.75
+# Gate-operated posts jump when their gates are worked, not because a flood is coming: P.A. Jembatan Merah 1
+# rose 33-38 cm in one 15-minute step a dozen times on 28-30 Nov 2026 (0.13-0.16 of its Siaga 1), and the
+# archive has it, Istiqlal and Hek at Siaga 3+ on 58-94 % of days. They never count as a rapid rise.
+_GATE_POSTS = ("jembatan merah", "istiqlal", "hek kramat jati")
+
+
+def is_gate_post(station_name: str | None) -> bool:
+    name = (station_name or "").lower()
+    return any(fragment in name for fragment in _GATE_POSTS)
 
 
 def _safe_float(v, default: float = 0.0) -> float:
@@ -337,6 +348,7 @@ def analyze_hydrology(
             a.station_name for a in assessments
             if (station_deltas.get(a.station_name) or 0.0) > _RAPID_DELTA_THRESHOLD
             and a.status_severity >= _RAPID_MIN_POST_SEVERITY
+            and not is_gate_post(a.station_name)
         ]
         rapid = bool(rapid_posts)
         rapid_name = ", ".join(rapid_posts[:2])

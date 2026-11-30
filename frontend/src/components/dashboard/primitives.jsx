@@ -6,13 +6,15 @@
 import { useT } from "../../lib/appContext";
 import { riskClass } from "../../lib/dashboardHelpers";
 
-export function RiskBadge({ level }) {
+/** `post`: the badge of a river post, whose third band is DSDA's "Siaga 3" (the city scale calls it Sedang). */
+export function RiskBadge({ level, post = false }) {
   const t = useT();
   const cls = riskClass(level);
+  const key = post && level === "WASPADA" ? "SIAGA_3" : level;
   return (
     <span className={`risk-badge badge-${cls}`}>
       <span style={{ width: 5, height: 5, borderRadius: "50%", background: "currentColor", display: "inline-block" }} />
-      {t(`risk.${level}`) || level.replace("_", " ")}
+      {t(`risk.${key}`) || level.replace("_", " ")}
     </span>
   );
 }

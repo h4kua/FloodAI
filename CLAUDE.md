@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (683, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (37: flood roads, shelter ranking,
+- Tests: `tests/` (685, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (37: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
@@ -203,6 +203,17 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   no flood reported; Waspada on 7 days (learned) and 7 (rules), not the same days. Re-run monthly through the season.
 
 ## Resolved
+- 2026-11-30: false "Bahaya!" again (six one-snapshot flashes on 30 Nov, also 27-28 Nov) and the map showed no flood-prone area.
+  Cause: rule L1.6 (rapid rise) fired on P.A. Jembatan Merah 1, a gate-operated post that jumps 33-38 cm in one 15-minute step
+  whenever its gate is worked (a dozen times on 28-30 Nov, 0.13-0.16 of its Siaga 1) and then sits at Siaga 3. Now the rapid
+  rise needs a post at Siaga 2+ (`_RAPID_MIN_POST_SEVERITY` 0.75) and never counts gate posts (`_GATE_POSTS`: Jembatan Merah,
+  Istiqlal, Hek Kramat Jati; `services/hydrology_analyzer.is_gate_post`). Also, since 29 Nov the daily model had served nothing
+  ("IMERG Early has no complete day in the last three"): Giovanni's own series lacked 14 half-hours on 24-27 Nov, which voided
+  26 Nov and so every lag's 7-day window, and the GES DISC files were only read AFTER Giovanni's last value. `_with_recent_files`
+  now also reads the half-hours missing inside the last `GAP_DAYS` (11) days (`imerg_client.fetch_recent(..., only=holes)`).
+  City status renamed for residents to a flood chance: Aman/Waspada/Siaga/Bahaya -> Rendah/Sedang/Tinggi/Sangat tinggi
+  (Low/Medium/High/Very high); backend enums unchanged. River posts keep DSDA's own bands (Siaga 1/2/3, Normal): the post
+  gauge, legend and post badges say "Siaga 3" (`RiskBadge post`), not the city word. Telegram messages use the new words.
 - 2026-11-25 (night): Riwayat had a gap (the day tiles auto-filled 13 columns, so the 14th sat alone on a second row, and on a wide
   screen the detail used half the width). The calendar is now a real Monday-first week grid (7 columns, weekday header, leading
   blanks) beside the picked day on desktop (>= 900 px), stacked on a phone; under 600 px a tile shows the level's first letter, under

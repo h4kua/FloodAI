@@ -16,8 +16,8 @@ const TELEGRAM_URL = (import.meta.env.VITE_TELEGRAM_URL ?? "").trim();
 const LEVELS = ["SAFE", "PRE_ALERT", "WARNING", "DANGER"];
 const RANK = { SAFE: 0, PRE_ALERT: 1, WARNING: 2, DANGER: 3 };
 const NAMES = {
-  id: { SAFE: "Aman", PRE_ALERT: "Waspada", WARNING: "Siaga", DANGER: "Bahaya" },
-  en: { SAFE: "Safe", PRE_ALERT: "Watch", WARNING: "Alert", DANGER: "Danger" },
+  id: { SAFE: "Rendah", PRE_ALERT: "Sedang", WARNING: "Tinggi", DANGER: "Sangat tinggi" },
+  en: { SAFE: "Low", PRE_ALERT: "Medium", WARNING: "High", DANGER: "Very high" },
 };
 // The learned layer's chance at which it raises each level; a level above what the chance reached was set by a
 // safety rule (a post at Siaga 1, water rising fast on a high post, or a BMKG warning).
@@ -28,12 +28,12 @@ const BAND_NAME = ["Normal", "Siaga 3", "Siaga 2", "Siaga 1"];
 // Days whose recorded status is known to be wrong, with the reason: shown under the day instead of rewriting the log.
 const KNOWN_ISSUES = {
   "2026-11-24": {
-    id: "Sebagian besar Bahaya hari ini adalah galat sistem (kenaikan kecil di Katulampa terbaca sebagai banjir kiriman). Sudah diperbaiki 25 Nov.",
-    en: "Most of this Danger was a system error (a small rise at Katulampa read as an upstream surge). Fixed 25 Nov.",
+    id: "Sebagian besar status Sangat tinggi hari ini adalah galat sistem (kenaikan kecil di Katulampa terbaca sebagai banjir kiriman). Sudah diperbaiki 25 Nov.",
+    en: "Most of this Very high status was a system error (a small rise at Katulampa read as an upstream surge). Fixed 25 Nov.",
   },
   "2026-11-25": {
-    id: "Bahaya sampai 09.35 WIB adalah galat yang sama, sudah diperbaiki. Setelah itu Waspada.",
-    en: "Danger until 09:35 WIB was the same error, now fixed. Watch after that.",
+    id: "Sangat tinggi sampai 09.35 WIB adalah galat yang sama, sudah diperbaiki. Setelah itu Sedang.",
+    en: "Very high until 09:35 WIB was the same error, now fixed. Medium after that.",
   },
 };
 
@@ -143,8 +143,8 @@ export default function History() {
   const summary = !logged
     ? (isId ? "Belum ada data untuk rentang ini." : "No data for this range yet.")
     : isId
-      ? `${dayCounts.SAFE} dari ${logged} hari Aman sepanjang hari.${hot ? ` Siaga atau Bahaya: ${hot} hari.` : ""}`
-      : `${dayCounts.SAFE} of ${logged} days stayed Safe all day.${hot ? ` Alert or Danger: ${hot} days.` : ""}`;
+      ? `${dayCounts.SAFE} dari ${logged} hari peluangnya Rendah sepanjang hari.${hot ? ` Tinggi atau sangat tinggi: ${hot} hari.` : ""}`
+      : `${dayCounts.SAFE} of ${logged} days stayed Low all day.${hot ? ` High or very high: ${hot} days.` : ""}`;
 
   const rainDays = data?.rain?.days ?? [];
   const postRows = useMemo(() => {
@@ -247,8 +247,8 @@ export default function History() {
                     {sel.top === "SAFE"
                       ? (isId ? " sepanjang hari." : " all day.")
                       : isId
-                        ? ` · di atas Aman ${hoursText(sel.aboveHours, true)} jam (${formatWibAt(sel.from, true, { date: false })}–${formatWibAt(sel.to, true, { date: false })} WIB)`
-                        : ` · above Safe ${hoursText(sel.aboveHours, false)} h (${formatWibAt(sel.from, false, { date: false })}–${formatWibAt(sel.to, false, { date: false })} WIB)`}
+                        ? ` · di atas Rendah ${hoursText(sel.aboveHours, true)} jam (${formatWibAt(sel.from, true, { date: false })}–${formatWibAt(sel.to, true, { date: false })} WIB)`
+                        : ` · above Low ${hoursText(sel.aboveHours, false)} h (${formatWibAt(sel.from, false, { date: false })}–${formatWibAt(sel.to, false, { date: false })} WIB)`}
                   </p>
                   {sel.top !== "SAFE" && (
                     <p className="hist-muted">
@@ -352,7 +352,7 @@ export default function History() {
             <aside className="hist-telegram">
               <div>
                 <h2>{isId ? "Peringatan di Telegram" : "Alerts on Telegram"}</h2>
-                <p>{isId ? "Pesan saat status naik ke Siaga atau Bahaya, dan saat turun lagi." : "A message when the status rises to Alert or Danger, and when it falls."}</p>
+                <p>{isId ? "Pesan saat peluang banjir naik ke Tinggi atau Sangat tinggi, dan saat turun lagi." : "A message when the chance rises to High or Very high, and when it falls."}</p>
               </div>
               <a className="btn btn-ghost" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
                 {isId ? "Buka Telegram" : "Open Telegram"}

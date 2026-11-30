@@ -40,6 +40,7 @@ BUNDLE_DIR = Path(__file__).resolve().parents[1] / "models" / "daily_bundle"
 RAIN_DAYS = 35            # the API's 0.85 daily decay leaves < 1 % after 30 days
 RAIN_TTL = timedelta(minutes=25)  # new Early files every 30 min; refresh() runs every 30 min
 FILE_DAYS = 3             # never read more than this many days of files (Giovanni covers the rest)
+GAP_DAYS = 11             # holes in Giovanni's series this far back are filled from the files (lag 3 + 7-day sum)
 WIB = timezone(timedelta(hours=7))
 LEVELS = (("danger", "DANGER"), ("warning", "WARNING"), ("pre_alert", "PRE_ALERT"))
 
@@ -128,7 +129,31 @@ def _with_recent_files(rates: dict, cells: list[str], start_utc: pd.Timestamp, e
     except ImergUnavailable as exc:
         logger.warning("daily_model recent IMERG files unavailable: %s", exc)
         return rates
-    return {c: rates[c].combine_first(recent[c]) if not recent[c].empty else rates[c] for c in cells}
+    rates = {c: rates[c].combine_first(recent[c]) if not recent[c].empty else rates[c] for c in cells}
+    # Giovanni's own series has holes now and then (14 half-hours on 24-27 Nov 2026), and one hole of
+    # more than four half-hours voids that WIB day, so every lag's 7-day window failed and the site fell
+    # back to the monthly model for two days. Read just those half-hours from the files.
+    gap_start = max(start_utc, end_utc - pd.Timedelta(days=GAP_DAYS))
+    grid = pd.date_range(gap_start.ceil("30min"), after, freq="30min", inclusive="left")
+    holes = set()
+    for r in rates.values():
+        have = r.dropna().index
+        have = have.tz_localize("UTC") if have.tz is None else have.tz_convert("UTC")
+        holes |= set(grid.difference(have))
+    if not holes:
+        return rates
+    try:
+        filled = fetch_recent(cells, min(holes), max(holes) + pd.Timedelta(minutes=30), cache=_file_cache, only=holes)
+    except ImergUnavailable as exc:
+        logger.warning("daily_model IMERG hole fill unavailable: %s", exc)
+        return rates
+    logger.info("daily_model filled %d IMERG half-hours missing from Giovanni", len(holes))
+    return {c: _utc(rates[c]).combine_first(filled[c]) if not filled[c].empty else rates[c] for c in cells}
+
+
+def _utc(series: pd.Series) -> pd.Series:
+    idx = series.index
+    return series.set_axis(idx.tz_localize("UTC") if idx.tz is None else idx.tz_convert("UTC"))
 
 
 def _strict_days(rate: pd.Series) -> pd.Series:

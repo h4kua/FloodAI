@@ -35,8 +35,8 @@ const STEPS = (id) => [
     key: "status", selector: ".status-hero", icon: Icons.gauge, accent: "var(--s2)",
     title: id ? "Status Jakarta saat ini" : "Jakarta's status now",
     desc: id
-      ? "Satu kata: Aman, Waspada, Siaga, atau Bahaya. Diperbarui tiap 15 menit dari pos pantau air DSDA, cuaca, dan peringatan BMKG. Kotak kecilnya menghitung pos pantau per status."
-      : "One word: Safe, Watch, Alert or Danger. Updated every 15 minutes from DSDA water posts, the weather and BMKG warnings. The small panel counts the posts at each status.",
+      ? "Peluang banjir Jakarta: Rendah, Sedang, Tinggi, atau Sangat tinggi. Diperbarui tiap 15 menit dari pos pantau air DSDA, cuaca, dan peringatan BMKG. Kotak kecilnya menghitung pos pantau per status."
+      : "Jakarta's flood chance: Low, Medium, High or Very high. Updated every 15 minutes from DSDA water posts, the weather and BMKG warnings. The small panel counts the posts at each status.",
   },
   {
     key: "area", selector: ".area-check-form", icon: Icons.map, accent: "var(--cyan)",

@@ -50,10 +50,22 @@ def test_a_small_rise_at_a_near_empty_weir_is_not_a_rapid_escalation():
 
 
 def test_a_high_post_rising_fast_is_still_a_rapid_escalation():
-    posts = [_post("P.A. Manggarai 2", 780, 750, 850, 950), _post("Bendung Katulampa", 33.6, 80, 150, 200)]
+    posts = [_post("P.A. Manggarai 2", 870, 750, 850, 950), _post("Bendung Katulampa", 33.6, 80, 150, 200)]
     result = analyze_hydrology(posts, station_deltas={"P.A. Manggarai 2": 0.12, "Bendung Katulampa": 0.0})
     assert result.rapid_escalation is True
     assert "P.A. Manggarai 2" in result.overall_explanation
+
+
+def test_a_siaga_3_post_rising_fast_is_not_bahaya():
+    # 30 Nov 2026: six one-snapshot Bahaya flashes from a Siaga 3 post rising fast, no rain, daily chance 8 %.
+    posts = [_post("P.A. Manggarai 2", 780, 750, 850, 950)]
+    assert analyze_hydrology(posts, station_deltas={"P.A. Manggarai 2": 0.12}).rapid_escalation is False
+
+
+def test_a_gate_post_jump_is_not_a_rapid_escalation():
+    # P.A. Jembatan Merah 1 rose 119 -> 153.5 cm in one 15-minute step when its gate was worked (0.138 of Siaga 1).
+    posts = [_post("P.A. Jembatan Merah 1", 215, 150, 200, 250)]
+    assert analyze_hydrology(posts, station_deltas={"P.A. Jembatan Merah 1": 0.138}).rapid_escalation is False
 
 
 def test_a_fast_rise_at_a_normal_post_stays_calm_even_if_others_are_high():

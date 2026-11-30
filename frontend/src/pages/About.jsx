@@ -82,7 +82,7 @@ export default function About({ riskContext = {}, onNavigate }) {
   const go = (page) => () => onNavigate?.(page);
 
   const start = [
-    { page: "home", t: id ? "Cek status Jakarta" : "Check Jakarta's status", d: id ? "Aman sampai Bahaya, dan langkahnya." : "Safe to Danger, and what to do." },
+    { page: "home", t: id ? "Cek status Jakarta" : "Check Jakarta's status", d: id ? "Peluang banjir hari ini, dan langkahnya." : "Today's flood chance, and what to do." },
     { page: "alert", t: id ? "Cari rute aman" : "Find a safe route", d: id ? "Jalan yang menghindari area banjir." : "Roads that avoid flooded areas." },
     { page: "history", t: id ? "Lihat riwayat" : "See the history", d: id ? "Status dan hujan hari-hari lalu." : "Status and rain on past days." },
     { page: "reports", t: id ? "Kirim laporan" : "Send a report", d: id ? "Kabarkan air di sekitar Anda." : "Tell others about the water near you." },
@@ -142,8 +142,8 @@ export default function About({ riskContext = {}, onNavigate }) {
                   : "A model estimates each kecamatan's waterlogging chance from recent satellite rain, trained on BPBD records from 2013–2025."}
             </li>
             <li>
-              {id ? "Hasilnya digabung dengan status pos sungai menjadi satu status untuk Jakarta. Pos di Siaga 1 selalu berarti Bahaya."
-                  : "That is combined with the river posts into one status for Jakarta. A post at Siaga 1 always means Danger."}
+              {id ? "Hasilnya digabung dengan status pos sungai menjadi satu status untuk Jakarta. Pos sungai di Siaga 1 selalu berarti peluang Sangat tinggi."
+                  : "That is combined with the river posts into one status for Jakarta. A river post at Siaga 1 always means Very high."}
             </li>
           </ol>
           <p className="doc-aside">
@@ -158,12 +158,12 @@ export default function About({ riskContext = {}, onNavigate }) {
               "Pada hari-hari uji, model memberi peluang lebih tinggi pada hari banjir sekitar 8 dari 10 kali.",
               "Uji Januari–Mei 2026: 6 dari 10 hari banjir tertangkap, sama baiknya dengan aturan sederhana “hujan 7 hari terakhir”. Dua banjir terbesar (29 Jan, 8 Mar) terlewat.",
               "Peluang biasanya kecil (10–40%). Itu peluang genangan di satu kecamatan, bukan banjir besar.",
-              "Di musim hujan, Waspada muncul hampir tiap hari. Itu peringatan ringan.",
+              "Di musim hujan, status Sedang muncul hampir tiap hari. Itu peringatan ringan.",
             ] : [
               "On test days, the model gave flood days a higher chance about 8 times in 10.",
               "Jan–May 2026 test: 6 in 10 flood days caught, as good as the simple rule “rain over the last 7 days”. The two largest floods (29 Jan, 8 Mar) were missed.",
               "Chances are usually small (10–40%). That is the chance of waterlogging in one kecamatan, not a big flood.",
-              "In the rainy season, Watch shows almost daily. It is a light notice.",
+              "In the rainy season, Medium shows almost daily. It is a light notice.",
             ]).map((text) => <li key={text}>{text}</li>)}
           </ul>
         </Doc>
@@ -210,9 +210,9 @@ export default function About({ riskContext = {}, onNavigate }) {
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
               <MetricBar label="AUC-ROC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.786} color="var(--safe)" format={(v) => v.toFixed(3)} />
-              <MetricBar label={id ? "Presisi Siaga" : "Alert precision"} hint={id ? "(aturan lama 73%)" : "(old rules 73%)"} value={0.758} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
-              <MetricBar label={id ? "Banjir tertangkap di Siaga" : "Floods caught at Alert"} hint={id ? "(aturan lama 13%)" : "(old rules 13%)"} value={0.22} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
-              <MetricBar label={id ? "Presisi Bahaya" : "Danger precision"} hint={id ? "(aturan lama 76%)" : "(old rules 76%)"} value={0.842} color="var(--s1)" format={(v) => `${(v * 100).toFixed(0)}%`} />
+              <MetricBar label={id ? "Presisi status Tinggi" : "High precision"} hint={id ? "(aturan lama 73%)" : "(old rules 73%)"} value={0.758} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
+              <MetricBar label={id ? "Banjir tertangkap di Tinggi" : "Floods caught at High"} hint={id ? "(aturan lama 13%)" : "(old rules 13%)"} value={0.22} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
+              <MetricBar label={id ? "Presisi status Sangat tinggi" : "Very high precision"} hint={id ? "(aturan lama 76%)" : "(old rules 76%)"} value={0.842} color="var(--s1)" format={(v) => `${(v * 100).toFixed(0)}%`} />
               <MetricBar label={id ? "Model harian per kecamatan" : "Daily kecamatan model"} hint="(2023–2025)" value={0.836} color="var(--cyan)" format={(v) => v.toFixed(3)} />
               <MetricBar label={id ? "Model harian, uji 2026 (berita)" : "Daily model, 2026 test (news)"} hint={id ? "(hujan 7 hari saja 0,821)" : "(7-day rain alone 0.821)"} value={0.844} color="var(--cyan)" format={(v) => v.toFixed(3)} />
             </div>
@@ -258,11 +258,11 @@ export default function About({ riskContext = {}, onNavigate }) {
               desc={id ? "Hujan satelit beberapa hari terakhir, hujan di hulu, musim, riwayat banjir dan ketinggian tanah → peluang genangan tiap kecamatan hari ini. Diperbarui tiap 30 menit."
                        : "Satellite rain of the last few days, upstream rain, season, flood history and elevation → today's chance of waterlogging in each kecamatan. Updated every 30 minutes."} />
             <Row tag={id ? "Keputusan" : "Decision"} title={id ? "Model keputusan (XGBoost monoton)" : "Decision model (monotone XGBoost)"}
-              desc={id ? "Menggabungkan peluang model harian, status pos sungai sekarang dan kemarin, dan hujan hari ini menjadi peluang untuk Jakarta. Ambang Waspada (20%), Siaga (65%) dan Bahaya (80%) dipelajari dari data. Status pos yang lebih tinggi atau hujan yang lebih deras tidak pernah menurunkan risiko."
-                       : "Combines the daily model's chance, the river posts now and yesterday and today's rain into a chance for Jakarta. The Watch (20%), Alert (65%) and Danger (80%) thresholds are learned from data. A higher post status or heavier rain can never lower the risk."} />
+              desc={id ? "Menggabungkan peluang model harian, status pos sungai sekarang dan kemarin, dan hujan hari ini menjadi peluang untuk Jakarta. Ambang Sedang (20%), Tinggi (65%) dan Sangat tinggi (80%) dipelajari dari data. Status pos yang lebih tinggi atau hujan yang lebih deras tidak pernah menurunkan risiko."
+                       : "Combines the daily model's chance, the river posts now and yesterday and today's rain into a chance for Jakarta. The Medium (20%), High (65%) and Very high (80%) thresholds are learned from data. A higher post status or heavier rain can never lower the risk."} />
             <Row tag={id ? "Aturan" : "Rules"} title={id ? "Aturan pengaman" : "Safety rules"}
-              desc={id ? "Data rusak → Tidak diketahui; pos di Siaga 1 → Bahaya; pos yang sudah di Siaga 3 atau lebih dan naik lebih dari 10% batas Siaga 1 di antara dua bacaan → Bahaya; peringatan BMKG parah → minimal Siaga. Kenaikan di pos yang masih rendah tidak dihitung (kesalahan 24–25 Nov 2026 diperbaiki). Jika data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
-                       : "Broken data → Unknown; a post at Siaga 1 → Danger; a post already at Siaga 3 or higher that rises by more than 10% of its Siaga 1 limit between two readings → Danger; a severe BMKG warning → at least Alert. A rise at a post that is still low does not count (the 24–25 Nov 2026 error was fixed). When the model's data is incomplete, the old 10-layer rules decide."} />
+              desc={id ? "Data rusak → Tidak diketahui; pos di Siaga 1 → Sangat tinggi; pos yang sudah di Siaga 2 atau lebih dan naik lebih dari 10% batas Siaga 1 di antara dua bacaan → Sangat tinggi; peringatan BMKG parah → minimal Tinggi. Kenaikan di pos yang masih rendah dan di pos pintu air (Jembatan Merah, Istiqlal, Hek) tidak dihitung (galat 24–25 dan 27–30 Nov 2026 diperbaiki). Jika data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
+                       : "Broken data → Unknown; a post at Siaga 1 → Very high; a post already at Siaga 2 or higher that rises by more than 10% of its Siaga 1 limit between two readings → Very high; a severe BMKG warning → at least High. A rise at a post that is still low or at a gate post (Jembatan Merah, Istiqlal, Hek) does not count (the 24–25 and 27–30 Nov 2026 errors were fixed). When the model's data is incomplete, the old 10-layer rules decide."} />
             <Row tag="LLM" title="Groq — Qwen3 (qwen3.8-27b)"
               desc={id ? "Menulis penjelasan dan menjawab chat. Tidak ikut menentukan status; jika gagal, dipakai template tetap." : "Writes explanations and answers chat. It does not decide the status; a fixed template is used if it fails."} />
           </Doc>

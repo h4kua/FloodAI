@@ -15,8 +15,8 @@ const SAFETY = [
   { key: "L1_7_BMKG_SAFETY_FLOOR", id: "Peringatan cuaca ekstrem BMKG", en: "BMKG severe weather warning" },
 ];
 const NAMES = {
-  id: { PRE_ALERT: "Waspada", WARNING: "Siaga", DANGER: "Bahaya" },
-  en: { PRE_ALERT: "Watch", WARNING: "Alert", DANGER: "Danger" },
+  id: { PRE_ALERT: "Sedang", WARNING: "Tinggi", DANGER: "Sangat tinggi" },
+  en: { PRE_ALERT: "Medium", WARNING: "High", DANGER: "Very high" },
 };
 
 export default function DecisionPathCard({ riskData }) {
