@@ -253,8 +253,8 @@ def describe(learned: dict, en: bool = False) -> str:
     reasons = "; ".join(_feature_text(n, feats.get(n), en) for n in up)
     if en:
         text = (f" Decision model learned from 2016-2025 floods: flood chance today {pct(learned.get('score'))} "
-                f"(Watch from {pct(thr.get('PRE_ALERT'))}, Alert {pct(thr.get('WARNING'))}, Danger {pct(thr.get('DANGER'))}).")
+                f"(Medium from {pct(thr.get('PRE_ALERT'))}, High {pct(thr.get('WARNING'))}, Very high {pct(thr.get('DANGER'))}).")
         return text + (f" Raised most by: {reasons}." if reasons else "")
     text = (f" Model keputusan yang dipelajari dari banjir 2016-2025: peluang banjir hari ini {pct(learned.get('score'))} "
-            f"(Waspada mulai {pct(thr.get('PRE_ALERT'))}, Siaga {pct(thr.get('WARNING'))}, Bahaya {pct(thr.get('DANGER'))}).")
+            f"(Sedang mulai {pct(thr.get('PRE_ALERT'))}, Tinggi {pct(thr.get('WARNING'))}, Sangat tinggi {pct(thr.get('DANGER'))}).")
     return text + (f" Paling dinaikkan oleh: {reasons}." if reasons else "")
