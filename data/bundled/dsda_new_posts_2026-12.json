@@ -1,0 +1,77 @@
+{
+ "_note": "DSDA posts that joined the live feed after the AWLR list was built (no AWLR record). Name, coordinates and river ('lokasi') from the live DSDA feed, 2026-12-03. Used by scripts/build_post_rivers.py.",
+ "stations": [
+  {
+   "station_name": "Jembatan Pasir Jambu",
+   "lat": -6.529392,
+   "lon": 106.803944,
+   "kali": "Kali Ciliwung"
+  },
+  {
+   "station_name": "Jembatan Kuning Cikambangan",
+   "lat": -6.427713,
+   "lon": 106.814505,
+   "kali": "Kali Ciliwung"
+  },
+  {
+   "station_name": "Jembatan Jalan Raya Tapos",
+   "lat": -6.404388,
+   "lon": 106.888737,
+   "kali": "Kali Sunter"
+  },
+  {
+   "station_name": "Jembatan MT. Haryono",
+   "lat": -6.24379,
+   "lon": 106.86265,
+   "kali": "Kali Ciliwung"
+  },
+  {
+   "station_name": "Rumah Pompa Tipala",
+   "lat": -6.27708,
+   "lon": 106.87985,
+   "kali": "Kali Cipinang"
+  },
+  {
+   "station_name": "Taman Jati Cimel",
+   "lat": -6.256839,
+   "lon": 106.905028,
+   "kali": "Kali Sunter"
+  },
+  {
+   "station_name": "Waduk Kaja Ciracas",
+   "lat": -6.32847,
+   "lon": 106.88053,
+   "kali": "Kali Cipinang"
+  },
+  {
+   "station_name": "Jembatan Jl. L. Malahayati",
+   "lat": -6.23959,
+   "lon": 106.87893,
+   "kali": "Kali Ciliwung"
+  },
+  {
+   "station_name": "Jembatan Kali Krukut",
+   "lat": -6.36624,
+   "lon": 106.79441,
+   "kali": "Kali Krukut"
+  },
+  {
+   "station_name": "Rumah Pompa Kemang 2",
+   "lat": -6.25517,
+   "lon": 106.808577,
+   "kali": "Kali Krukut"
+  },
+  {
+   "station_name": "Rumah Pompa Atma Jaya",
+   "lat": -6.216418,
+   "lon": 106.816838,
+   "kali": "Kali Krukut"
+  },
+  {
+   "station_name": "Posko SDA Palmerah",
+   "lat": -6.19685,
+   "lon": 106.79354,
+   "kali": "Kali Grogol"
+  }
+ ]
+}

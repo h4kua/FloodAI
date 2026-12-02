@@ -1,6 +1,7 @@
 import { useApp, useT } from "../../lib/appContext";
 import { NAV_ITEMS } from "./navConfig";
 import { OPEN_GUIDE_EVENT } from "../OnboardingTour";
+import { OPEN_CHAT_EVENT, CHAT_PAGES } from "../../lib/chatEvents";
 
 /* ── deFlood.ai logo mark ───────────────────────────────── */
 /* A plain signage tile: water-blue square, two water lines in the chrome colour. */
@@ -43,6 +44,16 @@ export default function TopBar({ page, onNavigate }) {
       </nav>
 
       <div className="topbar-right">
+        {CHAT_PAGES.has(page) && (
+          <button
+            className="topbar-toggle topbar-chat"
+            onClick={() => window.dispatchEvent(new Event(OPEN_CHAT_EVENT))}
+            title={lang === "id" ? "Tanya AI" : "Ask AI"}
+            aria-label={lang === "id" ? "Tanya AI" : "Ask AI"}
+          >
+            AI
+          </button>
+        )}
         <button
           className="topbar-toggle"
           data-tour="guide"

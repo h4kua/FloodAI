@@ -102,7 +102,7 @@ const STEPS = (id) => [
       : "Switch between Indonesian and English, and between light and dark mode, here.",
   },
   {
-    key: "chat", selector: ".chatbot-toggle", icon: Icons.bot, accent: "var(--cyan)",
+    key: "chat", selector: ".chatbot-toggle, .topbar-chat", icon: Icons.bot, accent: "var(--cyan)",
     title: id ? "Tanya AI" : "Ask the AI",
     desc: id
       ? "Ada pertanyaan soal banjir? Ketuk tombol ini dan tanyakan saja."

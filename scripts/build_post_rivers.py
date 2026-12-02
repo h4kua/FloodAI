@@ -40,7 +40,10 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[1]
 STATIONS = _ROOT / "data" / "bundled" / "awlr_stations.json"
 WATERWAYS = _ROOT / "data" / "raw" / "jakarta_waterways.geojson"
-OUT = _ROOT / "frontend" / "src" / "data" / "postRivers.json"
+# Posts that joined the DSDA feed later and have no AWLR record (Jembatan Kali Krukut, Waduk Kaja Ciracas, ...).
+# Without a line they lit no flood-prone area even at Siaga 1 (Pondok Labu flood, 1 Dec 2026).
+NEW_POSTS = _ROOT / "data" / "bundled" / "dsda_new_posts_2026-12.json"
+OUT =_ROOT / "frontend" / "src" / "data" / "postRivers.json"
 SEED_M = 150.0
 TOUCH_M = 40.0       # re-trace: only the waterways the post actually sits on
 UPSTREAM_SEED_M = 1000.0  # Overpass: DSDA puts Cipinang Hulu 800 m off the mapped Kali Cipinang
@@ -249,6 +252,10 @@ def stretch(ways: list[dict], by_vertex: dict, centre: list, rivers: list[str], 
 
 def build() -> dict:
     stations = json.loads(STATIONS.read_text(encoding="utf-8"))["stations"]
+    if NEW_POSTS.exists():
+        known = {post_key(s["station_name"]) for s in stations}
+        stations += [s for s in json.loads(NEW_POSTS.read_text(encoding="utf-8"))["stations"]
+                     if post_key(s["station_name"]) not in known]
     ways = load_waterways()
     by_vertex = index_vertices(ways)
 

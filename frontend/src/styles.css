@@ -628,6 +628,17 @@ button, input, select, textarea { font-family: inherit; }
 @media (hover: hover) and (pointer: fine) {
   .chatbot-toggle:hover { transform: translateY(-1px); }
 }
+/* Phones: the chat opens from the top bar; a floating button covered whatever sat under it at the bottom of the
+   screen (the "Cek" button of Cek daerahku on a fresh page). The open panel closes with its own X. */
+.topbar-chat { display: none; }
+@media (max-width: 767.98px) {
+  .topbar-chat { display: inline-flex; align-items: center; justify-content: center; }
+  .chatbot-toggle { display: none; }
+}
+/* Four 44 px buttons and the word mark do not fit at 320 px: the mark alone stays. */
+@media (max-width: 360px) {
+  .logo-text { display: none; }
+}
 /* Out of the way while the page scrolls down (it covered buttons under it); back on the way up. */
 .chatbot-fab { transition: transform 0.2s var(--ease-out), opacity 0.2s; }
 .chatbot-fab.is-tucked { transform: translateY(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
@@ -765,6 +776,10 @@ button, input, select, textarea { font-family: inherit; }
 .leaflet-popup-close-button { color: var(--muted) !important; }
 .leaflet-control-zoom { border: 1px solid var(--line-2) !important; border-radius: var(--r) !important; overflow: hidden; }
 .leaflet-control-zoom a { background: var(--panel) !important; color: var(--text) !important; border-color: var(--line) !important; }
+/* Leaflet's +/- are 30 px: too small to hit on a phone. */
+@media (max-width: 767.98px) {
+  .leaflet-touch .leaflet-control-zoom a, .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 20px !important; }
+}
 .leaflet-control-attribution { background: var(--panel) !important; color: var(--muted-2) !important; }
 .leaflet-control-attribution a { color: var(--muted) !important; }
 

@@ -41,6 +41,18 @@ test("posts map to the BPBD rivers they feed", () => {
   assert.deepEqual(riversForPost("P.A. Hek Kramat Jati 1"), []);
 });
 
+test("newer posts fall back to their river from the feed (lokasi)", () => {
+  // Waduk Kaja Ciracas reached Siaga 1 on 1 Dec 2026 and lit nothing: its name names no river.
+  assert.deepEqual(riversForPost("Waduk Kaja Ciracas", "Cipinang"), ["CIPINANG"]);
+  assert.ok(riversForPost("Jembatan MT. Haryono", "Ciliwung").includes("CILIWUNG"));
+  assert.deepEqual(riversForPost("Rumah Pompa Kemang 2", "Kali Krukut"), ["KRUKUT"]);
+  assert.deepEqual(riversForPost("Posko SDA Palmerah", "Kali Grogol"), []);  // BPBD lists no Grogol point
+  assert.deepEqual(riversForPost("P.A. Marina Ancol 1 (Laut)", "Laut"), []);
+  assert.deepEqual(riversForPost("P.A. Hek Kramat Jati 1", "Kali Baru Timur"), []);
+  const rivers = riversOnAlert([{ nama: "Waduk Kaja Ciracas", lokasi: "Cipinang", status_siaga: "Status : Siaga 1" }]);
+  assert.ok(rivers.has("CIPINANG"));
+});
+
 test("only posts at Siaga put their river on alert", () => {
   const rivers = riversOnAlert([post("P.A. Cengkareng Drain", "Siaga 3"), post("P.A. Manggarai 2", "Normal")]);
   assert.ok(rivers.has("ANGKE"));

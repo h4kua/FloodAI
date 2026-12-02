@@ -27,8 +27,21 @@ const POST_RIVERS = [
   [/cipinang|kampung rambutan/i, ["CIPINANG"]],
 ];
 
-export function riversForPost(name) {
-  const hit = POST_RIVERS.find(([pattern]) => pattern.test(name || ""));
+// The post's own river from the DSDA feed (`lokasi`), for posts the names above miss: a dozen posts joined the feed
+// in late 2026 (Waduk Kaja Ciracas on the Cipinang, Jembatan MT. Haryono on the Ciliwung, ...) and lit no flood-prone
+// area even at Siaga 1. A Ciliwung post outside the named ones is upstream of Manggarai, so it reaches all three branches.
+const LOKASI_RIVERS = [
+  [/ciliwung/i, CILIWUNG_ALL],
+  [/krukut/i, ["KRUKUT"]],
+  [/pesanggrahan/i, ["PESANGGRAHAN", "PESANGGRAHAN & ANGKE"]],
+  [/angke/i, ["ANGKE", "PESANGGRAHAN & ANGKE"]],
+  [/sunter/i, ["SUNTER"]],
+  [/cipinang/i, ["CIPINANG"]],
+];
+
+export function riversForPost(name, lokasi = "") {
+  const hit = POST_RIVERS.find(([pattern]) => pattern.test(name || ""))
+    || (/^\s*(laut|kali)?\s*$/i.test(lokasi || "") ? null : LOKASI_RIVERS.find(([pattern]) => pattern.test(lokasi || "")));
   return hit ? hit[1] : [];
 }
 
@@ -43,7 +56,7 @@ export function siagaRank(status) {
 export function postsOnAlert(stations = []) {
   const byRiver = new Map();
   for (const s of stations.filter(isSiaga)) {
-    for (const river of riversForPost(s.nama)) byRiver.set(river, [...(byRiver.get(river) || []), s]);
+    for (const river of riversForPost(s.nama, s.lokasi)) byRiver.set(river, [...(byRiver.get(river) || []), s]);
   }
   return byRiver;
 }
@@ -108,7 +121,7 @@ export function activeFloodPoints(points = [], stations = [], rainfallMmH = 0, r
   const postAreas = stations
     .filter(isSiaga)
     .filter((s) => s.lat != null && s.lon != null)
-    .filter((s) => !riversForPost(s.nama).some((r) => covered.has(r)))
+    .filter((s) => !riversForPost(s.nama, s.lokasi).some((r) => covered.has(r)))
     .map((s) => ({ kelurahan: null, lat: s.lat, lon: s.lon, rivers: [], reason: "post", causes: [s] }));
   return [...active, ...postAreas];
 }

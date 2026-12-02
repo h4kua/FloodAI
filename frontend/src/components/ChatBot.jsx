@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useChat } from "../hooks/useChat";
 import { useT, useApp } from "../lib/appContext";
+import { OPEN_CHAT_EVENT } from "../lib/chatEvents";
 
 /* AI answers arrive as light markdown: **bold**, "* " or "- " bullets,
    "1. " steps, "### " headings. They are rendered as text elements, so no
@@ -67,6 +68,11 @@ export default function ChatBot({ riskContext = {} }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -90,7 +96,7 @@ export default function ChatBot({ riskContext = {} }) {
     : "AI Online";
 
   return (
-    <div className={`chatbot-fab${tucked && !open ? " is-tucked" : ""}`}>
+    <div className={`chatbot-fab${open ? " is-open" : tucked ? " is-tucked" : ""}`}>
       {open && (
         <div className="chatbot-panel">
           {/* Header */}
