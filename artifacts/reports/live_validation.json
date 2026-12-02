@@ -1,23 +1,26 @@
 {
-  "generated_utc": "2026-11-17T13:28:27+00:00",
+  "generated_utc": "2026-12-02T17:18:09+00:00",
   "period": [
     "2026-11-05",
-    "2026-11-17"
+    "2026-12-02"
   ],
-  "days": 13,
-  "flood_days": [],
+  "days": 28,
+  "flood_days": [
+    "2026-12-01",
+    "2026-12-02"
+  ],
   "snapshot_share": {
     "learned": {
-      "Aman": 0.693,
-      "Waspada": 0.306,
-      "Siaga": 0.0,
+      "Aman": 0.617,
+      "Waspada": 0.379,
+      "Siaga": 0.003,
       "Bahaya": 0.001
     },
     "rules": {
-      "Aman": 0.577,
-      "Waspada": 0.422,
+      "Aman": 0.716,
+      "Waspada": 0.284,
       "Siaga": 0.0,
-      "Bahaya": 0.001
+      "Bahaya": 0.0
     }
   },
   "per_day": {
@@ -144,59 +147,209 @@
     "2026-11-17": {
       "learned": "PRE_ALERT",
       "rules": "SAFE",
-      "snapshots": 82,
-      "by_layer": 82,
-      "chance_max": 0.359,
+      "snapshots": 98,
+      "by_layer": 98,
+      "chance_max": 0.439,
       "daily_p": 0.0706,
       "lag": 1,
       "flood_reported": false
+    },
+    "2026-11-18": {
+      "learned": "SAFE",
+      "rules": "SAFE",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.192,
+      "daily_p": 0.0613,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-19": {
+      "learned": "PRE_ALERT",
+      "rules": "SAFE",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.223,
+      "daily_p": 0.0836,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-20": {
+      "learned": "SAFE",
+      "rules": "SAFE",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.176,
+      "daily_p": 0.0889,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-21": {
+      "learned": "PRE_ALERT",
+      "rules": "SAFE",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.241,
+      "daily_p": 0.0889,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-22": {
+      "learned": "SAFE",
+      "rules": "PRE_ALERT",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.195,
+      "daily_p": 0.0706,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-23": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.386,
+      "daily_p": 0.0836,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-24": {
+      "learned": "DANGER",
+      "rules": "PRE_ALERT",
+      "snapshots": 89,
+      "by_layer": 89,
+      "chance_max": 0.826,
+      "daily_p": 0.0676,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-25": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 87,
+      "by_layer": 87,
+      "chance_max": 0.415,
+      "daily_p": 0.097,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-26": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.478,
+      "daily_p": 0.0836,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-27": {
+      "learned": "PRE_ALERT",
+      "rules": "SAFE",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.299,
+      "daily_p": 0.0889,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-28": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.488,
+      "daily_p": 0.0889,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-29": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.316,
+      "daily_p": 0.1351,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-11-30": {
+      "learned": "PRE_ALERT",
+      "rules": "SAFE",
+      "snapshots": 97,
+      "by_layer": 97,
+      "chance_max": 0.331,
+      "daily_p": 0.0836,
+      "lag": 1,
+      "flood_reported": false
+    },
+    "2026-12-01": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 96,
+      "by_layer": 96,
+      "chance_max": 0.215,
+      "daily_p": 0.0889,
+      "lag": 1,
+      "flood_reported": true
+    },
+    "2026-12-02": {
+      "learned": "PRE_ALERT",
+      "rules": "PRE_ALERT",
+      "snapshots": 98,
+      "by_layer": 98,
+      "chance_max": 0.383,
+      "daily_p": 0.0761,
+      "lag": 1,
+      "flood_reported": true
     }
   },
   "by_level": {
     "learned": {
       "Waspada": {
-        "warning_days": 9,
-        "flood_days": 0,
-        "warned_flood_days": 0,
-        "warned_days_without_report": 9,
+        "warning_days": 21,
+        "flood_days": 2,
+        "warned_flood_days": 2,
+        "warned_days_without_report": 19,
         "missed_flood_days": 0
       },
       "Siaga": {
-        "warning_days": 1,
-        "flood_days": 0,
+        "warning_days": 2,
+        "flood_days": 2,
         "warned_flood_days": 0,
-        "warned_days_without_report": 1,
-        "missed_flood_days": 0
+        "warned_days_without_report": 2,
+        "missed_flood_days": 2
       },
       "Bahaya": {
-        "warning_days": 1,
-        "flood_days": 0,
+        "warning_days": 2,
+        "flood_days": 2,
         "warned_flood_days": 0,
-        "warned_days_without_report": 1,
-        "missed_flood_days": 0
+        "warned_days_without_report": 2,
+        "missed_flood_days": 2
       }
     },
     "rules": {
       "Waspada": {
-        "warning_days": 7,
-        "flood_days": 0,
-        "warned_flood_days": 0,
-        "warned_days_without_report": 7,
+        "warning_days": 16,
+        "flood_days": 2,
+        "warned_flood_days": 2,
+        "warned_days_without_report": 14,
         "missed_flood_days": 0
       },
       "Siaga": {
         "warning_days": 1,
-        "flood_days": 0,
+        "flood_days": 2,
         "warned_flood_days": 0,
         "warned_days_without_report": 1,
-        "missed_flood_days": 0
+        "missed_flood_days": 2
       },
       "Bahaya": {
         "warning_days": 1,
-        "flood_days": 0,
+        "flood_days": 2,
         "warned_flood_days": 0,
         "warned_days_without_report": 1,
-        "missed_flood_days": 0
+        "missed_flood_days": 2
       }
     }
   }

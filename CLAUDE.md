@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (691, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (37: flood roads, shelter ranking,
+- Tests: `tests/` (691, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (38: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
@@ -209,6 +209,16 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
 ## Resolved
+- 2026-12-03: first flood seen live. 1 Dec 2026, Kali Krukut overflowed (BPBD: 4 RT in Pondok Labu and Jagakarsa,
+  100-150 cm; detik.com, first report 20:53 WIB). The site showed Sangat tinggi from 16:13 WIB: Jembatan Kali Krukut jumped
+  50 -> 68 cm in one step (fast-rise rule at Siaga 2), Siaga 1 at 16:43, peak 146 cm at 17:13; BPBD noted Krukut Hulu
+  at Siaga 3 only at 17:00. Daily model 9 %, IMERG ~3 mm for the city (officials: 135 mm in 2 h). Posko SDA Palmerah
+  (Kali Grogol) hit Siaga 1 at 04:28 WIB on 2 Dec, no report found. Twelve posts that joined the DSDA feed later
+  (Jembatan Kali Krukut, Waduk Kaja Ciracas, Posko SDA Palmerah, ...) had no river trace and, for most, no BPBD river:
+  `data/bundled/dsda_new_posts_2026-12.json` feeds `scripts/build_post_rivers.py` (9 traced, 3 upstream outside the map
+  keep the whole river) and `riversForPost(name, lokasi)` falls back to the feed's river. `scripts/live_validation.py`
+  fills IMERG holes like the server (29 Nov - 2 Dec were dropped); it replays only the 14 archive posts, so it gives Sedang
+  on 1-2 Dec. Phones: chat opens from an "AI" button in the top bar (the floating button covered "Cek"); map zoom 44 px.
 - 2026-12-01 (later): the status may rise at once but drops only after two lower snapshots in a row
   (`inference._hold_before_drop`, live only, never shows a level below the engine's; `decision.held_from` and a line in the
   AI tab say when it is holding). Replay on 14 days of live decisions: level changes 78 -> 61. `/readyz` adds `daily_model`

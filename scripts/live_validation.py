@@ -65,6 +65,8 @@ def daily_states(days: list[pd.Timestamp], water_city: pd.DataFrame) -> dict:
     start_utc = min(days) - pd.Timedelta(days=daily_model.RAIN_DAYS) - pd.Timedelta(hours=7)
     end_utc = pd.Timestamp.now(tz="UTC").tz_localize(None)
     rates = {c: fetch_rate(c, start_utc, end_utc) for c in cells}
+    # Fill Giovanni's holes from the GES DISC files, as the server does (holes on 24-27 Nov 2026 voided 29 Nov - 2 Dec).
+    rates = daily_model._with_recent_files(rates, cells, start_utc.tz_localize("UTC"), end_utc.tz_localize("UTC"))
     daily = {c: dfe.wib_daily_rain(r) for c, r in rates.items()}
     strict = {c: daily_model._strict_days(r) for c, r in rates.items()}
     states = {}
