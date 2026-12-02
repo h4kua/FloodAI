@@ -167,3 +167,48 @@ Verification legend. **Verified**: the DOI was resolved through Crossref on 2026
 | Nobre et al. (2011). [The original HAND terrain-model paper; title not recorded in the notes.] *J. Hydrology*, 404, 13-29. | [10.1016/j.jhydrol.2011.03.051](https://doi.org/10.1016/j.jhydrol.2011.03.051) | Classic. **Needs verification**: authors and title |
 | World Bank (2020). Indonesia: Jakarta Urgent Flood Mitigation Project. | [World Bank PDF](https://documents1.worldbank.org/curated/en/645041582041426391/pdf/Indonesia-Jakarta-Urgent-Flood-Mitigation-Project.pdf) | Not peer-reviewed (grey literature) |
 | Jakarta Flood Early Warning System (J-FEWS), "Sistem Peringatan Dini Banjir Jakarta". | [ResearchGate](https://www.researchgate.net/publication/390019680_SISTEM_PERINGATAN_DINI_BANJIR_JAKARTA) | Not peer-reviewed; **needs verification** |
+
+## Verification update (2 December 2026)
+
+All 23 DOIs marked **needs verification** above were checked against Crossref (`api.crossref.org/works/<doi>`). Every one
+resolves, and the title, authors, journal, volume and pages below are Crossref's. Claims marked "from a snippet" still need
+the abstract or full text before they are quoted.
+
+| Was unclear | Crossref record |
+|---|---|
+| Ripberger et al. | Ripberger, Silva, Jenkins-Smith, Carlson, James, Herron. *Risk Analysis* 35(1), 44-56 (online 2014, issue 2015). Author list correct. |
+| Hino et al. 2025 | Hino, Miyuki; Anarde, Katherine; Fridell, Tessa; McCune, Ryan; Thelen, Thomas; Farquhar, Elizabeth; Woodard, Perri; Whipple, Anthony. *Commun. Earth Environ.* 6, 404. |
+| Abidin et al. 2015 | Abidin, H. Z.; Andreas, H.; Gumilar, I.; Wibowo, I. R. R. "On correlation between urban development, land subsidence and flooding phenomena in Jakarta". *Proc. IAHS* 370, 15-20. |
+| Liu et al. 2026 | Liu, Xiangning; Dou, Yanhong; Liu, Tianyu; Xie, Min. *Front. Earth Sci.* 13, 1736385. |
+| ITIS 2022 | Saputro, Dimas Bagus; Nurdin, Arliyanti; Amiroh, Khodijah. 2022 IEEE 8th ITIS, 252-256. |
+| Rizky et al. 2026 | Rizky, Dimas Alfa; Umam, Khothibul; Handayani, Maya Rini. Full title: "A Rainfall-Only Hybrid LSTM-Random Forest Framework for Data-Driven Urban Flood-Risk Decision Support in Jakarta under Severe Class Imbalance". |
+| Wibowo & Achadi 2026 | Wibowo, Arief; Achadi, Abdul Haris. "Explainable Ensemble Learning for Urban Flood Risk Mapping in Jakarta Using Multi-Source Geospatial and Hydrometeorological Data". *J. Teknik Informatika* 19(1), 38-51. |
+| Haris et al. 2024 | Haris, Ruby; Haryo, Wasis; Pujiharto, Eka Wahyu; Yuza, Adela; Kusrini; Kusnawi. "Prediksi Banjir di DKI Jakarta dengan Menggunakan Algoritma K-Means dan Random Forest". *J-ICOM* 5(1), 43-49. |
+| Wardoyo 2026 | Wardoyo, Alek Piter. "Analisis Perbandingan Model XGBoost dan Random Forest untuk Prediksi Potensi Banjir di DKI Jakarta". *Sci-tech Journal* 5(1). |
+| Johnson et al. 2019 | "An integrated evaluation of the National Water Model (NWM)-Height Above Nearest Drainage (HAND) flood mapping methodology". *NHESS* 19(11), 2405-2420. |
+| Aristizabal et al. 2024 | "Effects of high-quality elevation data and explanatory variables on the accuracy of flood inundation mapping via Height Above Nearest Drainage". *HESS* 28(6), 1287-1315. |
+| Hawker et al. 2022 | Hawker, Uhe, Paulo, Sosa, Savage, Sampson, Neal. "A 30 m global map of elevation with forests and buildings removed". *ERL* 17(2), 024016. |
+| Bennett et al. 2023 | "Modelling compound flooding: a case study from Jakarta, Indonesia". *Nat. Hazards* 118(1), 277-305. |
+| Kardhana et al. 2026 | Kardhana, Hadi; Deno, Pascalis Dwi Rosario; Rohmat, Faizal Immaddudin Wira; Wijayasari, Winda. *Environ. Challenges* 23, 101464. |
+| Nobre et al. 2011 | Nobre, Cuartas, Hodnett, Rennó, Rodrigues, Silveira, Waterloo, Saleska. "Height Above the Nearest Drainage - a hydrologically relevant new terrain model". *J. Hydrol.* 404(1-2), 13-29. |
+| Others (Moftakhari, Roulston & Smith, Abidin 2011, Pan, Wiangnak, Jiang, Ramadhan 2022b, Julzarika) | Records match the table above. |
+
+### Indonesian journals (Crossref search, abstracts read on the publishers' pages)
+
+SINTA ranks could not be read: sinta.kemdiktisaintek.go.id refuses automated requests (HTTP 403). Check them by hand
+before submission. Journal sites claim SINTA 2 for JSINBIS (decree 48a/KPT/2017, possibly outdated) and SINTA 4 for JEMATECH.
+
+| Reference | What it shows | Used for |
+|---|---|---|
+| Ginting, S. (2019). Sistem Peringatan Dini Banjir Jakarta. *Jurnal Sumber Daya Air* 10(1), 71-84. [10.32679/jsda.v10i1.144](https://doi.org/10.32679/jsda.v10i1.144) | Abstract not reachable (publisher site reset the connection). Cite only as the description of Jakarta's own system. | Gap 1 |
+| Sebastian, S., & Pranoto, W. (2026). Studi kinerja operasional Bendung Katulampa sebagai sistem peringatan dini banjir Sungai Ciliwung. *JMTS* 9(3), 853-862. [10.24912/jmts.v9i3.37399](https://doi.org/10.24912/jmts.v9i3.37399) | Five floods 2020-2025: water from Katulampa reaches Jakarta in 9-10 h on average (6-12 h). | Gap 1 |
+| Pitriyanto, R. (2024). Implementasi fuzzy logic untuk peringatan dini banjir (Kali Krukut, Jakarta Selatan). *Multitek Indonesia* 18(1), 44-56. [10.24269/mtkind.v18i1.5912](https://doi.org/10.24269/mtkind.v18i1.5912) | Ultrasonic gauge + rain gauge + flowmeter -> fuzzy aman/siaga/bahaya on a website and Telegram; no accuracy figure. Closest in form to deFlood.ai, but rule-only and untested. | Gap 1 |
+| Dina 'Amalina, A., Atmodjo, W., & Setiyo Pranowo, W. (2019). Karakteristik pasang surut di Teluk Jakarta berdasarkan data 253 bulan. *Jurnal Riset Jakarta* 12(1), 25-36. [10.37439/jurnaldrd.v12i1.7](https://doi.org/10.37439/jurnaldrd.v12i1.7) | 1984-2004: MSL 1.95 m, MHWL 2.81 m, MLWL 1.08 m; Formzahl 3.69-4.66 (diurnal). | Gap 1 (tidal posts) |
+| Asnawi, M. F., Bisono, H. H., Megantara, M. A., & Kusrini (2024). Aplikasi prediksi banjir menggunakan algoritma XGBoost berbasis website. *JEMATECH* 7(2), 379-389. [10.32500/jematech.v7i2.7644](https://doi.org/10.32500/jematech.v7i2.7644) | XGBoost on a Kaggle flood dataset, web app; RMSE 0.001 (suggests a synthetic dataset); no location or period. | Gap 3 (contrast) |
+| Sandiwarno, S. (2023). Penerapan machine learning untuk prediksi bencana banjir. *JSINBIS* 14(1), 62-76. [10.21456/vol14iss1pp62-76](https://doi.org/10.21456/vol14iss1pp62-76) | CNN + BiLSTM on rainfall, claimed better than SVM/KNN/NB; no number, location or period in the abstract. | Gap 3 (contrast) |
+| Ramadhan, Z., & Sagita, N. (2022). Validasi produk satelit GPM-IMERG (Early, Late, Final) di Pulau Sumatera 2019-2020. *Megasains* 13(2). [10.46824/megasains.v13i2.107](https://doi.org/10.46824/megasains.v13i2.107) | POD 0.4-0.8, FAR about 0.8, CSI 0.1; Late and Final beat Early; all overestimate. | Gap 3 (IMERG Early) |
+
+Found but not read (publisher unreachable or 403): Jurnal Air Indonesia 2018 on the February 2007 Jakarta rain
+([10.29122/jai.v4i1.2394](https://doi.org/10.29122/jai.v4i1.2394)), Jurnal Alami 2018 on DKI Jakarta flood susceptibility
+from geomorphology ([10.29122/alami.v2i1.2259](https://doi.org/10.29122/alami.v2i1.2259)), JTIIK 2024 on flood-prone rainfall
+with LSTM and Isolation Forest ([10.25126/jtiik.938718](https://doi.org/10.25126/jtiik.938718)). Read them before citing.
