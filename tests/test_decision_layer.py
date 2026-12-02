@@ -150,8 +150,8 @@ def test_interpretation_says_what_the_layer_saw():
     learned = {"score": 0.64, "thresholds": {"PRE_ALERT": 0.21, "WARNING": 0.61, "DANGER": 0.76},
                "features": {"p": 0.2, "w_frac2_now": 0.21}, "push": {"p": 0.4, "w_frac2_now": 0.9}}
     text = _risk_interpretation("WARNING", {}, learned=learned)
-    assert text.startswith("Siaga.") and "peluang banjir hari ini 64%" in text and "21% pos sungai di Siaga 2" in text
-    assert _risk_interpretation("WARNING", {}, lang="en", learned=learned).startswith("Alert.")
+    assert text.startswith("Peluang banjir tinggi.") and "peluang banjir hari ini 64%" in text and "21% pos sungai di Siaga 2" in text
+    assert _risk_interpretation("WARNING", {}, lang="en", learned=learned).startswith("High chance of flooding.")
     assert "model keputusan" not in _risk_interpretation("WARNING", {})
 
 

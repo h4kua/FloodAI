@@ -7,7 +7,7 @@ const LEVELS = {
     unknown: { label: "Belum diketahui", color: "var(--muted)", desc: "Data belum cukup untuk menilai risiko. Ikuti informasi resmi BPBD DKI Jakarta dan BMKG." },
   },
   en: {
-    aman:    { label: "Safe",    color: "var(--safe)", desc: "No flood risk detected at this time." },
+    aman:    { label: "Low",     color: "var(--safe)", desc: "Low chance of flooding." },
     waspada: { label: "Medium", color: "var(--wsp)",  desc: "Medium chance of flooding. Just keep watch." },
     siaga:   { label: "High",    color: "var(--s2)",   desc: "High chance of flooding. Start getting ready." },
     bahaya:  { label: "Very high", color: "var(--s1)", desc: "Very high chance of flooding. Follow BPBD." },

@@ -14,7 +14,7 @@ Jangan menunggu air masuk rumah — kalau sudah Siaga 2 di wilayahmu, mulai pers
 
     status: `Status banjir Jakarta diperbarui setiap 15 menit dari 38+ sensor TMA (Tinggi Muka Air) DSDADKI.
 Cara baca di website ini:
-• Skor Risiko di bagian atas: 0–100. <30 Normal, 30–55 Waspada, 55–80 Siaga 2, >80 Siaga 1/Bahaya
+• Status di bagian atas: peluang banjir Rendah, Sedang, Tinggi, atau Sangat tinggi
 • Kartu "Curah Hujan per Wilayah": kondisi cuaca BMKG untuk tiap kota administrasi
 • Strip sensor: muka air %, tren naik/turun, akumulasi hujan
 • Tabel sensor di bawah: daftar semua pos pantau dengan tinggi air aktual vs ambang batas
@@ -126,22 +126,22 @@ Kesehatan:
 
 Laporan kerusakan: hubungi RT/RW → diteruskan ke Kelurahan untuk inventarisasi bantuan.`,
 
-    prediksi: `Cara membaca Skor Risiko di deFlood.ai:
+    prediksi: `Cara membaca status di deFlood.ai:
 
-Skor 0–100 dihitung dari:
-• Data TMA (Tinggi Muka Air) dari 38+ sensor pintu air DSDADKI
-• Curah hujan realtime OpenWeather (mm/jam)
-• Akumulasi hujan 3 jam & 6 jam terakhir
-• Data peringatan dini BMKG
-• Model XGBoost (~94% akurasi) yang dilatih dari data historis banjir Jakarta
+Status adalah peluang banjir Jakarta hari ini, diperbarui tiap 15 menit dari:
+• Tinggi air di pos pantau sungai DSDA
+• Hujan satelit NASA (IMERG) beberapa hari terakhir dan hari ini
+• Peringatan BMKG
+• Model harian per kecamatan, dilatih dengan catatan banjir BPBD 2013–2025
 
-Skala status:
-• 0–30: Normal (hijau) — kondisi aman, monitoring rutin
-• 30–55: Waspada (kuning) — mulai perhatikan, siapkan tas darurat kalau perlu
-• 55–80: Siaga 2 (oranye) — ada risiko nyata, pantau setiap 15 menit
-• 80–100: Siaga 1 / Bahaya (merah) — risiko tinggi, ikuti instruksi BPBD
+Skala:
+• Rendah (hijau) — beraktivitas seperti biasa
+• Sedang (kuning) — belum perlu bersiap, cukup dipantau
+• Tinggi (oranye) — mulai bersiap: dokumen dan barang ke tempat tinggi
+• Sangat tinggi (merah) — ikuti arahan BPBD, pindah ke tempat aman bila air naik
 
-Catatan: Skor Risiko adalah estimasi model ML, bukan pengganti informasi lapangan. Selalu kombinasikan dengan kondisi di sekitarmu dan pantau sensor TMA terdekat di peta.`,
+Siaga 1/2/3 adalah status resmi DSDA untuk satu pos pantau air, bukan status Jakarta.
+Catatan: ini perkiraan, bukan kepastian. Gabungkan dengan kondisi di sekitarmu.`,
 
     pompa: `Infrastruktur banjir Jakarta:
 • Jakarta punya 600+ pompa banjir yang dikelola DSDADKI (Dinas Sumber Daya Air DKI)
@@ -190,7 +190,7 @@ Untuk rute yang mempertimbangkan kondisi jalan: buka halaman Rute Aman → masuk
     web: `deFlood.ai adalah platform pemantauan banjir realtime Jakarta. Ini fitur-fiturnya:
 
 Command Center (halaman utama):
-• Skor Risiko (0–100): model XGBoost dari 38+ sensor TMA + cuaca
+• Peluang banjir (Rendah–Sangat tinggi): model harian + pos pantau air + hujan satelit
 • 3 kartu metrik: jumlah stasiun siaga, total stasiun aktif, skor risiko terkini
 • Strip Curah Hujan: kondisi cuaca BMKG per 5 wilayah Jakarta (lengkap suhu + kelembapan)
 • Sensor strip: muka air %, tren naik/turun, akumulasi hujan, anomali
@@ -313,7 +313,7 @@ Don't wait for water to enter your house — if your area is at Siaga 2, start p
 
     status: `Jakarta flood status is updated every 15 minutes from 38+ DSDADKI water level sensors.
 How to read it here:
-• Risk Score (top): 0–100. <30 Normal, 30–55 Watch, 55–80 Alert 2, >80 Alert 1/Danger
+• Status (top): chance of flooding Low, Medium, High or Very high
 • Rainfall cards: BMKG weather per district (Pusat/Utara/Barat/Selatan/Timur)
 • Sensor strip: water level %, trend arrows, rain accumulation
 • Station table: all monitoring points with actual vs threshold heights
@@ -424,22 +424,22 @@ Health risks:
 
 Report damage to your RT/RW leader for government assistance registration.`,
 
-    prediksi: `How to read the Risk Score on deFlood.ai:
+    prediksi: `How to read the status on deFlood.ai:
 
-Score 0–100 is calculated from:
-• TMA (water level) data from 38+ DSDADKI water gate sensors
-• Real-time rainfall from OpenWeather (mm/h)
-• 3-hour and 6-hour rainfall accumulation
-• BMKG early warning alerts
-• XGBoost ML model (~94% accuracy) trained on historical Jakarta flood data
+The status is Jakarta's chance of flooding today, updated every 15 minutes from:
+• Water levels at DSDA river posts
+• NASA satellite rain (IMERG) over the last days and today
+• BMKG warnings
+• A daily model per kecamatan, trained on BPBD flood records 2013–2025
 
-Status scale:
-• 0–30: Normal (green) — safe conditions, routine monitoring
-• 30–55: Watch (yellow) — start paying attention, prep emergency bag if needed
-• 55–80: Alert 2 (orange) — real risk, check sensors every 15 minutes
-• 80–100: Alert 1 / Danger (red) — high risk, follow BPBD instructions
+Scale:
+• Low (green) — go about your day
+• Medium (yellow) — no need to get ready yet, just keep watch
+• High (orange) — start getting ready: papers and valuables up high
+• Very high (red) — follow BPBD, move somewhere safe if the water rises
 
-Note: Risk Score is an ML estimate, not a replacement for ground truth. Always combine with what you see around you and monitor the nearest TMA sensor on the map.`,
+Alert 1/2/3 (Siaga 1/2/3) is DSDA's official status for one water post, not Jakarta's status.
+Note: this is an estimate, not a certainty. Combine it with what you see around you.`,
 
     pompa: `Jakarta's flood infrastructure:
 • 600+ flood pumps managed by DSDADKI (Jakarta Water Resources Agency)
@@ -488,7 +488,7 @@ For live routing: open the Safe Route page → enter your address.`,
     web: `deFlood.ai is Jakarta's realtime flood monitoring platform. Here's what it does:
 
 Command Center (main page):
-• Risk Score (0–100): XGBoost model from 38+ TMA sensors + weather data
+• Flood chance (Low–Very high): daily model + water posts + satellite rain
 • 3 metric cards: alert stations, active stations, current risk score
 • Rainfall Strip: BMKG weather per 5 Jakarta districts (includes temp + humidity)
 • Sensor strip: water level %, trend arrows, rain accumulation, anomaly detection

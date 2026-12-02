@@ -77,3 +77,10 @@ def test_a_fast_rise_at_a_normal_post_stays_calm_even_if_others_are_high():
 def test_without_per_post_deltas_the_overall_delta_still_decides():
     posts = [_post("P.A. Manggarai 2", 760, 750, 850, 950)]
     assert analyze_hydrology(posts, water_level_delta=0.25, station_deltas={"P.A. Manggarai 2": None}).rapid_escalation is True
+
+
+def test_a_gate_post_at_siaga_3_does_not_raise_the_city_status():
+    # Gate-operated posts sit at Siaga 3+ most days; like the chronic posts they count one band lower for the city.
+    result = analyze_hydrology([_post("P.A. Jembatan Merah 1", 160, 150, 200, 250)])
+    assert result.stations[0].siaga_level == "siaga3"          # the post still shows its official DSDA status
+    assert result.dominant_siaga_level == "normal" and result.severity_score == 0.0

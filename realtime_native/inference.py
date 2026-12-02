@@ -1,4 +1,5 @@
 import json
+import threading
 import os
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -218,15 +219,15 @@ def _risk_interpretation(risk_level, diagnostics, wilayah_summary=None, lang="id
         why = decision_layer.describe(learned, en)
         posts = tr(f" {label} mencatat {siaga} (TMA {height}).", f" {label} reads {siaga} ({height}).") if top_station else ""
         if risk_level == "DANGER":
-            return tr(f"Bahaya.{why}{posts} Banjir mungkin terjadi hari ini: ikuti arahan BPBD dan siapkan evakuasi "
+            return tr(f"Peluang banjir sangat tinggi.{why}{posts} Ikuti arahan BPBD dan pindah ke tempat aman "
                       "bila air naik di sekitar Anda.",
-                      f"Danger.{why}{posts} Flooding is likely today: follow BPBD's instructions and be ready to "
-                      "leave if the water rises near you.")
+                      f"Very high chance of flooding.{why}{posts} Follow BPBD's instructions and move somewhere "
+                      "safe if the water rises near you.")
         if risk_level == "WARNING":
-            return tr(f"Siaga.{why}{posts} Peluang banjir hari ini tinggi: amankan barang penting dan pantau terus.",
-                      f"Alert.{why}{posts} A flood today is quite likely: move valuables up and keep checking.")
-        return tr(f"Waspada.{why}{posts} Belum tentu banjir, tetapi siapkan diri dan pantau lebih sering.",
-                  f"Watch.{why}{posts} Not necessarily a flood, but be ready and check more often.")
+            return tr(f"Peluang banjir tinggi.{why}{posts} Amankan barang penting dan pantau terus.",
+                      f"High chance of flooding.{why}{posts} Move valuables up and keep checking.")
+        return tr(f"Peluang banjir sedang.{why}{posts} Belum perlu bersiap, cukup dipantau.",
+                  f"Medium chance of flooding.{why}{posts} No need to get ready yet, just keep watch.")
 
     if risk_level == "DANGER":
         loc_context = ""
@@ -279,8 +280,8 @@ def _risk_interpretation(risk_level, diagnostics, wilayah_summary=None, lang="id
         if daily_note:
             posts = loc_context or tr(" Pos air saat ini normal.", " The water-level posts read normal.")
             return tr(
-                f"Waspada.{daily_note}{posts} Belum tentu banjir, tetapi siapkan diri dan pantau lebih sering.",
-                f"Watch.{daily_note}{posts} Not necessarily a flood, but be ready and check more often.",
+                f"Peluang banjir sedang.{daily_note}{posts} Belum perlu bersiap, cukup dipantau.",
+                f"Medium chance of flooding.{daily_note}{posts} No need to get ready yet, just keep watch.",
             )
         return tr(
             f"Ada sinyal awal di atas kondisi normal dari muka air, cuaca, atau data yang tidak biasa.{loc_context} "
@@ -513,6 +514,49 @@ def _load_assets() -> tuple:
     )
 
 
+
+# ---------------------------------------------------------------- hold before a drop
+# The status may rise at once but drops only when two snapshots in a row read lower (30 min), so one quiet
+# reading between two high ones does not make the site (and Telegram) flip down and up again. It never shows a
+# level LOWER than the engine's. Replayed on 14 days of live decisions (17 Nov-1 Dec 2026): level changes
+# 78 -> 61, no snapshot shown lower than the engine said. Memory is per process (a restart starts fresh).
+_HOLD_MAX_GAP = timedelta(minutes=40)
+_RANK = {"SAFE": 0, "PRE_ALERT": 1, "WARNING": 2, "DANGER": 3}
+_level_memory: dict[str, tuple[str, str]] = {}   # snapshot fetched_at -> (engine level, shown level)
+_level_lock = threading.Lock()
+
+
+def _hold_before_drop(fetched_at: str | None, level: str) -> tuple[str, str | None]:
+    """(level to show, the engine's lower level when it is being held back, else None)."""
+    if not fetched_at or level not in _RANK:
+        return level, None
+    try:
+        now_ts = datetime.fromisoformat(str(fetched_at).replace("Z", "+00:00"))
+    except ValueError:
+        return level, None
+    with _level_lock:
+        known = _level_memory.get(fetched_at)
+        if known is not None and known[0] == level:
+            return known[1], (level if known[1] != level else None)
+        earlier = [k for k in _level_memory if k < fetched_at]
+        shown = level
+        if earlier:
+            prev_key = max(earlier)
+            prev_raw, prev_shown = _level_memory[prev_key]
+            try:
+                gap = now_ts - datetime.fromisoformat(prev_key.replace("Z", "+00:00"))
+            except ValueError:
+                gap = _HOLD_MAX_GAP + timedelta(seconds=1)
+            first_lower = prev_raw in _RANK and _RANK[prev_raw] >= _RANK.get(prev_shown, -1)
+            if (gap <= _HOLD_MAX_GAP and prev_shown in _RANK and _RANK[level] < _RANK[prev_shown]
+                    and first_lower):
+                shown = prev_shown
+        _level_memory[fetched_at] = (level, shown)
+        for old in sorted(_level_memory)[:-8]:
+            del _level_memory[old]
+    return shown, (level if shown != level else None)
+
+
 def predict_realtime_native(
     snapshot_path=DEFAULT_REALTIME_SNAPSHOT,
     *,
@@ -604,9 +648,14 @@ def predict_realtime_native(
         learned=learned,
     )
     risk_level = decision.risk_level
+    held_from = None
+    if as_of is None:  # live only; replays and back-tests see the engine's own level
+        risk_level, held_from = _hold_before_drop(snapshot_fetched_at, risk_level)
     if learned is not None:
         learned = {**learned, "decided": decision.override_trace.get("authority") == "L3_LEARNED"}
     learned_text = learned if learned and learned["decided"] else None
+    if held_from is not None:
+        learned_text = None  # the layer's sentence describes the lower level
     # One status per kota from the per-wilayah layer; the city status above is not changed by it.
     wilayah_status = decision_layer.decide_wilayah(daily, snapshot_raw.get("poskobanjir"), now=as_of) if daily else None
 
@@ -629,6 +678,8 @@ def predict_realtime_native(
             "model_risk_level": model_risk_level,
             "failure_modes": [f.get("type") for f in failure_modes],
             "trace": decision.decision_trace,
+            # The engine read a lower level on this snapshot only; the shown level waits for one more.
+            "held_from": held_from,
         },
         "risk_interpretation": _risk_interpretation(risk_level, engineered.diagnostics, wilayah_summary, daily=daily,
                                                     learned=learned_text),

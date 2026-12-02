@@ -299,9 +299,27 @@ export default function Reports({ riskLevel = "waspada", rainfall = 0, focusRepo
           </p>
         )}
         {!loading && !error && visible.length === 0 && (
-          <p className="report-meta">
-            {isId ? `Belum ada laporan dalam ${maxAge} jam terakhir.` : `No reports in the last ${maxAge} hours.`}
-          </p>
+          <div className="report-empty">
+            <p className="report-empty-title">
+              {isId ? `Belum ada laporan dalam ${maxAge} jam terakhir.` : `No reports in the last ${maxAge} hours.`}
+            </p>
+            <p>
+              {isId
+                ? "Biasanya ini berarti tidak ada genangan yang dilaporkan. Kalau air mulai naik di sekitar Anda, kabari warga lain di sini."
+                : "Usually this means no waterlogging has been reported. If water starts rising near you, tell others here."}
+            </p>
+            <ul>
+              {(isId
+                ? ["Lokasi (ketuk peta atau pakai GPS)", "Perkiraan tinggi air: semata kaki, selutut, sepinggang", "Foto bila aman mengambilnya"]
+                : ["Where (tap the map or use GPS)", "Rough water depth: ankle, knee, waist", "A photo if it is safe to take one"]
+              ).map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            {!showForm && (
+              <button type="button" className="btn btn-ghost" onClick={() => { setShowForm(true); setSent(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                {isId ? "Kirim laporan" : "Send a report"}
+              </button>
+            )}
+          </div>
         )}
         <ul className="report-list">
           {visible.map((r) => (

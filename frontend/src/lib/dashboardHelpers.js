@@ -266,11 +266,10 @@ export function buildStatusDesc(riskData, isId) {
     const rfNote = rainfall > 5
       ? (isId ? ` Sedang hujan ${Math.round(rainfall)} mm/jam.` : ` It's raining ${Math.round(rainfall)} mm/h.`)
       : "";
-    const dNote = "";
     // Posts at Siaga 2 or 1 are named in the strip under the status, so this sentence does not repeat them.
     return isId
-      ? `Belum perlu bersiap, cukup dipantau.${lNote}${dNote}${tNote}${rfNote}`
-      : `No need to get ready yet, just keep watch.${lNote}${dNote}${tNote}${rfNote}`;
+      ? `Belum perlu bersiap, cukup dipantau.${lNote}${tNote}${rfNote}`
+      : `No need to get ready yet, just keep watch.${lNote}${tNote}${rfNote}`;
   }
 
   // aman — only claim "all normal" when every post really is below Waspada,

@@ -26,7 +26,18 @@ const BAND_COLOR = ["var(--safe)", "var(--wsp)", "var(--s2)", "var(--s1)"];
 const BAND_NAME = ["Normal", "Siaga 3", "Siaga 2", "Siaga 1"];
 
 // Days whose recorded status is known to be wrong, with the reason: shown under the day instead of rewriting the log.
+const GATE_NOTE = {
+  id: "Status Sangat tinggi hari ini adalah galat sistem: pintu air Jembatan Merah dibuka-tutup dan airnya terbaca naik cepat. Sudah diperbaiki 30 Nov.",
+  en: "The Very high status this day was a system error: the Jembatan Merah gate was worked and its water read as a fast rise. Fixed 30 Nov.",
+};
 const KNOWN_ISSUES = {
+  "2026-11-27": GATE_NOTE,
+  "2026-11-28": GATE_NOTE,
+  "2026-11-30": GATE_NOTE,
+  "2026-11-29": {
+    id: "Tinggi sebentar dari aturan cadangan saat model harian mati (data hujan NASA bolong). Tidak ada laporan banjir. Model diperbaiki 30 Nov.",
+    en: "Briefly High from the fallback rules while the daily model was down (gaps in NASA rain data). No flood was reported. Fixed 30 Nov.",
+  },
   "2026-11-24": {
     id: "Sebagian besar status Sangat tinggi hari ini adalah galat sistem (kenaikan kecil di Katulampa terbaca sebagai banjir kiriman). Sudah diperbaiki 25 Nov.",
     en: "Most of this Very high status was a system error (a small rise at Katulampa read as an upstream surge). Fixed 25 Nov.",
@@ -67,6 +78,7 @@ function summariseDay(rows) {
   return {
     top, peak, ruled, rows,
     aboveHours: above.length * 0.25,
+    topHours: atTop.length * 0.25,
     from: above[0]?.t ?? null,
     to: above[above.length - 1]?.t ?? null,
   };
@@ -106,7 +118,7 @@ export default function History() {
     return () => ctrl.abort();
   }, [days]);
 
-  const decisions = data?.decisions ?? [];
+  const decisions = useMemo(() => data?.decisions ?? [], [data]);
   const keys = useMemo(() => lastDays(days), [days]);
   const byDay = useMemo(() => {
     const groups = {};
@@ -140,11 +152,21 @@ export default function History() {
 
   const logged = keys.filter((k) => byDay[k]).length;
   const hot = dayCounts.WARNING + dayCounts.DANGER;
+  // High days that were a known system error (KNOWN_ISSUES), so the summary does not read as a run of real alarms.
+  const hotErr = keys.filter((k) => byDay[k] && RANK[byDay[k].top] >= RANK.WARNING && KNOWN_ISSUES[k]).length;
   const summary = !logged
     ? (isId ? "Belum ada data untuk rentang ini." : "No data for this range yet.")
     : isId
-      ? `${dayCounts.SAFE} dari ${logged} hari peluangnya Rendah sepanjang hari.${hot ? ` Tinggi atau sangat tinggi: ${hot} hari.` : ""}`
-      : `${dayCounts.SAFE} of ${logged} days stayed Low all day.${hot ? ` High or very high: ${hot} days.` : ""}`;
+      ? `${dayCounts.SAFE} dari ${logged} hari peluangnya Rendah sepanjang hari.${hot ? ` Tinggi atau sangat tinggi: ${hot} hari${hotErr ? `, ${hotErr} di antaranya galat sistem yang sudah diperbaiki` : ""}.` : ""}`
+      : `${dayCounts.SAFE} of ${logged} days stayed Low all day.${hot ? ` High or very high: ${hot} days${hotErr ? `, ${hotErr} of them a system error, now fixed` : ""}.` : ""}`;
+
+  // The daily model off for 2 h or more at the end of the log (it failed silently on 29-30 Nov 2026): say so.
+  const modelOffSince = useMemo(() => {
+    let i = decisions.length;
+    while (i > 0 && decisions[i - 1].daily_p == null && decisions[i - 1].source !== "replay") i -= 1;
+    const run = decisions.length - i;
+    return run >= 8 ? decisions[i].t : null;
+  }, [decisions]);
 
   const rainDays = data?.rain?.days ?? [];
   const postRows = useMemo(() => {
@@ -202,6 +224,13 @@ export default function History() {
         <div className="hist fade-in">
           <section className="hist-summary" aria-label={isId ? "Ringkasan" : "Summary"}>
             <p className="hist-lead">{summary}</p>
+            {modelOffSince && (
+              <p className="hist-issue" role="note">
+                {isId
+                  ? `Model harian tidak aktif sejak ${formatWibAt(modelOffSince, true)} WIB; status sementara memakai aturan pos sungai.`
+                  : `The daily model has been off since ${formatWibAt(modelOffSince, false)} WIB; the status uses the river-post rules for now.`}
+              </p>
+            )}
             <div className="hist-share" role="img"
                  aria-label={share.map((s) => `${names[s.level]} ${Math.round(s.share * 100)}%`).join(", ")}>
               {share.map((s) => (s.share > 0 ? <i key={s.level} style={{ flex: s.share, background: LEVEL_COLOR[s.level] }} /> : null))}
@@ -247,8 +276,8 @@ export default function History() {
                     {sel.top === "SAFE"
                       ? (isId ? " sepanjang hari." : " all day.")
                       : isId
-                        ? ` · di atas Rendah ${hoursText(sel.aboveHours, true)} jam (${formatWibAt(sel.from, true, { date: false })}–${formatWibAt(sel.to, true, { date: false })} WIB)`
-                        : ` · above Low ${hoursText(sel.aboveHours, false)} h (${formatWibAt(sel.from, false, { date: false })}–${formatWibAt(sel.to, false, { date: false })} WIB)`}
+                        ? ` sekitar ${hoursText(sel.topHours, true)} jam${sel.topHours < sel.aboveHours ? `; di atas Rendah ${hoursText(sel.aboveHours, true)} jam` : ""} (${formatWibAt(sel.from, true, { date: false })}–${formatWibAt(sel.to, true, { date: false })} WIB)`
+                        : ` for about ${hoursText(sel.topHours, false)} h${sel.topHours < sel.aboveHours ? `; above Low ${hoursText(sel.aboveHours, false)} h` : ""} (${formatWibAt(sel.from, false, { date: false })}–${formatWibAt(sel.to, false, { date: false })} WIB)`}
                   </p>
                   {sel.top !== "SAFE" && (
                     <p className="hist-muted">

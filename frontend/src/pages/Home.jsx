@@ -76,7 +76,7 @@ export default function Home({ setRiskContext, riskLevel }) {
   }, [riskData, setRiskContext]);
 
   // ── Real station counts from DSDADKI sensors (NOT derived from ML zones) ──
-  const stations    = riskData?.stations ?? [];
+  const stations    = useMemo(() => riskData?.stations ?? [], [riskData]);
   const realSiaga1  = useMemo(() => stations.filter(s => postRiskLevel(s) === "SIAGA_1").length, [stations]);
   // A chronically high post at Siaga 2 (Cengkareng Drain, two sea posts) keeps its official status but does not alarm.
   const realSiaga2  = useMemo(() => stations.filter(s => postRiskLevel(s) === "SIAGA_2" && !s.chronic).length, [stations]);

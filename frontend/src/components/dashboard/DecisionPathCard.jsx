@@ -117,6 +117,13 @@ export default function DecisionPathCard({ riskData }) {
                   : (isId ? "dari aturan pos sungai." : "from the river-post rules.")}
             </span>
           </p>
+          {decision.held_from && (
+            <p>
+              {isId
+                ? `Bacaan terakhir lebih rendah (${names[decision.held_from] ?? "Rendah"}). Status baru turun bila bacaan 15 menit berikutnya juga lebih rendah.`
+                : `The latest reading is lower (${names[decision.held_from] ?? "Low"}). The status drops only if the next reading, 15 minutes later, is lower too.`}
+            </p>
+          )}
         </li>
       </ol>
     </div>

@@ -683,7 +683,7 @@ def _check_snapshot_store() -> None:
 
 
 @app.get("/readyz")
-async def readiness() -> dict[str, str]:
+async def readiness() -> dict:
     """
     Ready when what the live endpoint depends on answers: the snapshot store and
     the model thresholds. The direct Postgres pool is checked only when the
@@ -698,7 +698,13 @@ async def readiness() -> dict[str, str]:
                     cur.fetchone()
                 conn.commit()
         _canonical_default_thresholds()
-        return {"status": "ready"}
+        # Informational only (never 503): whether the daily model is serving today, and why not.
+        from realtime_native import daily_model
+
+        state = daily_model.current()
+        return {"status": "ready",
+                "daily_model": "ok" if state is not None else ("off" if not daily_model.enabled() else "unavailable"),
+                "daily_model_last_refresh": dict(daily_model.last_refresh)}
     except Exception as exc:
         raise HTTPException(
             status_code=503,

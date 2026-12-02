@@ -50,7 +50,11 @@ _SIAGA_SEVERITY: dict[str, float] = {
 # the city at Waspada or higher 92 % of the time. For the CITY STATUS these posts count one band lower
 # (Siaga 3 -> normal, Siaga 2 -> Siaga 3, Siaga 1 -> Siaga 2); each post still shows its official DSDA
 # status. FLOOD_CHRONIC_POSTS (comma-separated name fragments; empty = none) overrides the list.
-_DEFAULT_CHRONIC_POSTS = ("cengkareng drain", "pasar ikan", "marina ancol 1 (laut)")
+# Since 1 Dec 2026 the gate-operated posts too (Jembatan Merah, Istiqlal, Hek: Siaga 3+ on 58-94 % of days in the
+# 2016-2021 archive, and their band follows the gates): when the learned layer is down, the rules fallback (L1.8)
+# had set the whole city to Waspada from Jembatan Merah at Siaga 3 right after a gate move (30 Nov 2026).
+_DEFAULT_CHRONIC_POSTS = ("cengkareng drain", "pasar ikan", "marina ancol 1 (laut)",
+                          "jembatan merah", "istiqlal", "hek kramat jati")
 _ONE_BAND_LOWER = {"siaga1": "siaga2", "siaga2": "siaga3", "siaga3": "normal", "siaga4": "normal", "normal": "normal"}
 
 

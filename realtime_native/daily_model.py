@@ -49,6 +49,10 @@ _state: dict | None = None
 _rain_cache: dict = {}    # {"fetched": datetime, "start": Timestamp, "daily": {...}, "strict": {...}}
 _water_cache: dict = {}   # {date: city water features of that WIB day (dict) or None}
 _file_cache: dict = {}    # {half-hour (UTC): {cell: rate}} read from GES DISC files
+# The last refresh's outcome, for /readyz: it failed silently for two days on 29-30 Nov 2026.
+last_refresh: dict = {"at": None, "ok": None, "reason": None}
+_hole_misses: dict = {}   # {half-hour (UTC): when a hole fill found no file}; retried after HOLE_RETRY
+HOLE_RETRY = timedelta(hours=6)
 _post_cache: dict = {}    # {date: {river post key: highest status that WIB day}} (the wilayah layer reads D-1)
 
 
@@ -140,15 +144,34 @@ def _with_recent_files(rates: dict, cells: list[str], start_utc: pd.Timestamp, e
         have = r.dropna().index
         have = have.tz_localize("UTC") if have.tz is None else have.tz_convert("UTC")
         holes |= set(grid.difference(have))
+    # A half-hour GES DISC does not serve either is not asked for again until HOLE_RETRY has passed (each try lists
+    # that day's directory while the heavy-job lock is held).
+    now = datetime.now(timezone.utc)
+    for ts in [ts for ts, at in _hole_misses.items() if now - at >= HOLE_RETRY or ts < gap_start]:
+        del _hole_misses[ts]
+    holes -= set(_hole_misses)
     if not holes:
         return rates
-    try:
-        filled = fetch_recent(cells, min(holes), max(holes) + pd.Timedelta(minutes=30), cache=_file_cache, only=holes)
-    except ImergUnavailable as exc:
-        logger.warning("daily_model IMERG hole fill unavailable: %s", exc)
-        return rates
-    logger.info("daily_model filled %d IMERG half-hours missing from Giovanni", len(holes))
-    return {c: _utc(rates[c]).combine_first(filled[c]) if not filled[c].empty else rates[c] for c in cells}
+    filled: dict[str, list[pd.Series]] = {c: [] for c in cells}
+    # One call per UTC day that has holes, so only those days' directories are listed.
+    for day in sorted({ts.floor("D") for ts in holes}):
+        wanted = {ts for ts in holes if ts.floor("D") == day}
+        try:
+            got = fetch_recent(cells, min(wanted), max(wanted) + pd.Timedelta(minutes=30), cache=_file_cache, only=wanted)
+        except ImergUnavailable as exc:
+            logger.warning("daily_model IMERG hole fill unavailable: %s", exc)
+            break
+        for c in cells:
+            filled[c].append(got[c])
+    found = {ts for parts in filled.values() for part in parts for ts in part.dropna().index}
+    for ts in holes - found:
+        _hole_misses[ts] = now
+    logger.info("daily_model IMERG holes: %d filled from the files, %d not served", len(holes & found), len(holes - found))
+    out = {}
+    for c in cells:
+        parts = [p for p in filled[c] if not p.empty]
+        out[c] = _utc(rates[c]).combine_first(pd.concat(parts)) if parts else rates[c]
+    return out
 
 
 def _utc(series: pd.Series) -> pd.Series:
@@ -313,12 +336,15 @@ def refresh(now: datetime | None = None) -> dict | None:
             state["posts_d1"] = _post_cache.get(today - pd.Timedelta(days=1))
             state["computed_at_utc"] = now.astimezone(timezone.utc).isoformat(timespec="seconds")
             _state = state
+            last_refresh.update(at=now.isoformat(timespec="seconds"), ok=True, reason=None)
             logger.info("daily_model_refreshed date=%s lag=%s city_p=%.4f level=%s",
                         state["date"], state["lag_days"], state["city_probability"], state["city_level"])
             return state
         except (ImergUnavailable, DailyModelUnavailable) as exc:
+            last_refresh.update(at=now.isoformat(timespec="seconds"), ok=False, reason=str(exc)[:160])
             logger.warning("daily_model_unavailable reason=%s", exc)
         except Exception as exc:  # noqa: BLE001 - the site falls back to the monthly model
+            last_refresh.update(at=now.isoformat(timespec="seconds"), ok=False, reason=type(exc).__name__)
             logger.error("daily_model_failed error_type=%s error=%s", type(exc).__name__, exc)
         return None
 

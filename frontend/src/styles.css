@@ -1743,3 +1743,10 @@ button, input, select, textarea { font-family: inherit; }
 .level-scale li::before { content: ""; display: block; height: 6px; border-radius: 3px; background: currentColor; opacity: 0.22; margin-bottom: 0.3rem; }
 .level-scale li.on::before { opacity: 1; }
 .level-scale li.cur { opacity: 1; font-weight: 800; }
+
+/* Laporan with no reports: say what the empty list means and what a good report holds (was one grey line). */
+.report-empty { border: 1px dashed var(--line-2); border-radius: var(--r); padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; max-width: 46rem; }
+.report-empty p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+.report-empty .report-empty-title { color: var(--text); font-weight: 700; font-size: 1rem; }
+.report-empty ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+.report-empty .btn { justify-self: start; min-height: 44px; }

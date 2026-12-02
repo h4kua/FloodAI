@@ -16,7 +16,8 @@ def test_ready_when_snapshot_store_answers(monkeypatch):
     with patch("db.supabase_client.get_supabase_client", return_value=MagicMock()):
         response = TestClient(app).get("/readyz", headers=_HEADERS)
     assert response.status_code == 200
-    assert response.json() == {"status": "ready"}
+    assert response.json()["status"] == "ready"
+    assert response.json()["daily_model"] in ("ok", "off", "unavailable")  # informational, never a 503
 
 
 def test_not_ready_when_snapshot_store_fails(monkeypatch):

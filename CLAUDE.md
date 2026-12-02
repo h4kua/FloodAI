@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (685, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (37: flood roads, shelter ranking,
+- Tests: `tests/` (690, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (37: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
@@ -209,6 +209,22 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
 ## Resolved
+- 2026-12-01 (later): the status may rise at once but drops only after two lower snapshots in a row
+  (`inference._hold_before_drop`, live only, never shows a level below the engine's; `decision.held_from` and a line in the
+  AI tab say when it is holding). Replay on 14 days of live decisions: level changes 78 -> 61. `/readyz` adds `daily_model`
+  (ok/off/unavailable) and `daily_model_last_refresh` (informational, never 503); Riwayat says "Model harian tidak aktif sejak
+  ..." when the last 2 h of decisions have no daily chance, its summary says how many high days were known system errors, and
+  29 Nov carries a note. Laporan with no reports explains the empty list and what a useful report holds (was one grey line).
+  Static checks (ruff, eslint react-hooks): no crash-level findings.
+- 2026-12-01: bug sweep after the rename. The backend explanation (`realtime_native/inference.py`, shown in the AI tab and
+  Telegram) and the chat prompt (`api/chat_knowledge.txt`) still used Waspada/Siaga/Bahaya; both now say Sedang/Tinggi/Sangat
+  tinggi (the chat keeps Siaga 1/2/3 for single posts). The offline chat (`lib/floodAgent.js`) described a "Skor Risiko 0-100"
+  with "~94 % akurasi" that no longer exists; it now explains the four levels. English "aman" label was still "Safe".
+  Gate-operated posts (Jembatan Merah, Istiqlal, Hek) now also count one band lower for the city status (added to
+  `_DEFAULT_CHRONIC_POSTS`), so the rules fallback no longer sets Sedang from a gate move. IMERG hole fill: one call per day
+  with holes, and a half-hour GES DISC does not serve is skipped for `HOLE_RETRY` (6 h). Riwayat notes the gate false alarms
+  on 27, 28 and 30 Nov, and a day reads "Sangat tinggi sekitar 2 jam; di atas Rendah 23 jam" (it said only "di atas Rendah 23
+  jam", as if the top level had lasted 23 h).
 - 2026-11-30: false "Bahaya!" again (six one-snapshot flashes on 30 Nov, also 27-28 Nov) and the map showed no flood-prone area.
   Cause: rule L1.6 (rapid rise) fired on P.A. Jembatan Merah 1, a gate-operated post that jumps 33-38 cm in one 15-minute step
   whenever its gate is worked (a dozen times on 28-30 Nov, 0.13-0.16 of its Siaga 1) and then sits at Siaga 3. Now the rapid
