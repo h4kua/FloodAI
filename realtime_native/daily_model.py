@@ -153,20 +153,25 @@ def _with_recent_files(rates: dict, cells: list[str], start_utc: pd.Timestamp, e
     if not holes:
         return rates
     filled: dict[str, list[pd.Series]] = {c: [] for c in cells}
+    asked: set = set()   # holes on days GES DISC answered; only these can be marked as not served
     # One call per UTC day that has holes, so only those days' directories are listed.
     for day in sorted({ts.floor("D") for ts in holes}):
         wanted = {ts for ts in holes if ts.floor("D") == day}
         try:
             got = fetch_recent(cells, min(wanted), max(wanted) + pd.Timedelta(minutes=30), cache=_file_cache, only=wanted)
         except ImergUnavailable as exc:
+            # A failed request (e.g. ConnectionError) says nothing about the files: retry on the next refresh,
+            # not after HOLE_RETRY (2 Dec 2026: one network error kept every hole blocked for 6 h).
             logger.warning("daily_model IMERG hole fill unavailable: %s", exc)
             break
+        asked |= wanted
         for c in cells:
             filled[c].append(got[c])
     found = {ts for parts in filled.values() for part in parts for ts in part.dropna().index}
-    for ts in holes - found:
+    for ts in asked - found:
         _hole_misses[ts] = now
-    logger.info("daily_model IMERG holes: %d filled from the files, %d not served", len(holes & found), len(holes - found))
+    logger.info("daily_model IMERG holes: %d filled from the files, %d not served, %d not asked",
+                len(holes & found), len(asked - found), len(holes - asked))
     out = {}
     for c in cells:
         parts = [p for p in filled[c] if not p.empty]

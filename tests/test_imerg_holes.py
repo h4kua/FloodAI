@@ -37,3 +37,20 @@ def test_holes_are_filled_per_day_and_misses_are_remembered(monkeypatch):
     calls.clear()
     dm._with_recent_files(dict(rates), ["c"], start, end)
     assert all(missing not in c for c in calls if c is not None)  # the miss is not asked for again
+
+
+def test_failed_request_does_not_block_holes(monkeypatch):
+    """A request that fails (network error) says nothing about the files: those holes are tried again next refresh."""
+    dm._file_cache.clear()
+    dm._hole_misses.clear()
+    start = pd.Timestamp("2026-11-20 17:00", tz="UTC")
+    end = pd.Timestamp("2026-11-30 06:00", tz="UTC")
+    holes = {pd.Timestamp("2026-11-25 03:00", tz="UTC"), pd.Timestamp("2026-11-26 10:30", tz="UTC")}
+    rates = {"c": _series(start, end - pd.Timedelta(days=1), skip=holes)}
+
+    def failing_fetch(*_a, **_k):
+        raise dm.ImergUnavailable("GES DISC request failed: ConnectionError")
+
+    monkeypatch.setattr(dm, "fetch_recent", failing_fetch)
+    dm._with_recent_files(dict(rates), ["c"], start, end)
+    assert not (holes & set(dm._hole_misses))
