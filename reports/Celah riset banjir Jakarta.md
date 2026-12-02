@@ -212,3 +212,37 @@ Found but not read (publisher unreachable or 403): Jurnal Air Indonesia 2018 on 
 ([10.29122/jai.v4i1.2394](https://doi.org/10.29122/jai.v4i1.2394)), Jurnal Alami 2018 on DKI Jakarta flood susceptibility
 from geomorphology ([10.29122/alami.v2i1.2259](https://doi.org/10.29122/alami.v2i1.2259)), JTIIK 2024 on flood-prone rainfall
 with LSTM and Isolation Forest ([10.25126/jtiik.938718](https://doi.org/10.25126/jtiik.938718)). Read them before citing.
+
+### SINTA ranks (read in a browser on sinta.kemdiktisaintek.go.id, 2 December 2026)
+
+| Ref. | Journal | SINTA |
+|---|---|---|
+| [95] | Jurnal Sumber Daya Air (Puslitbang SDA) | S3 |
+| [96] | JMTS: Jurnal Mitra Teknik Sipil (Univ. Tarumanagara) | S4 |
+| [97] | Multitek Indonesia (Univ. Muhammadiyah Ponorogo) | S4 |
+| [98] | Jurnal Riset Jakarta (Dewan Riset Daerah DKI) | S5 |
+| [99] | JEMATECH (Univ. Sains Al-Qur'an) | S4 |
+| [100] | JSINBIS (Univ. Diponegoro) | S2 |
+| [101] | Megasains (BMKG GAW Bukittinggi) | not found in SINTA |
+| [102] | IEEE ITIS 2022 | conference, not ranked by SINTA |
+| [103] | Jurnal Alami (BPPT) | S3 |
+| [91] | INTEC: Information Technology Education Journal (UNM) | S2 |
+| - | J-ICOM (Univ. Samudra), Haris et al. 2024 | S4 |
+| - | Sci-tech Journal, Wardoyo 2026 | S5 |
+| - | Jurnal Teknik Informatika (UIN Jakarta), Wibowo & Achadi 2026 | S2 |
+| - | JTIIK (Univ. Brawijaya) | S2 |
+| - | Jurnal Air Indonesia (BPPT) | not found in SINTA |
+
+[101] is the only cited journal without a SINTA rank; if the supervisor asks for accredited sources, Ramadhan et al. 2022b
+(*Remote Sensing* 14(5), 1172, IMERG vs gauges over Indonesia) can replace it once its abstract is read.
+
+### The three articles read on 2 December 2026 (abstracts via OpenAlex)
+
+- Dahlia, S., Nurharsono, T., & Rosyidin, W. F. (2018). Analisis kerawanan banjir menggunakan pendekatan geomorfologi di DKI
+  Jakarta. *Jurnal Alami* 2(1). Elevation, slope and landform scored and overlaid: high susceptibility 27,217 ha, mostly in the
+  north; the abstract reports no check against recorded floods. Cited as [103] in Gap 4 (our DEMNAS test found recorded floods
+  in the river valleys, not the low north).
+- Nugroho, S. P. (2018). Analisis curah hujan penyebab banjir besar di Jakarta pada awal Februari 2007. *Jurnal Air Indonesia*
+  4(1). Ciliwung catchment mean 142.5 mm/day, about a 100-year return period. Not cited.
+- Wijayanto, A., Sugiharto, A., & Santoso, R. (2024). Identifikasi dini curah hujan berpotensi banjir menggunakan LSTM dan
+  Isolation Forest. *JTIIK*. BMKG rainfall in Semarang, LSTM RMSE 4.37; not Jakarta. Not cited.
