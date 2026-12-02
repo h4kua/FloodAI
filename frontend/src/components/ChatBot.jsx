@@ -53,6 +53,20 @@ export default function ChatBot({ riskContext = {} }) {
     t("chat.q1"), t("chat.q2"), t("chat.q3"), t("chat.q4"),
   ];
   const bottomRef = useRef(null);
+  // The floating button covered whatever scrolled under it (the "Cek" button on phones): it now slides away while
+  // the page scrolls down and comes back on the way up or near the top.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 120 || y < lastY - 8) setTucked(false);
+      else if (y > lastY + 8) setTucked(true);
+      if (Math.abs(y - lastY) > 8) lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -76,7 +90,7 @@ export default function ChatBot({ riskContext = {} }) {
     : "AI Online";
 
   return (
-    <div className="chatbot-fab">
+    <div className={`chatbot-fab${tucked && !open ? " is-tucked" : ""}`}>
       {open && (
         <div className="chatbot-panel">
           {/* Header */}
