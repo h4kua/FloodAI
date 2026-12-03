@@ -122,7 +122,7 @@ def live(start: pd.Timestamp, labels: str | None, archive_sedang: dict | None = 
 def live_collect(start: pd.Timestamp, labels: str | None):
     import live_validation as lvd
     from realtime_native import daily_model, decision_layer, daily_features as dfe
-    from services.snapshot_refresh import drop_stale_posts
+    from services.snapshot_refresh import drop_bad_posts
 
     end = daily_model.wib_date()
     rows = lvd.history(start, end)
@@ -140,7 +140,7 @@ def live_collect(start: pd.Timestamp, labels: str | None):
             c[1] += int(s >= 1)
             c[2] += int(s >= 2)
             c[3] += int(s >= 3)
-        fresh = drop_stale_posts(r).get("poskobanjir")  # what the served code reads
+        fresh = drop_bad_posts(r).get("poskobanjir")  # what the served code reads
         st, now = states.get(day), decision_layer.water_now(fresh)
         if st is None or now is None:
             continue

@@ -68,6 +68,24 @@ def test_post_series_and_daily_bands(monkeypatch):
     assert bands == {"P.A. Manggarai 1": {"2026-11-17": 1}}  # both readings are 17 Nov in WIB; the pump has no limits
 
 
+
+def test_post_chart_skips_frozen_and_implausible_readings(monkeypatch):
+    post = {"nama_pintu_air": "P.A. Manggarai 1", "siaga3": "750", "siaga2": "850", "siaga1": "950",
+            "status_siaga": "Status : Normal"}
+    other = {"nama_pintu_air": "P.A. Karet 1", "tinggi_air": "300", "siaga1": "600", "status_siaga": "Status : Normal"}
+    rows = [
+        {"fetched_at": "2026-11-17T03:00:00+00:00", "poskobanjir": [
+            {**post, "tinggi_air": "700", "tanggal": "2026-11-17 09:55:00"}, {**other, "tanggal": "2026-11-17 09:55:00"}]},
+        # Manggarai still sends its 09:55 reading five hours later: a gap, not a flat line.
+        {"fetched_at": "2026-11-17T08:00:00+00:00", "poskobanjir": [
+            {**post, "tinggi_air": "700", "tanggal": "2026-11-17 09:55:00"}, {**other, "tanggal": "2026-11-17 14:55:00"}]},
+        {"fetched_at": "2026-11-17T09:00:00+00:00", "poskobanjir": [  # 2,400 cm: more than twice its Siaga 1
+            {**post, "tinggi_air": "2400", "tanggal": "2026-11-17 15:55:00"}, {**other, "tanggal": "2026-11-17 15:55:00"}]},
+    ]
+    monkeypatch.setattr(history_service, "_post_rows", lambda days, **kw: iter(rows))
+    series = history_service.post_series("P.A. Manggarai 1", 2)
+    assert [(p["t"], p["cm"]) for p in series["points"]] == [("2026-11-17T03:00:00+00:00", 700.0)]
+
 def test_posts_daily_reads_each_finished_day_once(monkeypatch):
     calls = []
 

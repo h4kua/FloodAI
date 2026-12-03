@@ -7,7 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import { Circle, CircleMarker, Pane, Polyline, Popup, useMapEvents } from "react-leaflet";
 import { useApp } from "../lib/appContext";
 import { RISK_RADIUS_M, areasByPost, postKey, riverForPost } from "../lib/floodRoads";
-import { postClass } from "../lib/dashboardHelpers";
+import { postClass, setAsideNote } from "../lib/dashboardHelpers";
 import postRivers from "../data/postRivers.json";
 import areaChance from "../data/activeAreaChance.json";
 import PostTrend from "./PostTrend";
@@ -114,6 +114,29 @@ export function PopupKeeper() {
  * (src/data/postRivers.json), and the popup counts the active flood-prone areas
  * (`floodPoints`) the post makes active.
  */
+// Posts whose reading is frozen, stale or implausible (backend drop_bad_posts): grey, small, under the live posts.
+// They count in no status and light no area; the popup says since when.
+export const SET_ASIDE_COLOR = "#9ca3af";
+export function SetAsideMarkers({ posts = [], small = false }) {
+  const { theme, lang } = useApp();
+  const isId = lang === "id";
+  return posts.filter((p) => p.lat != null && p.lon != null).map((p) => (
+    <CircleMarker
+      key={`aside-${p.nama}`}
+      center={[p.lat, p.lon]}
+      radius={small ? 5 : 6}
+      pathOptions={{ fillColor: SET_ASIDE_COLOR, fillOpacity: 0.7, color: theme === "dark" ? "#ffffff" : "#15171a", weight: 1, opacity: 0.6, dashArray: "2 2" }}
+    >
+      <Popup {...popupPad}>
+        <div style={{ minWidth: 180 }}>
+          <p style={{ fontWeight: 700, marginBottom: 4, fontSize: 13 }}>{p.nama}</p>
+          <p style={{ fontSize: 12, color: "var(--muted)", margin: 0 }}>{setAsideNote(p, isId)}</p>
+        </div>
+      </Popup>
+    </CircleMarker>
+  ));
+}
+
 export function StationMarkers({ stations = [], floodPoints = [], small = false, withTrend = false }) {
   const { theme, lang } = useApp();
   const isId = lang === "id";

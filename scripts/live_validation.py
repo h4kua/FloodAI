@@ -36,7 +36,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 from realtime_native import daily_features as dfe  # noqa: E402
 from realtime_native import daily_model, decision_layer  # noqa: E402
 from realtime_native.imerg_client import fetch_rate  # noqa: E402
-from services.snapshot_refresh import drop_stale_posts  # noqa: E402
+from services.snapshot_refresh import drop_bad_posts  # noqa: E402
 from utils.paths import PROCESSED_DATA_DIR, REPORTS_DIR  # noqa: E402
 
 NEWS = PROCESSED_DATA_DIR / "news_flood_reports_2026.csv"
@@ -141,7 +141,7 @@ def main() -> int:
     per_day, snaps = {}, {"learned": [], "rules": []}
     for r in rows:
         day = daily_model.wib_date(r["fetched_at"])
-        st, posts = states.get(day), drop_stale_posts(r).get("poskobanjir")  # as the live snapshot does
+        st, posts = states.get(day), drop_bad_posts(r).get("poskobanjir")  # as the live snapshot does
         now = decision_layer.water_now(posts)
         if st is None or now is None or day < start or day > end:
             continue

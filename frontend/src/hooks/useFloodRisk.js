@@ -75,6 +75,8 @@ export function useFloodRisk() {
         // Real DSDADKI station readings sorted by siaga ratio desc.
         // Each entry: { nama, tinggi_air, siaga1, ratio, status_siaga }
         stations: json.stations ?? [],
+        // Posts set aside as frozen, stale or implausible (shown greyed on the map, never counted).
+        stationsSetAside: json.stations_set_aside ?? [],
         // Transparent 18-vs-38 breakdown: { total, scored, excluded_uncalibrated[],
         // excluded_pump[], excluded_bad_datum[] } — explains why fewer stations
         // are shown than exist at the DSDADKI source.

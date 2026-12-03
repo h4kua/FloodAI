@@ -37,8 +37,8 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (691, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (38: flood roads, shelter ranking,
-  post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons)
+- Tests: `tests/` (695, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (40: flood roads, shelter ranking,
+  post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
   (`components/charts.jsx`, no chart library)
@@ -222,9 +222,16 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - 2026-12-03 (night): frozen DSDA readings. The feed keeps a post's last reading after it stops reporting: Rumah Jaga Kali
   Asin (Muara Angke) showed its 15 Nov 17:35 reading (294.6 cm, Siaga 2) as current 20-22 Nov; Karet 1 and Kaliduri send
   `tanggal` 0001-01-01 with 0 cm. 5 Nov-3 Dec: 3.8 % of readings > 3 h behind the snapshot's newest, 238 at Siaga 3+.
-  `services/snapshot_refresh.drop_stale_posts` moves such posts to `poskobanjir_stale` when the snapshot is built (no
-  rule, layer, map, Telegram reads them); `daily_model.posts_from_rows`, Riwayat's day bands and `live_validation` apply it
-  to older history rows too. Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
+  `services/snapshot_refresh.drop_bad_posts` moves such posts to `poskobanjir_set_aside` (each with a `set_aside` reason)
+  when the snapshot is built (no rule, layer, Telegram reads them); `daily_model.posts_from_rows`, Riwayat's day bands, the
+  map popup's post chart (`history_service._rows_for`, a gap instead of a flat line) and `live_validation` apply it to older
+  history rows too. Reasons: `stale` (> 3 h behind the snapshot's newest reading, or the 0001-01-01 placeholder),
+  `implausible` (above 2x its Siaga 1, or > 300 cm from DSDA's own previous reading: Katulampa 2 read 0 -> 540 -> 1.4 cm on
+  12 Nov, which made that day's Bahaya; the month's real maximum was Krukut at 1.36x Siaga 1) and `feed_stale` (every
+  timed post > 3 h behind the snapshot's own time: the whole feed stalled, so the posts drop out and the rules/L0 decide
+  as in a DSDA outage; the Beranda says "Data pos sungai belum diperbarui sejak ..."). A post back from being set aside has
+  its `tinggi_air_sebelumnya` dropped for that build (`_forget_gap_rises`), so the gap is no fast rise. The map shows set-aside
+  posts greyed with their last reading time (`stations_set_aside` in `/predict/realtime-native`, `SetAsideMarkers`). Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
   left out of every status. Two level rules were tested and NOT adopted (`scripts/level_rule_experiment.py`,
   `artifacts/reports/level_rule_experiment.md`, lag 1, test 2019-2021 + 2025): (1) Bahaya from the layer only with a post
   at Siaga 2+: the 41 layer-only Bahaya test snapshots flooded on 88 % (large 54 %; leave-one-year-out over all years gave

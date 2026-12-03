@@ -6,7 +6,7 @@
 */
 import { useState } from "react";
 import { useApp } from "../../lib/appContext";
-import { formatDataTime, dataAgeMinutes, trendDisplay, STALE_STATUS_MIN } from "../../lib/dashboardHelpers";
+import { formatDataTime, dataAgeMinutes, riverFeedStaleSince, setAsideTime, trendDisplay, STALE_STATUS_MIN } from "../../lib/dashboardHelpers";
 
 /* Split the model's interpretation into a one-sentence lead + the remainder.
    Only the FIRST boundary matters; the rest is shown verbatim on demand. */
@@ -76,6 +76,26 @@ export function ModelOutputCard({ riskData, children }) {
 }
 
 /* ── Stale data warning — tampil kalau snapshot > 30 menit ─────────────── */
+// The whole DSDA river feed stalled (every post set aside as feed_stale): the status then rests on rain, the
+// daily model and BMKG, like a DSDA outage. Say so calmly; the posts stay on the map greyed.
+export function RiverFeedBanner({ setAside }) {
+  const { lang } = useApp();
+  const isId = lang === "id";
+  const since = riverFeedStaleSince(setAside);
+  if (!since) return null;
+  const when = setAsideTime({ tanggal: since }, isId);
+  return (
+    <div className="stale-banner">
+      <span aria-hidden="true">i</span>
+      <span>
+        {isId
+          ? `Data pos sungai belum diperbarui sejak ${when}. Sementara itu status memakai data hujan dan cuaca.`
+          : `River post data has not updated since ${when}. Until it does, the status uses rain and weather data.`}
+      </span>
+    </div>
+  );
+}
+
 export function StaleDataBanner({ snapshotFetchedAt }) {
   const { lang } = useApp();
   const isId = lang === "id";

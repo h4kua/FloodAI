@@ -6,7 +6,7 @@ import BaseTiles from "./BaseTiles";
 import floodProneZones from "../data/floodProneZones.json";
 import postRivers from "../data/postRivers.json";
 import { ACTIVE_AREA_MIN_RANK, activeFloodPoints } from "../lib/floodRoads";
-import { ActiveFloodAreas, AREA_COLOR, PopupKeeper, StationMarkers } from "./mapLayers";
+import { ActiveFloodAreas, AREA_COLOR, PopupKeeper, SET_ASIDE_COLOR, SetAsideMarkers, StationMarkers } from "./mapLayers";
 import WeatherLayer, { WeatherPatterns, weatherKey } from "./WeatherLayer";
 import { byWilayahKey } from "../lib/wilayahWeather";
 
@@ -56,7 +56,7 @@ function FitJakarta() {
 // station coords are available — NOT used when real stations are shown.
 // weatherWilayah: the backend's OpenWeather reading per kota (riskData.openweatherWilayah),
 // the same data as the "Weather now by area" cards; onWeatherPick(kota) opens those cards.
-export default function FloodMap({ riskScore = 45, stations = [], rainfall = 0, weatherWilayah = {}, onWeatherPick, pickedWilayah = null }) {
+export default function FloodMap({ riskScore = 45, stations = [], setAside = [], rainfall = 0, weatherWilayah = {}, onWeatherPick, pickedWilayah = null }) {
   const t = useT();
   const { theme, lang } = useApp();
   const isId = lang === "id";
@@ -183,6 +183,7 @@ export default function FloodMap({ riskScore = 45, stations = [], rainfall = 0, 
 
         {/* Active flood-prone areas, then the posts on top (shared with the evacuation map) */}
         <ActiveFloodAreas points={floodPoints} />
+        <SetAsideMarkers posts={setAside} />
         <StationMarkers stations={mappedStations} floodPoints={floodPoints} withTrend />
         <PopupKeeper />
       </MapContainer>
@@ -209,6 +210,12 @@ export default function FloodMap({ riskScore = 45, stations = [], rainfall = 0, 
             {t(key)}
           </div>
         ))}
+        {setAside.some((p) => p.lat != null && p.lon != null) && (
+          <div className="legend-row">
+            <span className="legend-dot" style={{ background: SET_ASIDE_COLOR, opacity: 0.7 }} />
+            {isId ? "Pos tanpa data baru (tidak dipakai)" : "Post without new data (not used)"}
+          </div>
+        )}
         <div className="legend-row">
           <span className="legend-dot" style={{ background: "rgba(200, 16, 46, 0.12)", border: `1.5px solid ${AREA_COLOR}` }} />
           {floodPoints.length > 0

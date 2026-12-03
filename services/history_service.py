@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 
 from realtime_native import daily_features as dfe
-from services.snapshot_refresh import drop_stale_posts
+from services.snapshot_refresh import drop_bad_posts
 
 logger = logging.getLogger("flood.history")
 
@@ -191,9 +191,10 @@ def post_series(name: str, days: int) -> dict:
 
 
 def _rows_for(name: str, days: int):
-    """Only the one post of each stored row, so a 2-day series stays small."""
+    """Only the one post of each stored row, so a 2-day series stays small. A frozen, stale or implausible reading
+    (drop_bad_posts, judged against the whole row) leaves a gap instead of a flat line."""
     for row in _post_rows(days):
-        posts = [p for p in row.get("poskobanjir") or []
+        posts = [p for p in drop_bad_posts(row).get("poskobanjir") or []
                  if isinstance(p, dict) and (p.get("nama_pintu_air") or "").strip() == name.strip()]
         yield {"fetched_at": row["fetched_at"], "poskobanjir": posts}
 
@@ -224,7 +225,7 @@ def _bands_of(rows) -> dict:
     out: dict = {}
     for row in rows:
         day = pd.Timestamp(row["fetched_at"]).tz_convert("Asia/Jakarta").date().isoformat()
-        for p in drop_stale_posts(row).get("poskobanjir") or []:  # a frozen DSDA reading is no band
+        for p in drop_bad_posts(row).get("poskobanjir") or []:  # a frozen DSDA reading is no band
             if not isinstance(p, dict) or _num(p.get("siaga1")) is None:
                 continue  # pumps and posts without official limits
             level = dfe.status_level(p.get("status_siaga"))

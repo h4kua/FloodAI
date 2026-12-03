@@ -425,3 +425,35 @@ export function distanceKm(lat1, lon1, lat2, lon2) {
     + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(a));
 }
+
+/* ── Posts set aside (backend services/snapshot_refresh.drop_bad_posts) ─────
+   A frozen, stale or implausible reading counts in no status; the map shows the
+   post greyed with its last reading time instead of hiding it. */
+export function setAsideTime(post, isId) {
+  if (!post?.tanggal) return null;
+  const date = new Intl.DateTimeFormat(isId ? "id-ID" : "en-GB", {
+    timeZone: "Asia/Jakarta", day: "numeric", month: "short",
+  }).format(new Date(post.tanggal));
+  return `${date}, ${formatWib(post.tanggal)} WIB`;
+}
+
+export function setAsideNote(post, isId) {
+  if (post?.reason === "implausible") {
+    const cm = Math.round(post.tinggi_air ?? 0);
+    return isId
+      ? `Angka terakhir (${cm} cm) tidak wajar untuk pos ini, jadi tidak dipakai untuk status.`
+      : `The last value (${cm} cm) is not plausible for this post, so the status does not use it.`;
+  }
+  const when = setAsideTime(post, isId);
+  if (!when) return isId ? "Pos ini belum mengirim data, jadi tidak dipakai untuk status." : "This post has sent no reading, so the status does not use it.";
+  return isId
+    ? `Data terakhir ${when}. Belum ada data baru, jadi tidak dipakai untuk status.`
+    : `Last reading ${when}. Nothing newer yet, so the status does not use it.`;
+}
+
+// When every post was set aside because the whole river feed stalled: the newest reading's time, else null.
+export function riverFeedStaleSince(posts) {
+  if (!posts?.length || !posts.every((p) => p.reason === "feed_stale")) return null;
+  const times = posts.map((p) => p.tanggal).filter(Boolean);
+  return times.length ? times.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a)) : null;
+}

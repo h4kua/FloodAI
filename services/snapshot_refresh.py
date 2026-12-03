@@ -66,12 +66,20 @@ def _empty_snapshot() -> dict:
     }
 
 
-# DSDA keeps serving a post's last reading after the post stops reporting. Rumah Jaga Kali Asin (Muara Angke)
-# kept its 15 Nov 17:35 reading (294.6 cm, Siaga 2) in the feed until 22 Nov; P.A. Karet 1 and Kaliduri send
-# "0001-01-01" with 0 cm. 5 Nov-3 Dec 2026: 3.8 % of readings were > 3 h behind the newest one, 238 of them at
-# Siaga 3+. Such posts leave the snapshot (kept under "poskobanjir_stale"), so no rule, layer, map or
-# Riwayat reads them; the layer counts a missing post as normal, as in training.
+# Readings no rule, layer, map or Riwayat should read; they leave the snapshot for "poskobanjir_set_aside",
+# each with a "set_aside" reason. The layer counts a missing post as normal, as in training.
+# - stale: DSDA keeps serving a post's last reading after the post stops reporting. Rumah Jaga Kali Asin (Muara
+#   Angke) kept its 15 Nov 17:35 reading (294.6 cm, Siaga 2) until 22 Nov; P.A. Karet 1 and Kaliduri send
+#   "0001-01-01" with 0 cm. 5 Nov-3 Dec 2026: 3.8 % of readings were > 3 h behind the snapshot's newest, 238 at Siaga 3+.
+# - feed_stale: every post > 3 h behind the snapshot's own time (the whole feed stalled); the site then runs as in a
+#   DSDA outage (no posts, the rules and the daily model decide).
+# - implausible: above twice the post's Siaga 1 limit, or more than 300 cm from DSDA's own previous reading.
+#   Bendung Katulampa 2 read 0 -> 540 cm (Siaga 1 200) -> 1.4 cm on 12 Nov 2026 and set the city to Bahaya; the
+#   highest real reading of 5 Nov-3 Dec was Jembatan Kali Krukut at 1.36x its Siaga 1 (the 1 Dec flood). The
+#   300 cm jump rule is poskobanjir/processing/cleaner.py's, which only ever filtered the CSV, not the snapshot.
 _STALE_AFTER = timedelta(hours=3)
+_MAX_SIAGA1_MULTIPLE = 2.0
+_MAX_JUMP_CM = 300.0
 
 
 def _reading_time(record: dict) -> datetime | None:
@@ -87,21 +95,56 @@ def _reading_time(record: dict) -> datetime | None:
     return ts if ts.tzinfo else ts.replace(tzinfo=timezone(timedelta(hours=7)))  # naive = WIB
 
 
-def drop_stale_posts(snapshot: dict) -> dict:
-    """Move posts whose reading is > 3 h older than the snapshot's newest reading to poskobanjir_stale.
-    A post without a readable time stays (nothing to judge it by)."""
+def _num(value) -> float | None:
+    try:
+        return float(value) if value not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _implausible(record: dict) -> bool:
+    level, siaga1, before = _num(record.get("tinggi_air")), _num(record.get("siaga1")), _num(record.get("tinggi_air_sebelumnya"))
+    if level is None:
+        return False
+    if siaga1 and siaga1 > 0 and level > _MAX_SIAGA1_MULTIPLE * siaga1:
+        return True
+    return before is not None and abs(level - before) > _MAX_JUMP_CM
+
+
+def drop_bad_posts(snapshot: dict) -> dict:
+    """Move stale and implausible post readings to poskobanjir_set_aside (see above).
+    A post without a readable time is judged on its value only."""
     posts = snapshot.get("poskobanjir")
     if not isinstance(posts, list) or not posts:
         return snapshot
     times = [_reading_time(p) if isinstance(p, dict) else None for p in posts]
     real = [t for t in times if t is not None and t.year >= 2000]
-    if not real:
-        return snapshot
-    newest = max(real)
-    fresh, stale = [], []
+    newest = max(real) if real else None
+    fetched = _reading_time({"tanggal": str(snapshot.get("fetched_at_utc") or snapshot.get("fetched_at") or "")})
+    feed_stale = newest is not None and fetched is not None and fetched.year >= 2000 and fetched - newest > _STALE_AFTER
+    kept, aside = [], []
     for post, t in zip(posts, times):
-        (stale if t is not None and newest - t > _STALE_AFTER else fresh).append(post)
-    return {**snapshot, "poskobanjir": fresh, "poskobanjir_stale": stale}
+        if not isinstance(post, dict):
+            continue
+        reason = ("feed_stale" if feed_stale and t is not None else
+                  "stale" if t is not None and newest is not None and newest - t > _STALE_AFTER else
+                  "implausible" if _implausible(post) else None)
+        (aside.append({**post, "set_aside": reason}) if reason else kept.append(post))
+    return {**snapshot, "poskobanjir": kept, "poskobanjir_set_aside": aside}
+
+
+# Posts set aside in the previous built snapshot: when one comes back, DSDA's "previous reading" is the one from
+# before the gap, so its rise is not a 15-minute rise and must not feed the rapid-rise rule (L1.6).
+_last_set_aside: set[str] = set()
+
+
+def _forget_gap_rises(snapshot: dict) -> dict:
+    global _last_set_aside
+    for post in snapshot.get("poskobanjir") or []:
+        if str(post.get("nama_pintu_air")) in _last_set_aside:
+            post.pop("tinggi_air_sebelumnya", None)
+    _last_set_aside = {str(p.get("nama_pintu_air")) for p in snapshot.get("poskobanjir_set_aside") or []}
+    return snapshot
 
 
 def summarize_sources(snapshot: dict) -> dict:
@@ -205,8 +248,8 @@ async def build_fresh_snapshot() -> dict:
     empty = _empty_snapshot()
     for key in _SNAPSHOT_KEYS:
         snapshot.setdefault(key, empty[key])
-    snapshot = drop_stale_posts(snapshot)
-    if snapshot.get("poskobanjir_stale"):  # logged here only: history readers call drop_stale_posts per row
-        logger.info("snapshot_stale_posts n=%s names=%s", len(snapshot["poskobanjir_stale"]),
-                    [str(p.get("nama_pintu_air")) for p in snapshot["poskobanjir_stale"]][:10])
+    snapshot = _forget_gap_rises(drop_bad_posts(snapshot))
+    if snapshot.get("poskobanjir_set_aside"):  # logged here only: history readers call drop_bad_posts per row
+        logger.info("snapshot_posts_set_aside n=%s posts=%s", len(snapshot["poskobanjir_set_aside"]),
+                    [(str(p.get("nama_pintu_air")), p["set_aside"]) for p in snapshot["poskobanjir_set_aside"]][:10])
     return snapshot

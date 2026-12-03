@@ -9,7 +9,7 @@ import CollapsibleSection from "../components/shell/CollapsibleSection";
 import DecisionHero from "../components/dashboard/DecisionHero";
 import WilayahStatus from "../components/dashboard/WilayahStatus";
 import { StationPanel } from "../components/dashboard/StationSection";
-import { StaleDataBanner, ModelOutputCard } from "../components/dashboard/StatusModelSection";
+import { RiverFeedBanner, StaleDataBanner, ModelOutputCard } from "../components/dashboard/StatusModelSection";
 import { WilayahForecastGrid, ForecastPanel } from "../components/dashboard/ForecastSection";
 import { WeatherCurrentCard } from "../components/dashboard/WeatherSection";
 import { CrewAnalysisPanel } from "../components/dashboard/CrewAnalysisPanel";
@@ -109,6 +109,7 @@ export default function Home({ setRiskContext, riskLevel }) {
 
       {/* Data-integrity warning stays on top — trust before anything else */}
       <StaleDataBanner snapshotFetchedAt={riskData?.snapshotFetchedAt} />
+      <RiverFeedBanner setAside={riskData?.stationsSetAside} />
 
       {/* 1 — Is my area at risk right now? */}
       <DecisionHero riskData={riskData} siaga1Count={realSiaga1} siaga2Count={realSiaga2} usualSiaga2Count={usualSiaga2} />
@@ -124,7 +125,7 @@ export default function Home({ setRiskContext, riskLevel }) {
         <div className="panel-body" style={{ paddingBottom: "0.75rem" }}>
           <p className="panel-title" style={{ marginBottom: 0 }}>{t("map.title")}</p>
         </div>
-        <FloodMap riskScore={score} stations={stations} rainfall={riskData?.rainfall ?? 0}
+        <FloodMap riskScore={score} stations={stations} setAside={riskData?.stationsSetAside ?? []} rainfall={riskData?.rainfall ?? 0}
           weatherWilayah={riskData?.openweatherWilayah} onWeatherPick={pickWeather} pickedWilayah={pickedWilayah} />
       </div>
 

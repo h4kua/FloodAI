@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildStatusDesc, byPostSeverity, dailyTopKecamatan, distanceKm, formatChance, formatWibAt, groupStationsByWilayah, layerReasonText, layerTopReasons, modelLevelKey, postClass, postRiskLevel } from "./dashboardHelpers.js";
+import { buildStatusDesc, byPostSeverity, dailyTopKecamatan, distanceKm, formatChance, formatWibAt, groupStationsByWilayah, layerReasonText, layerTopReasons, modelLevelKey, postClass, postRiskLevel, riverFeedStaleSince, setAsideNote, setAsideTime } from "./dashboardHelpers.js";
 
 test("a post's level follows the band DSDA reports, not its ratio", () => {
   // 76% of Siaga 1 used to read "Siaga 2"; DSDA puts this post in Siaga 3.
@@ -96,4 +96,20 @@ test("backend levels map to badge keys; distances and WIB times", () => {
   assert.ok(d > 4 && d < 4.6, String(d));
   assert.equal(formatWibAt("2026-11-24T07:30:00Z", false, { date: false }), "14:30");
   assert.equal(formatWibAt(null, true), "");
+});
+
+test("a set-aside post says why and since when, calmly", () => {
+  const stale = { nama: "Rumah Jaga Kali Asin", tanggal: "2026-11-15T17:35:00+07:00", tinggi_air: 294.6, reason: "stale" };
+  assert.equal(setAsideTime(stale, true), "15 Nov, 17:35 WIB");
+  assert.match(setAsideNote(stale, true), /^Data terakhir 15 Nov, 17:35 WIB\. Belum ada data baru/);
+  assert.match(setAsideNote({ ...stale, tanggal: null }, false), /sent no reading/);
+  assert.match(setAsideNote({ reason: "implausible", tinggi_air: 540 }, true), /540 cm\) tidak wajar/);
+});
+
+test("the river feed counts as stalled only when every post is feed_stale", () => {
+  const a = { reason: "feed_stale", tanggal: "2026-12-03T08:00:00+07:00" };
+  const b = { reason: "feed_stale", tanggal: "2026-12-03T09:15:00+07:00" };
+  assert.equal(riverFeedStaleSince([a, b]), b.tanggal);
+  assert.equal(riverFeedStaleSince([a, { ...b, reason: "stale" }]), null);
+  assert.equal(riverFeedStaleSince([]), null);
 });

@@ -64,17 +64,56 @@ def test_save_history_sync_never_raises_on_client_failure():
         assert sr._save_history_sync(_SNAPSHOT) is False
 
 
-def test_stale_posts_leave_the_snapshot():
-    from services.snapshot_refresh import drop_stale_posts
+def test_bad_posts_leave_the_snapshot():
+    from services.snapshot_refresh import drop_bad_posts
 
-    snap = {"poskobanjir": [
-        {"nama_pintu_air": "P.A. Manggarai 1", "tanggal": "2026-11-21T09:00:00+07:00", "status_siaga": "Status : Normal"},
-        {"nama_pintu_air": "P.A. Depok 1", "tanggal": "2026-11-21T07:30:00", "status_siaga": "Status : Normal"},  # naive = WIB
+    snap = {"fetched_at_utc": "2026-11-21T02:10:00+00:00", "poskobanjir": [  # 09:10 WIB
+        {"nama_pintu_air": "P.A. Manggarai 1", "tanggal": "2026-11-21T09:00:00+07:00", "tinggi_air": "700", "siaga1": "950"},
+        {"nama_pintu_air": "P.A. Depok 1", "tanggal": "2026-11-21T07:30:00", "tinggi_air": "120"},  # naive = WIB
         {"nama_pintu_air": "Rumah Jaga Kali Asin", "tanggal": "2026-11-15T17:35:27", "status_siaga": "Status : Siaga 2"},
         {"nama_pintu_air": "P.A. Karet 1", "tanggal": "0001-01-01T00:00:00", "tinggi_air": "0"},
-        {"nama_pintu_air": "No time", "status_siaga": "Status : Normal"},
+        {"nama_pintu_air": "Bendung. Katulampa 2", "tanggal": "2026-11-21T09:00:00", "tinggi_air": "540", "siaga1": "200"},
+        {"nama_pintu_air": "Jumper", "tanggal": "2026-11-21T09:00:00", "tinggi_air": "400", "tinggi_air_sebelumnya": "50"},
+        {"nama_pintu_air": "No time", "tinggi_air": "10"},
     ]}
-    out = drop_stale_posts(snap)
+    out = drop_bad_posts(snap)
     assert [p["nama_pintu_air"] for p in out["poskobanjir"]] == ["P.A. Manggarai 1", "P.A. Depok 1", "No time"]
-    assert [p["nama_pintu_air"] for p in out["poskobanjir_stale"]] == ["Rumah Jaga Kali Asin", "P.A. Karet 1"]
-    assert drop_stale_posts({"poskobanjir": []}) == {"poskobanjir": []}
+    assert [(p["nama_pintu_air"], p["set_aside"]) for p in out["poskobanjir_set_aside"]] == [
+        ("Rumah Jaga Kali Asin", "stale"), ("P.A. Karet 1", "stale"), ("Bendung. Katulampa 2", "implausible"),
+        ("Jumper", "implausible")]
+    # The whole feed 4 h behind the snapshot: every timed post is set aside, as in a DSDA outage.
+    late = drop_bad_posts({**snap, "fetched_at_utc": "2026-11-21T06:10:00+00:00"})
+    assert [p["nama_pintu_air"] for p in late["poskobanjir"]] == ["No time"]
+    assert {p["set_aside"] for p in late["poskobanjir_set_aside"]} == {"feed_stale"}
+    assert drop_bad_posts({"poskobanjir": []}) == {"poskobanjir": []}
+
+
+def test_a_post_back_from_a_gap_has_no_rise():
+    from services import snapshot_refresh as sr
+
+    sr._last_set_aside = set()
+    gone = {"poskobanjir": [], "poskobanjir_set_aside": [{"nama_pintu_air": "P.A. Karet 1", "set_aside": "stale"}]}
+    sr._forget_gap_rises(gone)
+    back = {"poskobanjir": [{"nama_pintu_air": "P.A. Karet 1", "tinggi_air": "400", "tinggi_air_sebelumnya": "300"},
+                            {"nama_pintu_air": "P.A. Manggarai 1", "tinggi_air": "700", "tinggi_air_sebelumnya": "690"}],
+            "poskobanjir_set_aside": []}
+    sr._forget_gap_rises(back)
+    assert "tinggi_air_sebelumnya" not in back["poskobanjir"][0] and back["poskobanjir"][1]["tinggi_air_sebelumnya"] == "690"
+    assert sr._last_set_aside == set()
+
+
+def test_set_aside_posts_reach_the_map_with_their_last_time():
+    from realtime_native.inference import _set_aside_posts
+
+    aside = [
+        {"nama_pintu_air": "Rumah Jaga Kali Asin", "tinggi_air": "294.6", "siaga1": "400", "tanggal": "2026-11-15 17:35:00",
+         "latitude": "-6.11", "longitude": "106.77", "set_aside": "stale"},
+        {"nama_pintu_air": "Karet 1", "tinggi_air": "0", "siaga1": "500", "tanggal": "0001-01-01T00:00:00",
+         "set_aside": "stale"},
+        {"nama_pintu_air": "Pompa Pasar Ikan", "tinggi_air": "10", "siaga1": "200", "set_aside": "stale"},  # pumps never shown
+    ]
+    out = _set_aside_posts(aside)
+    assert [p["nama"] for p in out] == ["Rumah Jaga Kali Asin", "Karet 1"]
+    assert out[0]["tanggal"] == "2026-11-15T17:35:00+07:00" and out[0]["lat"] == -6.11 and out[0]["reason"] == "stale"
+    assert out[1]["tanggal"] is None and out[1]["lat"] is None
+    assert _set_aside_posts(None) == []

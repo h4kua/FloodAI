@@ -14,6 +14,9 @@ from realtime_native.bundle import load_runtime_bundle
 from realtime_native.feature_builder import (
     REALTIME_NATIVE_FEATURES,
     build_realtime_native_features_from_file,
+    _safe_float,
+    _valid_jakarta_lat,
+    _valid_jakarta_lon,
     build_realtime_native_features_per_kecamatan,
     scored_station_records,
 )
@@ -174,6 +177,26 @@ def _daily_model_note(daily, en):
                 f"(daily model, satellite rain up to {daily.get('rain_through')}).")
     return (f" Hujan beberapa hari terakhir menaikkan peluang banjir hari ini, tertinggi {pct} di Kec. {name} "
             f"(model harian, hujan satelit sampai {daily.get('rain_through')}).")
+
+
+def _set_aside_posts(records) -> list[dict]:
+    """Posts left out of every status (services/snapshot_refresh.drop_bad_posts), for the map to show greyed with
+    their last reading time. tanggal is None for the feed's "no reading" placeholder."""
+    from services.snapshot_refresh import _reading_time
+
+    out = []
+    for r in scored_station_records(records):
+        t = _reading_time(r)
+        out.append({
+            "nama": str(r.get("nama_pintu_air") or ""),
+            "lokasi": str(r.get("lokasi") or ""),
+            "tinggi_air": _safe_float(r.get("tinggi_air")),
+            "tanggal": t.isoformat() if t is not None and t.year >= 2000 else None,
+            "reason": r.get("set_aside"),
+            "lat": _valid_jakarta_lat(r.get("latitude")),
+            "lon": _valid_jakarta_lon(r.get("longitude")),
+        })
+    return out
 
 
 def _risk_interpretation(risk_level, diagnostics, wilayah_summary=None, lang="id", daily=None, learned=None):
@@ -699,6 +722,8 @@ def predict_realtime_native(
         # Real DSDADKI station readings — sourced directly from sensor snapshot,
         # NOT derived from ML model output. Empty list when no stations are active.
         "stations": engineered.diagnostics.get("stations_summary", []),
+        # Posts set aside as frozen, stale or implausible: shown greyed, never counted.
+        "stations_set_aside": _set_aside_posts(snapshot_raw.get("poskobanjir_set_aside")),
         "wilayah_summary": wilayah_summary,
         "openweather_current": openweather_current,
         "openweather_wilayah": openweather_wilayah,
