@@ -17,7 +17,6 @@ dependencies = [
     "torch>=2.0.0",
     "scikit-learn>=1.3.0",
     "xgboost>=2.0.0",
-    "shap>=0.43.0",
     "pandas>=2.0.0",
     "numpy>=1.24.0",
     "requests>=2.31.0",
@@ -34,7 +33,7 @@ dependencies = [
     # Railway/Nixpacks installs it (it is not pulled in transitively).
     "supabase>=2.0.0",
     # OpenAI-compatible client for the Groq LLM backend (primary LLM provider).
-    # Used by services/llm_client.get_llm_client + agents/llm_orchestrator._call_groq_sync.
+    # Used by agents/llm_orchestrator._call_groq_sync.
     "openai>=1.0.0",
     "filelock>=3.12.0",
 ]

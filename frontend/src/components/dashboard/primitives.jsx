@@ -49,12 +49,3 @@ export function WeatherGlyph({ cond, size = 22, color }) {
   );
 }
 
-export function PhoneGlyph({ size = 16 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ display: "block" }}>
-      <path d="M6.6 4h2.9l1.4 3.8-2 1.4a10.8 10.8 0 0 0 4.9 4.9l1.4-2 3.8 1.4v2.9a2 2 0 0 1-2.2 2A15.8 15.8 0 0 1 4.6 6.2 2 2 0 0 1 6.6 4Z"
-        fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    </svg>
-  );
-}
-

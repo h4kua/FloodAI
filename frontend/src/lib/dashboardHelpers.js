@@ -131,13 +131,6 @@ export function stationRiskLevel(ratio) {
   if (ratio >= 0.50) return "WASPADA";
   return "NORMAL";
 }
-export function stationClass(ratio) {
-  if (ratio >= 1.0)  return "s1";
-  if (ratio >= 0.75) return "s2";
-  if (ratio >= 0.50) return "wsp";
-  return "ok";
-}
-
 /* A post's level from the band DSDA itself reports ("Status : Siaga 2"), the
    same band the decision engine floors on; the ratio to Siaga 1 is only the
    fallback when the feed gives none. With the ratio alone a post at 76% of
@@ -307,53 +300,6 @@ export function buildStatusDesc(riskData, isId) {
     : `Jakarta is currently safe from flooding.${sNote}${closing}`;
 }
 
-/* ── Wilayah status styling ────────────────────────────── */
-export const WILAYAH_STATUS_STYLE = {
-  "Siaga 1": { color: "var(--s1)", bg: "var(--s1-soft)", border: "var(--s1-border)" },
-  "Siaga 2": { color: "var(--s2)", bg: "var(--s2-soft)", border: "var(--s2-border)" },
-  "Siaga 3": { color: "var(--wsp)", bg: "var(--wsp-soft)", border: "var(--wsp-border)" },
-  "Normal":  { color: "var(--safe)", bg: "var(--safe-soft)", border: "var(--safe-border)" },
-};
-
-/* ── Flood probability helpers ─────────────────────────────────── */
-export function probColor(pct) {
-  if (pct >= 75) return "var(--s1)";
-  if (pct >= 55) return "var(--wsp)";
-  if (pct >= 30) return "var(--s2)";
-  return "var(--safe)";
-}
-
-// Derives per-wilayah flood probability from realtime TMA ratios +
-// XGBoost global probability + siaga station counts.
-// No historical DB needed — derived entirely from live sensor data.
-export function computeWilayahFloodProb(w, stationsForWilayah, globalProb) {
-  const maxRatio = stationsForWilayah.reduce((m, s) => Math.max(m, s.ratio || 0), 0);
-
-  // TMA ratio → base probability (sigmoid-like curve)
-  let tmaProb;
-  if (maxRatio >= 1.0)       tmaProb = Math.min(0.97, 0.75 + maxRatio * 0.15);
-  else if (maxRatio >= 0.75) tmaProb = 0.45 + (maxRatio - 0.75) * 1.20;
-  else if (maxRatio >= 0.50) tmaProb = 0.20 + (maxRatio - 0.50) * 1.00;
-  else                       tmaProb = maxRatio * 0.40;
-
-  // Global ML probability scales the result (0.55–1.00)
-  const mlScale = 0.55 + (globalProb ?? 0.5) * 0.45;
-
-  // Bonus for multiple siaga sensors in the same wilayah (max +12%)
-  const alertBonus = Math.min(
-    (w?.siaga1_count ?? 0) * 0.06 + (w?.siaga2_count ?? 0) * 0.03 + (w?.siaga3_count ?? 0) * 0.015,
-    0.12
-  );
-
-  let prob = (tmaProb * 0.80 + alertBonus) * mlScale;
-
-  // Status-based floor: prevent obvious under-estimates
-  const floors = { 4: 0.78, 3: 0.52, 2: 0.30, 1: 0.15, 0: 0.04 };
-  prob = Math.max(prob, floors[w?.worst_rank ?? 0] ?? 0.04);
-
-  return Math.round(Math.min(prob, 0.99) * 100);
-}
-
 // Infer Jakarta wilayah from lat/lon when backend wilayah field is absent.
 export function inferWilayah(lat, lon) {
   if (!lat || !lon) return "";
@@ -403,15 +349,6 @@ export function groupStationsByWilayah(stations = []) {
     const list = [...(byKey[key] ?? [])].sort(byPostSeverity);
     return { key, stations: list, worst: list[0] ?? null, maxRatio: list.length ? Math.max(...list.map((s) => s.ratio ?? 0)) : null };
   });
-}
-
-/* ── Wind direction (8-point compass, localized) ───────── */
-export function windDirection(deg, isId) {
-  if (deg == null) return "—";
-  const id = ["U","TL","T","TG","S","BD","B","BL"];
-  const en = ["N","NE","E","SE","S","SW","W","NW"];
-  const idx = Math.round(deg / 45) % 8;
-  return isId ? id[idx] : en[idx];
 }
 
 /* ── Daily kecamatan model (backend `daily_model`) ─────── */

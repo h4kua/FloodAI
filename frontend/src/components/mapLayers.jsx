@@ -19,9 +19,6 @@ const RIVER_COLOR = "#1d4ed8";
 
 // Post colour by its ratio to Siaga 1 (same bands as the map legend).
 const POST_COLOR = { s1: "#c8102e", s2: "#c2410c", wsp: "#e0a400", ok: "#15803d" };
-/** Marker colour from the post's own DSDA band (ratio only as a fallback). */
-export const stationColor = (station) => POST_COLOR[postClass(station)];
-
 const titleCase = (s) => (s || "").toLowerCase().split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 const siagaWord = (status) => (status || "").replace(/^Status\s*:\s*/i, "");
 

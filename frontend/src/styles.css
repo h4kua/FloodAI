@@ -1561,14 +1561,9 @@ button, input, select, textarea { font-family: inherit; }
 .chart-strip { display: block; width: 100%; height: 8px; margin-top: 3px; border-radius: 2px; }
 .chart-x { display: flex; justify-content: space-between; gap: 0.25rem; font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
 .chart-x span { white-space: nowrap; }
-.bars { display: flex; align-items: flex-end; gap: 3px; width: 100%; border-bottom: 1px solid var(--line); }
-.bars-day { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 1px; }
-.bars-bar { flex: 1 1 0; max-width: 10px; border-radius: 2px 2px 0 0; }
-.bars-x span { flex: 1 1 0; min-width: 0; text-align: center; overflow: hidden; text-overflow: clip; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; align-items: center; }
 .chart-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
 .chart-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.chart-legend .chart-max { margin-left: auto; }
 
 /* ── Riwayat page ────────────────────────────────────────────── */
 .page-sub { font-size: 0.9rem; color: var(--muted); margin: 0.35rem 0 0; max-width: 60ch; }

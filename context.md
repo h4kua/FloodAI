@@ -360,7 +360,7 @@ The LLM never changes the decision; it only writes explanations, with a determin
 | Posts without GPS | Active | e.g. Bendung Katulampa (`lat=null`): listed, not mapped |
 | Unused public write APIs | Resolved 2026-10-24 | Off by default; `COMMUNITY_API_ENABLED=true` re-exposes them |
 | Chatbot without rate limit | Resolved 2026-10-24 | `POST /api/chat` limited per IP; Fly client IP read from `Fly-Client-IP` |
-| Legacy `/predict/realtime` | Resolved 2026-10-24 | Retired (410); `services/prediction_service.py` + legacy model files remain for `services/training_data_monitor.py` |
+| Legacy `/predict/realtime` | Resolved 2026-10-24 | Retired (410); its SHAP wrapper `services/prediction_service.py` was removed 2026-12-03 (no importer); the legacy model files remain for `services/training_data_monitor.py` |
 | CARTO basemap watermark | Resolved 2026-10-23 | CARTO now watermarks keyless tiles; switched to Esri Gray Canvas |
 | Free third-party services | Active | Esri keyless tiles, OSRM demo server and Nominatim have usage policies; production traffic needs keys or own servers |
 | No CI before 2026-10-24 | Resolved | `.github/workflows/ci.yml`: pytest + frontend build on PRs and pushes to `main` |

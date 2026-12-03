@@ -8,7 +8,6 @@ Querying it before or during prediction = DATA LEAKAGE → system design is INVA
 
 Safe callers (post-prediction only):
   - ActionAgent           : context enrichment AFTER risk decision
-  - historical_demo.py    : offline simulation / evaluation
   - EvaluationAgent       : offline analysis only
 
 FORBIDDEN callers:

@@ -20,11 +20,3 @@ export function humanizeRiskLevel(level, lang = "id") {
   return map[level] ?? map.waspada;
 }
 
-export function humanizeRainfall(mmPerHour, lang = "id") {
-  if (!mmPerHour || mmPerHour === 0) return lang === "en" ? "No rain"          : "Tidak ada hujan";
-  if (mmPerHour < 5)                 return lang === "en" ? "Drizzle"          : "Gerimis";
-  if (mmPerHour < 20)                return lang === "en" ? "Moderate rain"    : "Hujan sedang";
-  if (mmPerHour < 50)                return lang === "en" ? "Heavy rain"       : "Hujan lebat";
-  if (mmPerHour < 100)               return lang === "en" ? "Very heavy rain"  : "Hujan sangat lebat";
-  return lang === "en" ? "Extreme rain" : "Hujan ekstrem";
-}

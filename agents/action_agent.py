@@ -100,7 +100,7 @@ class ActionAgent:
         """
         Transform EvaluationResult into the canonical output dict.
 
-        historical_context is used only in offline evaluation (historical_demo.py).
+        historical_context is used only in offline evaluation.
         FloodDecisionPipeline never passes it; fields that depend on it
         (historical_context, decision_explanation) are always null in the live pipeline.
 

@@ -76,32 +76,3 @@ export function TimeLine({ points = [], yMin = 0, yMax = 1, thresholds = [], hei
     </div>
   );
 }
-
-/** Daily bars: items [{ label, title, values: [n | null, ...] }], series [{ name, color }]. */
-export function DayBars({ items = [], series = [], height = 140, unit = "", ariaLabel, maxLabel = "max" }) {
-  const max = Math.max(1, ...items.flatMap((d) => d.values.map((v) => v ?? 0)));
-  return (
-    <div className="chart">
-      <div className="bars" style={{ height }} role="img" aria-label={ariaLabel}>
-        {items.map((d) => (
-          <div key={d.label} className="bars-day" title={d.title}>
-            {d.values.map((v, i) => (
-              <span key={series[i].name} className="bars-bar"
-                    style={{ height: `${v == null ? 0 : Math.max(2, (v / max) * 100)}%`, background: series[i].color,
-                             opacity: v == null ? 0.25 : 1 }} />
-            ))}
-          </div>
-        ))}
-      </div>
-      <div className="chart-x bars-x">
-        {items.map((d) => <span key={d.label}>{d.label}</span>)}
-      </div>
-      <div className="chart-legend">
-        {series.map((s) => (
-          <span key={s.name}><i style={{ background: s.color }} />{s.name}</span>
-        ))}
-        <span className="chart-max">{`${maxLabel} ${Math.round(max)}${unit}`}</span>
-      </div>
-    </div>
-  );
-}
