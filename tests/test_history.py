@@ -155,3 +155,22 @@ def test_telegram_sends_once_and_remembers(monkeypatch):
 def test_telegram_off_without_config(monkeypatch):
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     assert telegram_alerts.maybe_notify({"risk_level": "DANGER"}) is None
+
+
+def test_after_a_restart_the_daily_model_loads_before_the_first_status(monkeypatch):
+    import asyncio
+
+    from api import main
+
+    order = []
+
+    async def daily():
+        order.append("daily_model")
+
+    async def refresh():
+        order.append("refresh")  # builds the snapshot and logs the first decision
+
+    monkeypatch.setattr(main, "_scheduled_daily_model", daily)
+    monkeypatch.setattr(main, "_scheduled_refresh", refresh)
+    asyncio.run(main._startup_jobs())
+    assert order == ["daily_model", "refresh"]

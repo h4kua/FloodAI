@@ -535,6 +535,11 @@ async def _scheduled_daily_model() -> None:
         await asyncio.to_thread(daily_model.refresh)
 
 
+async def _startup_jobs() -> None:
+    await _scheduled_daily_model()
+    await _scheduled_refresh()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     configure_logging()
@@ -595,9 +600,10 @@ async def lifespan(app: FastAPI):
         scheduler.start()
         _log.info(f"snapshot_scheduler_started (interval_minutes={interval_minutes})")
         # Immediate refresh so a fresh deploy updates the snapshot right away
-        # instead of waiting a full interval.
-        asyncio.create_task(_scheduled_refresh())
-        asyncio.create_task(_scheduled_daily_model())
+        # instead of waiting a full interval. The daily model goes first (~20-30 s cold):
+        # run side by side, the first status after a restart (and its Riwayat row) came
+        # from the monthly fallback, which showed Tinggi on 3 Dec 2026.
+        asyncio.create_task(_startup_jobs())
     else:
         _log.info("snapshot_scheduler_disabled (SNAPSHOT_SCHEDULER_ENABLED=false)")
 
