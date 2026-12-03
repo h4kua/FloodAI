@@ -1,5 +1,9 @@
 # deFlood.ai — Project Context
 
+> **Historical (frozen at 24 Oct 2026).** Written before the daily kecamatan model, the learned decision layer,
+> the Riwayat page and the Rute Aman rename. For the v1.0 system read [`README.md`](README.md) and
+> [`CLAUDE.md`](CLAUDE.md).
+
 > Last updated: 2026-10-24 (branch `design/simplify-ui`). Update this file whenever architecture,
 > known issues, or deployment state changes. Every fact here was checked against the code on that date.
 

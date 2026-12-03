@@ -209,17 +209,17 @@ export default function About({ riskContext = {}, onNavigate }) {
                 : "Year-by-year test: for 2019, 2020, 2021 and 2025 the model was trained only on earlier years and then checked on that year against the flood days BPBD recorded. Figures are for the Jakarta decision model, compared with the old rules (river-post status + daily model)."}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-              <MetricBar label="AUC-ROC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.786} color="var(--safe)" format={(v) => v.toFixed(3)} />
-              <MetricBar label={id ? "Presisi status Tinggi" : "High precision"} hint={id ? "(aturan lama 73%)" : "(old rules 73%)"} value={0.758} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
-              <MetricBar label={id ? "Banjir tertangkap di Tinggi" : "Floods caught at High"} hint={id ? "(aturan lama 13%)" : "(old rules 13%)"} value={0.22} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
-              <MetricBar label={id ? "Presisi status Sangat tinggi" : "Very high precision"} hint={id ? "(aturan lama 76%)" : "(old rules 76%)"} value={0.842} color="var(--s1)" format={(v) => `${(v * 100).toFixed(0)}%`} />
+              <MetricBar label="AUC-ROC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.789} color="var(--safe)" format={(v) => v.toFixed(3)} />
+              <MetricBar label={id ? "Presisi status Tinggi" : "High precision"} hint={id ? "(aturan lama 73%)" : "(old rules 73%)"} value={0.772} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
+              <MetricBar label={id ? "Banjir tertangkap di Tinggi" : "Floods caught at High"} hint={id ? "(aturan lama 13%)" : "(old rules 13%)"} value={0.228} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
+              <MetricBar label={id ? "Presisi status Sangat tinggi" : "Very high precision"} hint={id ? "(aturan lama 76%)" : "(old rules 76%)"} value={0.83} color="var(--s1)" format={(v) => `${(v * 100).toFixed(0)}%`} />
               <MetricBar label={id ? "Model harian per kecamatan" : "Daily kecamatan model"} hint="(2023–2025)" value={0.836} color="var(--cyan)" format={(v) => v.toFixed(3)} />
               <MetricBar label={id ? "Model harian, uji 2026 (berita)" : "Daily model, 2026 test (news)"} hint={id ? "(hujan 7 hari saja 0,821)" : "(7-day rain alone 0.821)"} value={0.844} color="var(--cyan)" format={(v) => v.toFixed(3)} />
             </div>
             <ul className="doc-list" style={{ marginTop: "1rem" }}>
               <li>
-                {id ? "Presisi Siaga 76% berarti sekitar 3 dari 4 saat berstatus Siaga memang ada genangan yang dicatat BPBD di Jakarta hari itu. Banjir kecil sering terlewat: Siaga hanya muncul pada 22% saat banjir."
-                    : "76% Alert precision means about 3 in 4 Alert moments had a BPBD-recorded flood in Jakarta that day. Small floods are often missed: Alert shows on only 22% of flood moments."}
+                {id ? "Presisi Tinggi 77% berarti sekitar 3 dari 4 saat berstatus Tinggi memang ada genangan yang dicatat BPBD di Jakarta hari itu. Banjir kecil sering terlewat: Tinggi hanya muncul pada 23% saat banjir."
+                    : "77% High precision means about 3 in 4 High moments had a BPBD-recorded flood in Jakarta that day. Small floods are often missed: High shows on only 23% of flood moments."}
               </li>
               <li>
                 {id ? "Uji 2026 hanya memakai hari banjir dari berita (tanpa hari yang pasti tidak banjir) dan tanpa data tinggi air pos sebelum April, jadi hanya urutan risiko yang bisa diukur, bukan ketepatan alarm."
@@ -258,8 +258,8 @@ export default function About({ riskContext = {}, onNavigate }) {
               desc={id ? "Hujan satelit beberapa hari terakhir, hujan di hulu, musim, riwayat banjir dan ketinggian tanah → peluang genangan tiap kecamatan hari ini. Diperbarui tiap 30 menit."
                        : "Satellite rain of the last few days, upstream rain, season, flood history and elevation → today's chance of waterlogging in each kecamatan. Updated every 30 minutes."} />
             <Row tag={id ? "Keputusan" : "Decision"} title={id ? "Model keputusan (XGBoost monoton)" : "Decision model (monotone XGBoost)"}
-              desc={id ? "Menggabungkan peluang model harian, status pos sungai sekarang dan kemarin, dan hujan hari ini menjadi peluang untuk Jakarta. Ambang Sedang (20%), Tinggi (65%) dan Sangat tinggi (80%) dipelajari dari data. Status pos yang lebih tinggi atau hujan yang lebih deras tidak pernah menurunkan risiko."
-                       : "Combines the daily model's chance, the river posts now and yesterday and today's rain into a chance for Jakarta. The Medium (20%), High (65%) and Very high (80%) thresholds are learned from data. A higher post status or heavier rain can never lower the risk."} />
+              desc={id ? "Menggabungkan peluang model harian, status pos sungai sekarang dan kemarin, dan hujan hari ini menjadi peluang untuk Jakarta. Ambang Sedang (20%), Tinggi (65%) dan Sangat tinggi (79%) dipelajari dari data. Status pos yang lebih tinggi atau hujan yang lebih deras tidak pernah menurunkan risiko."
+                       : "Combines the daily model's chance, the river posts now and yesterday and today's rain into a chance for Jakarta. The Medium (20%), High (65%) and Very high (79%) thresholds are learned from data. A higher post status or heavier rain can never lower the risk."} />
             <Row tag={id ? "Aturan" : "Rules"} title={id ? "Aturan pengaman" : "Safety rules"}
               desc={id ? "Data rusak → Tidak diketahui; pos di Siaga 1 → Sangat tinggi; pos yang sudah di Siaga 2 atau lebih dan naik lebih dari 10% batas Siaga 1 di antara dua bacaan → Sangat tinggi; peringatan BMKG parah → minimal Tinggi. Kenaikan di pos yang masih rendah dan di pos pintu air (Jembatan Merah, Istiqlal, Hek) tidak dihitung (galat 24–25 dan 27–30 Nov 2026 diperbaiki). Jika data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
                        : "Broken data → Unknown; a post at Siaga 1 → Very high; a post already at Siaga 2 or higher that rises by more than 10% of its Siaga 1 limit between two readings → Very high; a severe BMKG warning → at least High. A rise at a post that is still low or at a gate post (Jembatan Merah, Istiqlal, Hek) does not count (the 24–25 and 27–30 Nov 2026 errors were fixed). When the model's data is incomplete, the old 10-layer rules decide."} />

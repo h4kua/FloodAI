@@ -51,7 +51,9 @@ ROWS = [
     {"fetched_at": "2026-11-16T23:00:00+00:00", "poskobanjir": [
         {"nama_pintu_air": "P.A. Manggarai 1", "tinggi_air": "780", "siaga3": "750", "siaga2": "850", "siaga1": "950",
          "status_siaga": "Status : Siaga 3"},
-        {"nama_pintu_air": "Pompa Cideng 1", "tinggi_air": "10", "status_siaga": "Normal"}]},
+        {"nama_pintu_air": "Pompa Cideng 1", "tinggi_air": "10", "status_siaga": "Normal"},
+        {"nama_pintu_air": "Pompa RW 01 Semanan", "tinggi_air": "250", "siaga3": "150", "siaga2": "180", "siaga1": "200",
+         "status_siaga": "Status : Siaga 1"}]},
     {"fetched_at": "2026-11-17T03:00:00+00:00", "poskobanjir": [
         {"nama_pintu_air": "P.A. Manggarai 1", "tinggi_air": "700", "siaga3": "750", "siaga2": "850", "siaga1": "950",
          "status_siaga": "Status : Normal"}]},
@@ -65,7 +67,7 @@ def test_post_series_and_daily_bands(monkeypatch):
     assert [p["status"] for p in series["points"]] == [1, 0]
     assert series["limits"] == {"siaga3": 750.0, "siaga2": 850.0, "siaga1": 950.0}
     bands = history_service._bands_of(ROWS)
-    assert bands == {"P.A. Manggarai 1": {"2026-11-17": 1}}  # both readings are 17 Nov in WIB; the pump has no limits
+    assert bands == {"P.A. Manggarai 1": {"2026-11-17": 1}}  # both readings are 17 Nov in WIB; pumps never count, with or without limits
 
 
 

@@ -3,7 +3,7 @@
    these components, so the same post has the same colour on both, and every
    red area names the post that made it active.
 */
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Circle, CircleMarker, Pane, Polyline, Popup, useMapEvents } from "react-leaflet";
 import { useApp } from "../lib/appContext";
 import { RISK_RADIUS_M, areasByPost, postKey, riverForPost } from "../lib/floodRoads";
@@ -74,6 +74,8 @@ export function keepPopupInView(popup, pad = 12) {
 export function PopupKeeper() {
   const saved = useRef(null);
   const open = useRef(0);
+  const gone = useRef(false);
+  useEffect(() => () => { gone.current = true; }, []);
   const map = useMapEvents({
     popupopen: (e) => {
       const popup = e.popup;
@@ -98,7 +100,8 @@ export function PopupKeeper() {
       open.current = Math.max(0, open.current - 1);
       // One marker to the next closes A before B opens: restore only if nothing opened meanwhile.
       setTimeout(() => {
-        if (open.current === 0 && saved.current) {
+        // Leaving the page with a popup open closes it after the map is removed (setMaxBounds then threw).
+        if (!gone.current && open.current === 0 && saved.current) {
           map.setMaxBounds(saved.current);
           saved.current = null;
         }

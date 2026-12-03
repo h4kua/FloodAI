@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 
 from realtime_native import daily_features as dfe
+from realtime_native.feature_builder import _is_pump_station
 from services.snapshot_refresh import drop_bad_posts
 
 logger = logging.getLogger("flood.history")
@@ -226,8 +227,8 @@ def _bands_of(rows) -> dict:
     for row in rows:
         day = pd.Timestamp(row["fetched_at"]).tz_convert("Asia/Jakarta").date().isoformat()
         for p in drop_bad_posts(row).get("poskobanjir") or []:  # a frozen DSDA reading is no band
-            if not isinstance(p, dict) or _num(p.get("siaga1")) is None:
-                continue  # pumps and posts without official limits
+            if not isinstance(p, dict) or _num(p.get("siaga1")) is None or _is_pump_station(p):
+                continue  # pumps (some carry limits, e.g. Pompa RW 01 Semanan) and posts without official limits
             level = dfe.status_level(p.get("status_siaga"))
             if math.isnan(level):
                 continue

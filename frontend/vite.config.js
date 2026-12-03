@@ -33,6 +33,7 @@ export default defineConfig(({ mode }) => {
         "/healthz":  { target: backendUrl, changeOrigin: true },
         "/shelters": { target: backendUrl, changeOrigin: true },
         "/reports":  { target: backendUrl, changeOrigin: true },
+        "/history":  { target: backendUrl, changeOrigin: true },
       },
     },
   };

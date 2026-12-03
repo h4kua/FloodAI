@@ -210,7 +210,17 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   ranks kelurahan the wrong way (Spearman -0.13 to -0.39): DEMNAS carries buildings in the city, the low north is pumped
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
+## Release
+- v1.0 (2026-12-03): final thesis product, see `RELEASE_NOTES.md`. Freeze: no new experiments or features,
+  only bug fixes; the monthly validation task keeps running.
+
 ## Resolved
+- 2026-12-03 (v1.0 check): Riwayat named a pump ("Siaga 1 di ... RW 01 Semanan") as a cause on 1 Dec: `history_service._bands_of`
+  skipped only posts without limits, and Pompa RW 01 Semanan has DSDA limits; pumps are now skipped by name (`_is_pump_station`).
+  Leaving Beranda with a map popup open threw `setMaxBounds` on the removed map (`PopupKeeper`, now guarded). Tentang and
+  Riwayat still showed the layer's figures from before the 5.5 h retrain (0.786, Tinggi 76 % / 22 %, Sangat tinggi 84 %,
+  threshold 80 %): now 0.789, 77 % / 23 %, 83 %, 79 % (Riwayat reads `LEVEL_FROM` = the bundle's lag-1 thresholds), as in
+  the thesis (rev 409). Vite's dev proxy lacked `/history`. README rewritten for v1.0; `context.md` marked historical.
 - 2026-12-03 (night, later): Siaga-2 floor tested, NOT served (`scripts/siaga2_floor_experiment.py`,
   `artifacts/reports/siaga2_floor_experiment.md`; asked after Waduk Kaja Ciracas reached Siaga 2 on 3 Dec at Sedang). Rule: a river
   post at Siaga 2 -> city at least Tinggi. Archive lag 1 (2019-2021 + 2025): 44 of 3,090 snapshots raised (flood that day 55 %,

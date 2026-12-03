@@ -20,8 +20,9 @@ const NAMES = {
   en: { SAFE: "Low", PRE_ALERT: "Medium", WARNING: "High", DANGER: "Very high" },
 };
 // The learned layer's chance at which it raises each level; a level above what the chance reached was set by a
-// safety rule (a post at Siaga 1, water rising fast on a high post, or a BMKG warning).
-const LEVEL_FROM = { PRE_ALERT: 0.2, WARNING: 0.65, DANGER: 0.8 };
+// safety rule (a post at Siaga 1, water rising fast on a high post, or a BMKG warning). Lag-1 thresholds of
+// models/daily_bundle/decision_layer.json (retrained 3 Dec 2026, 5.5 h rain cutoff).
+const LEVEL_FROM = { PRE_ALERT: 0.203, WARNING: 0.6475, DANGER: 0.788 };
 const BAND_COLOR = ["var(--safe)", "var(--wsp)", "var(--s2)", "var(--s1)"];
 const BAND_NAME = ["Normal", "Siaga 3", "Siaga 2", "Siaga 1"];
 
@@ -193,9 +194,9 @@ export default function History() {
     ? LEVEL_COLOR[p.level] : null);
   const siaga1Posts = Object.entries(data?.posts_daily ?? {}).filter(([, d]) => d[selected] === 3).map(([name]) => postLabel(name));
   const thresholds = [
-    { y: 0.8, label: `${names.DANGER} 80%`, color: "var(--s1)" },
-    { y: 0.65, label: `${names.WARNING} 65%`, color: "var(--s2)" },
-    { y: 0.2, label: `${names.PRE_ALERT} 20%`, color: "var(--wsp)" },
+    { y: LEVEL_FROM.DANGER, label: `${names.DANGER} 79%`, color: "var(--s1)" },
+    { y: LEVEL_FROM.WARNING, label: `${names.WARNING} 65%`, color: "var(--s2)" },
+    { y: LEVEL_FROM.PRE_ALERT, label: `${names.PRE_ALERT} 20%`, color: "var(--wsp)" },
   ];
 
   const lead = weekdayCol(keys[0]);
