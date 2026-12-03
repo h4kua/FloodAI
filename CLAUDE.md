@@ -235,8 +235,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   0e0b8cf the filter reached only Supabase and the history rows: `/predict/realtime-native`, chat and the 3-agent analysis read
   the raw scraper file (`data/clean/realtime_snapshot.json`), so set-aside posts still counted in the live status; the
   filtered snapshot is now written back to that file (`_write_back`). Riwayat rows were already filtered. After a restart
-  the first snapshot refresh ran beside the daily model's first load, so the first status (and its Riwayat row) came from
-  the monthly fallback (Tinggi at 13:16 UTC); `api/main._startup_jobs` now loads the daily model first, then refreshes. Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
+  the first snapshot refresh ran beside the daily model's first load, so pages opened in that minute got the monthly
+  fallback (Tinggi at 13:16 UTC; the logged Riwayat row was already Sedang, its decision waited on the job lock);
+  `api/main._startup_jobs` now loads the daily model first, then refreshes. Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
   left out of every status. Two level rules were tested and NOT adopted (`scripts/level_rule_experiment.py`,
   `artifacts/reports/level_rule_experiment.md`, lag 1, test 2019-2021 + 2025): (1) Bahaya from the layer only with a post
   at Siaga 2+: the 41 layer-only Bahaya test snapshots flooded on 88 % (large 54 %; leave-one-year-out over all years gave
