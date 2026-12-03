@@ -1679,7 +1679,7 @@ button, input, select, textarea { font-family: inherit; }
 .hist-day:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .hist-day-wd { display: none; font-size: 0.75rem; color: var(--muted); }
 .hist-day-n { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; line-height: 1.1; }
-.hist-day-level { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.hist-day-level { font-size: 0.75rem; font-weight: 700; line-height: 1.2; } /* "Sangat tinggi" wraps to two lines instead of being cut off */
 .hist-day-rain { font-size: 0.75rem; color: var(--muted); }
 .hist-legend-note { font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0 0; }
 .hist-detail { min-width: 0; }

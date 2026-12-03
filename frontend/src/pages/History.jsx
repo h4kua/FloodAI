@@ -187,6 +187,11 @@ export default function History() {
 
   const longPoints = useMemo(() => decisions.map((d) => ({ t: Date.parse(d.t), y: d.chance, level: d.level })), [decisions]);
   const selPoints = useMemo(() => (sel?.rows ?? []).map((d) => ({ t: Date.parse(d.t), y: d.chance, level: d.level })), [sel]);
+  // A level above what the chance reached came from a safety rule (or the hold before a drop): shade those hours,
+  // otherwise a Sangat tinggi day shows only a calm line.
+  const ruledShade = (p) => (p.level && p.level !== "SAFE" && p.level !== "UNKNOWN" && (p.y == null || p.y < (LEVEL_FROM[p.level] ?? 0))
+    ? LEVEL_COLOR[p.level] : null);
+  const siaga1Posts = Object.entries(data?.posts_daily ?? {}).filter(([, d]) => d[selected] === 3).map(([name]) => postLabel(name));
   const thresholds = [
     { y: 0.8, label: `${names.DANGER} 80%`, color: "var(--s1)" },
     { y: 0.65, label: `${names.WARNING} 65%`, color: "var(--s2)" },
@@ -282,7 +287,9 @@ export default function History() {
                   {sel.top !== "SAFE" && (
                     <p className="hist-muted">
                       {sel.ruled
-                        ? (isId ? "Dinaikkan aturan keselamatan, bukan peluang model." : "Raised by a safety rule, not the model's chance.")
+                        ? (isId
+                          ? `Dinaikkan aturan keselamatan${siaga1Posts.length ? ` (Siaga 1 di ${siaga1Posts.join(", ")})` : ""}, bukan peluang model, jadi garis peluang tetap rendah. Blok berwarna di grafik = jam saat aturan itu berlaku.`
+                          : `Raised by a safety rule${siaga1Posts.length ? ` (Siaga 1 at ${siaga1Posts.join(", ")})` : ""}, not the model's chance, so the chance line stays low. Coloured blocks in the chart = the hours the rule applied.`)
                         : (isId ? `Peluang genangan tertinggi ${formatChance(sel.peak)}.` : `Peak waterlogging chance ${formatChance(sel.peak)}.`)}
                     </p>
                   )}
@@ -290,7 +297,7 @@ export default function History() {
                     <p className="hist-issue" role="note">{KNOWN_ISSUES[selected][isId ? "id" : "en"]}</p>
                   )}
                   {selPoints.length > 1 && sel.peak != null && (
-                    <TimeLine points={selPoints} yMax={1} levelStrip height={120} thresholds={thresholds}
+                    <TimeLine points={selPoints} yMax={1} levelStrip shade={ruledShade} height={120} thresholds={thresholds}
                               xLabels={[selPoints[0].t, (selPoints[0].t + selPoints[selPoints.length - 1].t) / 2, selPoints[selPoints.length - 1].t].map((t) => formatWibAt(t, isId, { date: false }))}
                               ariaLabel={isId ? "Peluang banjir sepanjang hari" : "Flood chance through the day"} />
                   )}
@@ -311,11 +318,11 @@ export default function History() {
           <div className="hist-more">
             <Details title={isId ? "Grafik seluruh periode" : "Chart of the whole period"}>
               {longPoints.length > 1 ? (
-                <TimeLine points={longPoints} yMax={1} levelStrip height={170} thresholds={thresholds}
+                <TimeLine points={longPoints} yMax={1} levelStrip shade={ruledShade} height={170} thresholds={thresholds}
                           xLabels={[0, 0.25, 0.5, 0.75, 1].map((f) => formatWibAt(longPoints[0].t + f * (longPoints[longPoints.length - 1].t - longPoints[0].t), isId, { time: false }))}
                           ariaLabel={isId ? "Peluang banjir Jakarta" : "Jakarta flood chance"} />
               ) : <p className="hist-muted">{isId ? "Belum cukup data." : "Not enough data yet."}</p>}
-              <p className="hist-muted">{isId ? "Garis = peluang genangan di salah satu kecamatan. Pita bawah = status yang tampil." : "Line = chance of waterlogging in a kecamatan. Band = status shown."}</p>
+              <p className="hist-muted">{isId ? "Garis = peluang genangan di salah satu kecamatan. Blok berwarna = status dinaikkan aturan keselamatan. Pita bawah = status yang tampil." : "Line = chance of waterlogging in a kecamatan. Coloured block = status raised by a safety rule. Band = status shown."}</p>
             </Details>
 
             <Details title={isId ? "Pos pantau air" : "Water-level posts"}>

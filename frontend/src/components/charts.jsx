@@ -19,9 +19,11 @@ function placeLabels(items) {
  * points: [{ t: ms, y: number | null, level?: "SAFE" | ... }], oldest first.
  * thresholds: [{ y, label, color }] drawn as dashed lines with their label.
  * levelStrip: a thin band under the line coloured by each point's level.
+ * shade: (point) => colour | null; a full-height block behind the line from that point to the next (e.g. the hours a
+ *   safety rule set the status while the line stayed low).
  */
 export function TimeLine({ points = [], yMin = 0, yMax = 1, thresholds = [], height = 160, ariaLabel, xLabels = [],
-                           levelStrip = false, color = "var(--cyan)" }) {
+                           levelStrip = false, shade = null, color = "var(--cyan)" }) {
   if (points.length < 2) return null;
   const t0 = points[0].t;
   const span = Math.max(1, points[points.length - 1].t - t0);
@@ -42,6 +44,12 @@ export function TimeLine({ points = [], yMin = 0, yMax = 1, thresholds = [], hei
     <div className="chart">
       <div className="chart-plot" style={{ height }} role="img" aria-label={ariaLabel}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          {shade && points.map((p, i) => {
+            const fill = shade(p);
+            const next = points[i + 1]?.t ?? p.t;
+            const w = !fill || next - p.t > GAP_MS ? 0 : x(next) - x(p.t);
+            return w > 0 ? <rect key={`s${i}`} x={x(p.t)} y="0" width={w + 0.5} height={H} fill={fill} opacity="0.28" /> : null;
+          })}
           {thresholds.map((th) => (
             <line key={th.label} x1="0" x2={W} y1={y(th.y)} y2={y(th.y)} stroke={th.color}
                   strokeWidth="1.2" strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
