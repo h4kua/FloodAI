@@ -101,9 +101,6 @@ def drop_stale_posts(snapshot: dict) -> dict:
     fresh, stale = [], []
     for post, t in zip(posts, times):
         (stale if t is not None and newest - t > _STALE_AFTER else fresh).append(post)
-    if stale:
-        logger.info("snapshot_stale_posts n=%s names=%s", len(stale),
-                    [str(p.get("nama_pintu_air")) for p in stale][:10])
     return {**snapshot, "poskobanjir": fresh, "poskobanjir_stale": stale}
 
 
@@ -208,4 +205,8 @@ async def build_fresh_snapshot() -> dict:
     empty = _empty_snapshot()
     for key in _SNAPSHOT_KEYS:
         snapshot.setdefault(key, empty[key])
-    return drop_stale_posts(snapshot)
+    snapshot = drop_stale_posts(snapshot)
+    if snapshot.get("poskobanjir_stale"):  # logged here only: history readers call drop_stale_posts per row
+        logger.info("snapshot_stale_posts n=%s names=%s", len(snapshot["poskobanjir_stale"]),
+                    [str(p.get("nama_pintu_air")) for p in snapshot["poskobanjir_stale"]][:10])
+    return snapshot
