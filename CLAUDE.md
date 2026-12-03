@@ -211,6 +211,13 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
 ## Resolved
+- 2026-12-03 (night, later): Siaga-2 floor tested, NOT served (`scripts/siaga2_floor_experiment.py`,
+  `artifacts/reports/siaga2_floor_experiment.md`; asked after Waduk Kaja Ciracas reached Siaga 2 on 3 Dec at Sedang). Rule: a river
+  post at Siaga 2 -> city at least Tinggi. Archive lag 1 (2019-2021 + 2025): 44 of 3,090 snapshots raised (flood that day 55 %,
+  large 23 %); Tinggi recall 0.228 -> 0.264 (CI [0.022, 0.050]), precision 0.772 -> 0.732 ([-0.079, -0.007]); flood days with Tinggi
+  0.35 -> 0.42 at day precision 0.73 -> 0.69. Live 5 Nov-3 Dec (every post): Tinggi+ snapshots 0.7 % -> 2.4 %, no day's highest level
+  changes. `live_validation` with `--labels data/processed/news_flood_reports_2026_11_12.csv` (detik 1-2 Dec, Cilandak/Jagakarsa/Pasar
+  Minggu): both flood days Bahaya (learned + safety rules), rules on the 14 posts miss both; Bahaya days 24 Nov, 1, 2, 3 Dec.
 - 2026-12-03 (late): (1) a restart no longer serves the monthly model first: each daily-model refresh also upserts its state to
   `realtime_snapshot_store` id `daily_state`, and `api/main._startup_jobs` restores today's copy (`daily_model.restore`)
   before the cold refresh. (2) `scripts/live_validation.py` (and `backfill_decision_log.py`) now apply the live post rules

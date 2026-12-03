@@ -1,21 +1,24 @@
 {
-  "generated_utc": "2026-12-03T15:14:39+00:00",
+  "generated_utc": "2026-12-03T16:16:57+00:00",
   "period": [
     "2026-11-05",
     "2026-12-03"
   ],
   "days": 29,
-  "flood_days": [],
+  "flood_days": [
+    "2026-12-01",
+    "2026-12-02"
+  ],
   "snapshot_share": {
     "learned": {
-      "Aman": 0.584,
-      "Waspada": 0.41,
+      "Aman": 0.582,
+      "Waspada": 0.411,
       "Siaga": 0.001,
       "Bahaya": 0.006
     },
     "rules": {
-      "Aman": 0.725,
-      "Waspada": 0.275,
+      "Aman": 0.726,
+      "Waspada": 0.274,
       "Siaga": 0.0,
       "Bahaya": 0.0
     }
@@ -341,7 +344,7 @@
       "chance_max": 0.254,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false,
+      "flood_reported": true,
       "shown": "DANGER",
       "shown_chance": 0.2152
     },
@@ -353,15 +356,15 @@
       "chance_max": 0.442,
       "daily_p": 0.0761,
       "lag": 1,
-      "flood_reported": false,
+      "flood_reported": true,
       "shown": "DANGER",
       "shown_chance": 0.3831
     },
     "2026-12-03": {
       "learned": "DANGER",
       "rules": "PRE_ALERT",
-      "snapshots": 91,
-      "by_layer": 91,
+      "snapshots": 96,
+      "by_layer": 96,
       "chance_max": 0.366,
       "daily_p": 0.0889,
       "lag": 1,
@@ -374,47 +377,47 @@
     "learned": {
       "Waspada": {
         "warning_days": 23,
-        "flood_days": 0,
-        "warned_flood_days": 0,
-        "warned_days_without_report": 23,
+        "flood_days": 2,
+        "warned_flood_days": 2,
+        "warned_days_without_report": 21,
         "missed_flood_days": 0
       },
       "Siaga": {
         "warning_days": 4,
-        "flood_days": 0,
-        "warned_flood_days": 0,
-        "warned_days_without_report": 4,
+        "flood_days": 2,
+        "warned_flood_days": 2,
+        "warned_days_without_report": 2,
         "missed_flood_days": 0
       },
       "Bahaya": {
         "warning_days": 4,
-        "flood_days": 0,
-        "warned_flood_days": 0,
-        "warned_days_without_report": 4,
+        "flood_days": 2,
+        "warned_flood_days": 2,
+        "warned_days_without_report": 2,
         "missed_flood_days": 0
       }
     },
     "rules": {
       "Waspada": {
         "warning_days": 17,
-        "flood_days": 0,
-        "warned_flood_days": 0,
-        "warned_days_without_report": 17,
+        "flood_days": 2,
+        "warned_flood_days": 2,
+        "warned_days_without_report": 15,
         "missed_flood_days": 0
       },
       "Siaga": {
         "warning_days": 0,
-        "flood_days": 0,
+        "flood_days": 2,
         "warned_flood_days": 0,
         "warned_days_without_report": 0,
-        "missed_flood_days": 0
+        "missed_flood_days": 2
       },
       "Bahaya": {
         "warning_days": 0,
-        "flood_days": 0,
+        "flood_days": 2,
         "warned_flood_days": 0,
         "warned_days_without_report": 0,
-        "missed_flood_days": 0
+        "missed_flood_days": 2
       }
     }
   }

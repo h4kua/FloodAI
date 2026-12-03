@@ -1,0 +1,165 @@
+{
+  "generated_utc": "2026-12-03T16:19:54+00:00",
+  "live_period": [
+    "2026-11-05",
+    "2026-12-03"
+  ],
+  "archive": {
+    "snapshots": 3090,
+    "days": 1062,
+    "raised_snapshots": 44,
+    "flood": {
+      "served": {
+        "Waspada": {
+          "alarm_share": 0.37,
+          "recall": 0.717,
+          "precision": 0.429
+        },
+        "Siaga": {
+          "alarm_share": 0.065,
+          "recall": 0.228,
+          "precision": 0.772
+        },
+        "Bahaya": {
+          "alarm_share": 0.032,
+          "recall": 0.122,
+          "precision": 0.83
+        }
+      },
+      "floored": {
+        "Waspada": {
+          "alarm_share": 0.375,
+          "recall": 0.726,
+          "precision": 0.428
+        },
+        "Siaga": {
+          "alarm_share": 0.08,
+          "recall": 0.264,
+          "precision": 0.732
+        },
+        "Bahaya": {
+          "alarm_share": 0.032,
+          "recall": 0.122,
+          "precision": 0.83
+        }
+      },
+      "floored_minus_served": {
+        "recall": [
+          0.022,
+          0.05
+        ],
+        "precision": [
+          -0.079,
+          -0.007
+        ]
+      },
+      "days_siaga": {
+        "served": {
+          "flood_days": 276,
+          "warned_days": 133,
+          "day_recall": 0.351,
+          "day_precision": 0.729
+        },
+        "floored": {
+          "flood_days": 276,
+          "warned_days": 169,
+          "day_recall": 0.424,
+          "day_precision": 0.692
+        }
+      }
+    },
+    "large": {
+      "served": {
+        "Waspada": {
+          "alarm_share": 0.37,
+          "recall": 0.821,
+          "precision": 0.169
+        },
+        "Siaga": {
+          "alarm_share": 0.065,
+          "recall": 0.349,
+          "precision": 0.406
+        },
+        "Bahaya": {
+          "alarm_share": 0.032,
+          "recall": 0.226,
+          "precision": 0.53
+        }
+      },
+      "floored": {
+        "Waspada": {
+          "alarm_share": 0.375,
+          "recall": 0.826,
+          "precision": 0.168
+        },
+        "Siaga": {
+          "alarm_share": 0.08,
+          "recall": 0.391,
+          "precision": 0.374
+        },
+        "Bahaya": {
+          "alarm_share": 0.032,
+          "recall": 0.226,
+          "precision": 0.53
+        }
+      },
+      "floored_minus_served": {
+        "recall": [
+          0.02,
+          0.073
+        ],
+        "precision": [
+          -0.063,
+          -0.002
+        ]
+      },
+      "days_siaga": {
+        "served": {
+          "flood_days": 76,
+          "warned_days": 133,
+          "day_recall": 0.579,
+          "day_precision": 0.331
+        },
+        "floored": {
+          "flood_days": 76,
+          "warned_days": 169,
+          "day_recall": 0.671,
+          "day_precision": 0.302
+        }
+      }
+    },
+    "raised_flood_share": 0.545,
+    "raised_large_share": 0.227
+  },
+  "live": {
+    "snapshots": 2740,
+    "tinggi_plus_share": {
+      "served": 0.007,
+      "floored": 0.024
+    },
+    "days_changed": [],
+    "flood_days": [
+      {
+        "day": "2026-12-01",
+        "served": "Sangat tinggi",
+        "floored": "Sangat tinggi",
+        "snapshots_raised": 22,
+        "posts": [
+          "Jembatan Kali Krukut"
+        ],
+        "flood_reported": true
+      },
+      {
+        "day": "2026-12-02",
+        "served": "Sangat tinggi",
+        "floored": "Sangat tinggi",
+        "snapshots_raised": 15,
+        "posts": [
+          "Jembatan Kali Krukut",
+          "Posko SDA Palmerah"
+        ],
+        "flood_reported": true
+      }
+    ]
+  }
+}
