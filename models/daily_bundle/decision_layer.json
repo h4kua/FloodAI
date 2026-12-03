@@ -1,5 +1,5 @@
 {
-  "version": "20261117",
+  "version": "20261203",
   "kind": "xgb_monotone",
   "threshold_mode": "volume",
   "features": [
@@ -19,6 +19,7 @@
     "today_bogor",
     "hour"
   ],
+  "rain_cutoff_h": 5.5,
   "label": "BPBD flood in any of the 42 model kecamatan that day",
   "levels": {
     "1": "PRE_ALERT",
@@ -29,9 +30,9 @@
   "lags": {
     "1": {
       "thresholds": {
-        "PRE_ALERT": 0.20148,
-        "WARNING": 0.64573,
-        "DANGER": 0.79996
+        "PRE_ALERT": 0.20341,
+        "WARNING": 0.6475,
+        "DANGER": 0.78775
       },
       "train_snapshots": 4302,
       "train_years": [
@@ -47,9 +48,9 @@
     },
     "2": {
       "thresholds": {
-        "PRE_ALERT": 0.21218,
-        "WARNING": 0.64613,
-        "DANGER": 0.80498
+        "PRE_ALERT": 0.21523,
+        "WARNING": 0.65121,
+        "DANGER": 0.78996
       },
       "train_snapshots": 4302,
       "train_years": [
@@ -65,9 +66,9 @@
     },
     "3": {
       "thresholds": {
-        "PRE_ALERT": 0.20842,
-        "WARNING": 0.65572,
-        "DANGER": 0.80653
+        "PRE_ALERT": 0.20852,
+        "WARNING": 0.652,
+        "DANGER": 0.79609
       },
       "train_snapshots": 4302,
       "train_years": [

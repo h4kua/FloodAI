@@ -211,6 +211,16 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
 ## Resolved
+- 2026-12-03 (evening): the learned layers read today's rain as the site really has it. Training counted IMERG half-hours
+  that started by H-5 h, but live they arrive later: on 305 live decisions the site's rain matched H-4.5 / H-5 / H-5.5 / H-6
+  in 57 / 72 / 78 / 71 % of snapshots (at H-5 the replay was ahead in 28 %). `scripts/train_decision_layer.py --rain-cutoff`
+  retrained both layers at 5.5 h (`rain_cutoff_h` in `decision_layer.json` / `wilayah_layer.json`, read by
+  `decision_layer.today_features`; 5 h when absent). Lag 1 test: ROC-AUC 0.786 -> 0.789, Siaga recall 0.22 -> 0.228 at precision
+  0.758 -> 0.772, Bahaya 0.117 -> 0.122 at 0.842 -> 0.83, Waspada 35.9 -> 37 % of snapshots (H-6: 0.790, `decision_layer_cutoff6h.md`);
+  thresholds lag 1 0.203 / 0.648 / 0.788; wilayah ROC-AUC 0.817 -> 0.819. Live replay 5 Nov-3 Dec: same levels except 6 and
+  20 Nov (Rendah -> Sedang). How often a 24-Nov-like snapshot flooded (training rows lag 1, base rate 0.19): layer score >= 0.80
+  62 %, but >= 0.80 with no post at Siaga 2+ only 41 % (n = 32); the closest analogues (today_max 20-40 mm, 15-35 % posts at
+  Siaga 3, no Manggarai/upstream) 38 % (n = 16). Posko SDA Palmerah Siaga 1 on 2 Dec: still no report found.
 - 2026-12-03 (later): learned-layer false alarm. On 24 Nov the layer itself showed Sangat tinggi live 22:19-22:50 WIB (0.83-0.85),
   no flood reported: 29 mm in one IMERG cell by early evening + three of the 14 posts at Siaga 3 (one the day before); biggest
   pushes today_max +1.15, w_frac1_now +0.76 log-odds. Not a bug: the layer behaves as trained. The replay reaches 0.83 ~45 min

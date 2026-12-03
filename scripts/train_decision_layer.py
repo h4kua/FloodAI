@@ -133,14 +133,14 @@ def assemble(snaps: pd.DataFrame, p: pd.Series, n_flooded: pd.Series, city_water
     return rows
 
 
-def today_rain(rows: pd.DataFrame, bundle: dict) -> pd.DataFrame:
-    """Rain (mm) of today's WIB half-hours that started by H-5 h, the part the site can know at hour H
-    (IMERG Early files arrive ~4.5 h after each half-hour ends): mean and max over the model's
+def today_rain(rows: pd.DataFrame, bundle: dict, cutoff_h: float = 5.0) -> pd.DataFrame:
+    """Rain (mm) of today's WIB half-hours that started by H-cutoff_h, the part the site can know at hour H
+    (IMERG Early files arrive ~4.5-5.5 h after each half-hour ends): mean and max over the model's
     kecamatan cells, and the Bogor upstream cell. Same as realtime_native.decision_layer.today_features."""
     kec_cells = sorted({k["cell"] for k in bundle["kecamatan"].values()})
     bogor = bundle["upstream_cells"]["bogor"]
     hours = rows["hour"].to_numpy()
-    cutoff = rows["date"].to_numpy() + pd.to_timedelta(hours - 5, unit="h").to_numpy()
+    cutoff = rows["date"].to_numpy() + pd.to_timedelta(hours - cutoff_h, unit="h").to_numpy()
     out = {}
     for cell in sorted(set(kec_cells) | {bogor}):
         files = sorted(tdl.EARLY_DIR.glob(f"{cell}_*.csv"))
@@ -151,7 +151,7 @@ def today_rain(rows: pd.DataFrame, bundle: dict) -> pd.DataFrame:
         pos = cum.index.searchsorted(cutoff, side="right") - 1
         vals = np.where(pos >= 0, cum.to_numpy()[np.clip(pos, 0, None)], 0.0)
         same_day = np.where(pos >= 0, cum.index.to_numpy()[np.clip(pos, 0, None)] >= rows["date"].to_numpy(), False)
-        out[cell] = np.where(same_day & (hours - 5 >= 0), vals, 0.0)
+        out[cell] = np.where(same_day & (hours - cutoff_h >= 0), vals, 0.0)
     jak = np.column_stack([out[c] for c in kec_cells])
     return pd.DataFrame({"today_mean": jak.mean(axis=1), "today_max": jak.max(axis=1), "today_bogor": out[bogor]},
                         index=rows.index)
@@ -383,6 +383,8 @@ def main() -> int:
     parser.add_argument("--rows-cache", default="", help="folder to keep the snapshot rows between runs")
     parser.add_argument("--serve", default="", choices=["", *SCORERS], help="write this layer for the site")
     parser.add_argument("--serve-mode", default="volume", choices=["precision", "volume"])
+    parser.add_argument("--rain-cutoff", type=float, default=5.0,
+                        help="today's rain = half-hours that started by H-this many hours (live files arrive ~5.5 h late)")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     warnings.filterwarnings("ignore", category=UserWarning)
@@ -393,9 +395,10 @@ def main() -> int:
     bundle = json.loads((tdl.BUNDLE_DIR / "bundle.json").read_text(encoding="utf-8"))
     for rows in rows_by_lag.values():
         rows["hour"] = rows["hour"].where(rows["hour"] >= 0, 6)  # the 2025 daily reading: taken as 06:00
-        rows[TODAY] = today_rain(rows, bundle)
+        rows[TODAY] = today_rain(rows, bundle, args.rain_cutoff)
 
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "device": device,
+              "rain_cutoff_h": args.rain_cutoff,
               "bootstrap": args.bootstrap, "features": FEATURES, "lags": {}}
     for lag, rows in rows_by_lag.items():
         current = current_levels(rows, float(rows["waspada"].iloc[0]))
@@ -416,18 +419,19 @@ def main() -> int:
         report["lags"][f"lag {lag}"] = entry
 
     if args.serve:
-        report["served"] = serve(rows_by_lag, args.serve, args.serve_mode)
+        report["served"] = serve(rows_by_lag, args.serve, args.serve_mode, args.rain_cutoff)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORTS_DIR / "decision_layer.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    (REPORTS_DIR / "decision_layer.md").write_text(markdown(report), encoding="utf-8")
+    stem = "decision_layer" if args.serve or args.rain_cutoff == 5.0 else f"decision_layer_cutoff{args.rain_cutoff:g}h"
+    (REPORTS_DIR / f"{stem}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (REPORTS_DIR / f"{stem}.md").write_text(markdown(report), encoding="utf-8")
     return 0
 
 
-def serve(rows_by_lag: dict, name: str, mode: str) -> dict:
+def serve(rows_by_lag: dict, name: str, mode: str, rain_cutoff: float = 5.0) -> dict:
     """Train the chosen layer on every snapshot (thresholds from leave-one-year-out scores) and write it."""
     fit, _ = make_scorer(name)
     layer = {"version": datetime.now(timezone.utc).strftime("%Y%m%d"), "kind": name, "threshold_mode": mode,
-             "features": FEATURES,
+             "features": FEATURES, "rain_cutoff_h": rain_cutoff,
              "label": "BPBD flood in any of the 42 model kecamatan that day", "levels": LEVEL_KEYS,
              "safety_rule": "a river post at Siaga 1 -> DANGER (engine L1)", "lags": {}}
     summary = {}

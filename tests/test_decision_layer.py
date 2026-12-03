@@ -46,6 +46,9 @@ def test_today_features_count_only_what_the_site_can_know():
     # At 12:00 WIB only half-hours that started by 07:00 count (they arrive ~4.5 h after they end).
     assert f["hour"] == 12.0 and f["today_max"] == 14.0 and f["today_bogor"] == 5.0
     assert f["today_mean"] == pytest.approx((14.0 + 6.0 * (len(cells) - 1)) / len(cells))
+    # The served layer's 5.5 h cutoff (what the site has live) drops the 07:00 half-hour at noon.
+    late = decision_layer.today_features(_daily(today=today), now=NOON, cutoff_h=5.5)
+    assert late["today_max"] == 12.0 and late["today_mean"] == pytest.approx((12.0 + 4.0 * (len(cells) - 1)) / len(cells))
     assert decision_layer.today_features({"lag_days": 1}, now=NOON) is None
     early = decision_layer.today_features(_daily(today=today), now="2026-11-16T21:00:00+00:00")  # 04:00 WIB
     assert early["today_mean"] == 0.0 and early["today_bogor"] == 0.0

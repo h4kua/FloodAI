@@ -1,0 +1,6742 @@
+{
+  "generated_utc": "2026-12-03T07:47:53+00:00",
+  "device": "cuda",
+  "rain_cutoff_h": 6.0,
+  "bootstrap": 1000,
+  "features": [
+    "p",
+    "w_max_now",
+    "w_frac1_now",
+    "w_frac2_now",
+    "w_upstream_now",
+    "w_manggarai_now",
+    "w_max_d1",
+    "w_frac1_d1",
+    "w_frac2_d1",
+    "w_upstream_d1",
+    "w_manggarai_d1",
+    "today_mean",
+    "today_max",
+    "today_bogor",
+    "hour"
+  ],
+  "lags": {
+    "lag 1": {
+      "snapshots": 4302,
+      "test_snapshots": 3090,
+      "test_days": 1062,
+      "flood_share": 0.221,
+      "large_share": 0.076,
+      "scorers": {
+        "tree \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": null,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.3223,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2021": {
+              "Waspada": 0.2771,
+              "Siaga": 0.4222,
+              "Bahaya": null
+            },
+            "2025": {
+              "Waspada": 0.2333,
+              "Siaga": 0.5769,
+              "Bahaya": null
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.694,
+                0.663,
+                0.723
+              ],
+              "learned score": [
+                0.754,
+                0.717,
+                0.788
+              ],
+              "learned minus current": [
+                0.028,
+                0.092
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.558,
+                "precision": 0.458
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.093,
+                "recall": 0.252,
+                "precision": 0.597
+              },
+              "Siaga": {
+                "alarm_share": 0.033,
+                "recall": 0.107,
+                "precision": 0.709
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.367,
+                  -0.246
+                ],
+                "precision": [
+                  0.06,
+                  0.214
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.061,
+                  0.018
+                ],
+                "precision": [
+                  -0.156,
+                  0.113
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.276,
+                  "recall": 0.561,
+                  "precision": 0.45
+                },
+                "Siaga": {
+                  "alarm_share": 0.04,
+                  "recall": 0.139,
+                  "precision": 0.772
+                },
+                "Bahaya": {
+                  "alarm_share": 0.029,
+                  "recall": 0.11,
+                  "precision": 0.824
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.051,
+                    0.058
+                  ],
+                  "precision": [
+                    -0.048,
+                    0.033
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.038,
+                    0.061
+                  ],
+                  "precision": [
+                    -0.103,
+                    0.193
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    0.024,
+                    0.092
+                  ],
+                  "precision": [
+                    -0.108,
+                    0.252
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.752,
+                0.7,
+                0.802
+              ],
+              "learned score": [
+                0.751,
+                0.697,
+                0.798
+              ],
+              "learned minus current": [
+                -0.044,
+                0.042
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.706,
+                "precision": 0.2
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.093,
+                "recall": 0.281,
+                "precision": 0.229
+              },
+              "Siaga": {
+                "alarm_share": 0.033,
+                "recall": 0.115,
+                "precision": 0.262
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.53,
+                  -0.318
+                ],
+                "precision": [
+                  -0.029,
+                  0.089
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.157,
+                  -0.027
+                ],
+                "precision": [
+                  -0.251,
+                  -0.011
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.276,
+                  "recall": 0.617,
+                  "precision": 0.17
+                },
+                "Siaga": {
+                  "alarm_share": 0.04,
+                  "recall": 0.213,
+                  "precision": 0.407
+                },
+                "Bahaya": {
+                  "alarm_share": 0.029,
+                  "recall": 0.204,
+                  "precision": 0.527
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.173,
+                    -0.004
+                  ],
+                  "precision": [
+                    -0.053,
+                    -0.006
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.083,
+                    0.09
+                  ],
+                  "precision": [
+                    -0.137,
+                    0.16
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    0.049,
+                    0.192
+                  ],
+                  "precision": [
+                    -0.108,
+                    0.28
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.139,
+                  "recall": 0.548,
+                  "precision": 0.347
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.298,
+                  "recall": 0.507,
+                  "precision": 0.514
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.06,
+                  "recall": 0.161,
+                  "precision": 0.814
+                },
+                "Siaga": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.29,
+                  "recall": 0.598,
+                  "precision": 0.399
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.182,
+                  "recall": 0.461,
+                  "precision": 0.49
+                },
+                "Siaga": {
+                  "alarm_share": 0.1,
+                  "recall": 0.343,
+                  "precision": 0.66
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.537,
+                  "recall": 0.667,
+                  "precision": 0.492
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.343,
+                  "recall": 0.481,
+                  "precision": 0.556
+                },
+                "Siaga": {
+                  "alarm_share": 0.091,
+                  "recall": 0.185,
+                  "precision": 0.806
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              }
+            }
+          },
+          "below_current_share": 0.21,
+          "below_current_with_post_siaga2": 0.024
+        },
+        "logistic \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.4635,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.0962,
+              "Siaga": 0.7434,
+              "Bahaya": 0.9452
+            },
+            "2021": {
+              "Waspada": 0.1669,
+              "Siaga": 0.5304,
+              "Bahaya": 0.7978
+            },
+            "2025": {
+              "Waspada": 0.1681,
+              "Siaga": 0.3665,
+              "Bahaya": 0.8101
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.694,
+                0.663,
+                0.723
+              ],
+              "learned score": [
+                0.764,
+                0.722,
+                0.801
+              ],
+              "learned minus current": [
+                0.035,
+                0.104
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.558,
+                "precision": 0.458
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.548,
+                "precision": 0.475
+              },
+              "Siaga": {
+                "alarm_share": 0.044,
+                "recall": 0.146,
+                "precision": 0.741
+              },
+              "Bahaya": {
+                "alarm_share": 0.022,
+                "recall": 0.081,
+                "precision": 0.809
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.067,
+                  0.042
+                ],
+                "precision": [
+                  -0.023,
+                  0.056
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.015,
+                  0.049
+                ],
+                "precision": [
+                  -0.08,
+                  0.114
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.014,
+                  0.048
+                ],
+                "precision": [
+                  -0.031,
+                  0.134
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.546,
+                  "precision": 0.449
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.143,
+                  "precision": 0.81
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.059,
+                  "precision": 0.87
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.068,
+                    0.043
+                  ],
+                  "precision": [
+                    -0.053,
+                    0.03
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.025,
+                    0.052
+                  ],
+                  "precision": [
+                    -0.045,
+                    0.212
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.02,
+                    0.035
+                  ],
+                  "precision": [
+                    -0.137,
+                    0.311
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.752,
+                0.7,
+                0.802
+              ],
+              "learned score": [
+                0.786,
+                0.72,
+                0.84
+              ],
+              "learned minus current": [
+                -0.012,
+                0.078
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.706,
+                "precision": 0.2
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.715,
+                "precision": 0.213
+              },
+              "Siaga": {
+                "alarm_share": 0.044,
+                "recall": 0.209,
+                "precision": 0.363
+              },
+              "Bahaya": {
+                "alarm_share": 0.022,
+                "recall": 0.128,
+                "precision": 0.441
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.082,
+                  0.101
+                ],
+                "precision": [
+                  -0.012,
+                  0.04
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.067,
+                  0.069
+                ],
+                "precision": [
+                  -0.137,
+                  0.059
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.012,
+                  0.086
+                ],
+                "precision": [
+                  -0.09,
+                  0.115
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.647,
+                  "precision": 0.183
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.294,
+                  "precision": 0.57
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.123,
+                  "precision": 0.63
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.167,
+                    0.04
+                  ],
+                  "precision": [
+                    -0.045,
+                    0.008
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    0.008,
+                    0.166
+                  ],
+                  "precision": [
+                    0.033,
+                    0.31
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.103
+                  ],
+                  "precision": [
+                    -0.058,
+                    0.427
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.139,
+                  "recall": 0.548,
+                  "precision": 0.347
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.023,
+                  "recall": 0.161,
+                  "precision": 0.625
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.298,
+                  "recall": 0.507,
+                  "precision": 0.514
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.34,
+                  "recall": 0.598,
+                  "precision": 0.533
+                },
+                "Siaga": {
+                  "alarm_share": 0.033,
+                  "recall": 0.093,
+                  "precision": 0.868
+                },
+                "Bahaya": {
+                  "alarm_share": 0.019,
+                  "recall": 0.051,
+                  "precision": 0.818
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.29,
+                  "recall": 0.598,
+                  "precision": 0.399
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.379,
+                  "recall": 0.706,
+                  "precision": 0.36
+                },
+                "Siaga": {
+                  "alarm_share": 0.044,
+                  "recall": 0.157,
+                  "precision": 0.696
+                },
+                "Bahaya": {
+                  "alarm_share": 0.021,
+                  "recall": 0.088,
+                  "precision": 0.818
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.537,
+                  "recall": 0.667,
+                  "precision": 0.492
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.493,
+                  "recall": 0.563,
+                  "precision": 0.452
+                },
+                "Siaga": {
+                  "alarm_share": 0.202,
+                  "recall": 0.356,
+                  "precision": 0.696
+                },
+                "Bahaya": {
+                  "alarm_share": 0.088,
+                  "recall": 0.185,
+                  "precision": 0.833
+                }
+              }
+            }
+          },
+          "below_current_share": 0.109,
+          "below_current_with_post_siaga2": 0.017
+        },
+        "logistic \u00b7 volume-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.0536,
+              "Siaga": 0.2494,
+              "Bahaya": 0.4003
+            },
+            "2020": {
+              "Waspada": 0.0945,
+              "Siaga": 0.4816,
+              "Bahaya": 0.714
+            },
+            "2021": {
+              "Waspada": 0.1671,
+              "Siaga": 0.675,
+              "Bahaya": 0.8337
+            },
+            "2025": {
+              "Waspada": 0.1777,
+              "Siaga": 0.697,
+              "Bahaya": 0.8741
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.694,
+                0.663,
+                0.723
+              ],
+              "learned score": [
+                0.764,
+                0.722,
+                0.801
+              ],
+              "learned minus current": [
+                0.035,
+                0.104
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.558,
+                "precision": 0.458
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.429,
+                "recall": 0.649,
+                "precision": 0.334
+              },
+              "Siaga": {
+                "alarm_share": 0.057,
+                "recall": 0.187,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.035,
+                "recall": 0.123,
+                "precision": 0.778
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.037,
+                  0.14
+                ],
+                "precision": [
+                  -0.162,
+                  -0.087
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.023,
+                  0.097
+                ],
+                "precision": [
+                  -0.113,
+                  0.12
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.048,
+                  0.097
+                ],
+                "precision": [
+                  -0.107,
+                  0.141
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.546,
+                  "precision": 0.449
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.143,
+                  "precision": 0.81
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.059,
+                  "precision": 0.87
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.068,
+                    0.043
+                  ],
+                  "precision": [
+                    -0.053,
+                    0.03
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.025,
+                    0.052
+                  ],
+                  "precision": [
+                    -0.045,
+                    0.212
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.02,
+                    0.035
+                  ],
+                  "precision": [
+                    -0.137,
+                    0.311
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.752,
+                0.7,
+                0.802
+              ],
+              "learned score": [
+                0.786,
+                0.72,
+                0.84
+              ],
+              "learned minus current": [
+                -0.012,
+                0.078
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.706,
+                "precision": 0.2
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.429,
+                "recall": 0.779,
+                "precision": 0.138
+              },
+              "Siaga": {
+                "alarm_share": 0.057,
+                "recall": 0.34,
+                "precision": 0.455
+              },
+              "Bahaya": {
+                "alarm_share": 0.035,
+                "recall": 0.213,
+                "precision": 0.463
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.01,
+                  0.155
+                ],
+                "precision": [
+                  -0.086,
+                  -0.038
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.058,
+                  0.211
+                ],
+                "precision": [
+                  -0.05,
+                  0.167
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.077,
+                  0.186
+                ],
+                "precision": [
+                  -0.109,
+                  0.163
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.647,
+                  "precision": 0.183
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.294,
+                  "precision": 0.57
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.123,
+                  "precision": 0.63
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.167,
+                    0.04
+                  ],
+                  "precision": [
+                    -0.045,
+                    0.008
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    0.008,
+                    0.166
+                  ],
+                  "precision": [
+                    0.033,
+                    0.31
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.103
+                  ],
+                  "precision": [
+                    -0.058,
+                    0.427
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.139,
+                  "recall": 0.548,
+                  "precision": 0.347
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.534,
+                  "recall": 0.849,
+                  "precision": 0.14
+                },
+                "Siaga": {
+                  "alarm_share": 0.048,
+                  "recall": 0.29,
+                  "precision": 0.529
+                },
+                "Bahaya": {
+                  "alarm_share": 0.027,
+                  "recall": 0.183,
+                  "precision": 0.607
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.298,
+                  "recall": 0.507,
+                  "precision": 0.514
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.349,
+                  "recall": 0.612,
+                  "precision": 0.531
+                },
+                "Siaga": {
+                  "alarm_share": 0.068,
+                  "recall": 0.181,
+                  "precision": 0.81
+                },
+                "Bahaya": {
+                  "alarm_share": 0.035,
+                  "recall": 0.099,
+                  "precision": 0.854
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.29,
+                  "recall": 0.598,
+                  "precision": 0.399
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.379,
+                  "recall": 0.706,
+                  "precision": 0.36
+                },
+                "Siaga": {
+                  "alarm_share": 0.028,
+                  "recall": 0.118,
+                  "precision": 0.8
+                },
+                "Bahaya": {
+                  "alarm_share": 0.017,
+                  "recall": 0.069,
+                  "precision": 0.778
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.537,
+                  "recall": 0.667,
+                  "precision": 0.492
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.457,
+                  "recall": 0.563,
+                  "precision": 0.487
+                },
+                "Siaga": {
+                  "alarm_share": 0.091,
+                  "recall": 0.185,
+                  "precision": 0.806
+                },
+                "Bahaya": {
+                  "alarm_share": 0.088,
+                  "recall": 0.185,
+                  "precision": 0.833
+                }
+              }
+            }
+          },
+          "below_current_share": 0.078,
+          "below_current_with_post_siaga2": 0.019
+        },
+        "xgb_monotone \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.5193,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.1021,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2021": {
+              "Waspada": 0.1562,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2025": {
+              "Waspada": 0.1555,
+              "Siaga": 0.4226,
+              "Bahaya": null
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.694,
+                0.663,
+                0.723
+              ],
+              "learned score": [
+                0.79,
+                0.753,
+                0.823
+              ],
+              "learned minus current": [
+                0.063,
+                0.129
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.558,
+                "precision": 0.458
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.298,
+                "recall": 0.608,
+                "precision": 0.45
+              },
+              "Siaga": {
+                "alarm_share": 0.046,
+                "recall": 0.114,
+                "precision": 0.549
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.016,
+                  0.112
+                ],
+                "precision": [
+                  -0.051,
+                  0.034
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.039,
+                  0.01
+                ],
+                "precision": [
+                  -0.27,
+                  -0.083
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.577,
+                  "precision": 0.474
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.139,
+                  "precision": 0.785
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.063,
+                  "precision": 0.935
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.042,
+                    0.077
+                  ],
+                  "precision": [
+                    -0.026,
+                    0.06
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.027,
+                    0.051
+                  ],
+                  "precision": [
+                    -0.053,
+                    0.185
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.01,
+                    0.035
+                  ],
+                  "precision": [
+                    0.024,
+                    0.352
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.752,
+                0.7,
+                0.802
+              ],
+              "learned score": [
+                0.796,
+                0.737,
+                0.848
+              ],
+              "learned minus current": [
+                -0.001,
+                0.088
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.706,
+                "precision": 0.2
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.298,
+                "recall": 0.745,
+                "precision": 0.19
+              },
+              "Siaga": {
+                "alarm_share": 0.046,
+                "recall": 0.119,
+                "precision": 0.197
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.059,
+                  0.14
+                ],
+                "precision": [
+                  -0.036,
+                  0.017
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.142,
+                  -0.035
+                ],
+                "precision": [
+                  -0.285,
+                  -0.117
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.702,
+                  "precision": 0.199
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.187,
+                  "precision": 0.364
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.081,
+                  "precision": 0.413
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.098,
+                    0.091
+                  ],
+                  "precision": [
+                    -0.025,
+                    0.024
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.082,
+                    0.049
+                  ],
+                  "precision": [
+                    -0.147,
+                    0.082
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.044,
+                    0.038
+                  ],
+                  "precision": [
+                    -0.209,
+                    0.161
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.139,
+                  "recall": 0.548,
+                  "precision": 0.347
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.01,
+                  "recall": 0.086,
+                  "precision": 0.727
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.298,
+                  "recall": 0.507,
+                  "precision": 0.514
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.359,
+                  "recall": 0.637,
+                  "precision": 0.537
+                },
+                "Siaga": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.29,
+                  "recall": 0.598,
+                  "precision": 0.399
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.5,
+                  "recall": 0.833,
+                  "precision": 0.322
+                },
+                "Siaga": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.537,
+                  "recall": 0.667,
+                  "precision": 0.492
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.669,
+                  "recall": 0.719,
+                  "precision": 0.425
+                },
+                "Siaga": {
+                  "alarm_share": 0.358,
+                  "recall": 0.474,
+                  "precision": 0.525
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              }
+            }
+          },
+          "below_current_share": 0.098,
+          "below_current_with_post_siaga2": 0.016
+        },
+        "xgb_monotone \u00b7 volume-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.074,
+              "Siaga": 0.3472,
+              "Bahaya": 0.4855
+            },
+            "2020": {
+              "Waspada": 0.0867,
+              "Siaga": 0.4779,
+              "Bahaya": 0.6286
+            },
+            "2021": {
+              "Waspada": 0.1749,
+              "Siaga": 0.6179,
+              "Bahaya": 0.7605
+            },
+            "2025": {
+              "Waspada": 0.1937,
+              "Siaga": 0.6603,
+              "Bahaya": 0.802
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.694,
+                0.663,
+                0.723
+              ],
+              "learned score": [
+                0.79,
+                0.753,
+                0.823
+              ],
+              "learned minus current": [
+                0.063,
+                0.129
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.558,
+                "precision": 0.458
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.378,
+                "recall": 0.717,
+                "precision": 0.42
+              },
+              "Siaga": {
+                "alarm_share": 0.063,
+                "recall": 0.221,
+                "precision": 0.77
+              },
+              "Bahaya": {
+                "alarm_share": 0.03,
+                "recall": 0.114,
+                "precision": 0.83
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.099,
+                  0.218
+                ],
+                "precision": [
+                  -0.075,
+                  -0.002
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.055,
+                  0.132
+                ],
+                "precision": [
+                  -0.055,
+                  0.136
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.041,
+                  0.088
+                ],
+                "precision": [
+                  -0.026,
+                  0.181
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.577,
+                  "precision": 0.474
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.139,
+                  "precision": 0.785
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.063,
+                  "precision": 0.935
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.042,
+                    0.077
+                  ],
+                  "precision": [
+                    -0.026,
+                    0.06
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.027,
+                    0.051
+                  ],
+                  "precision": [
+                    -0.053,
+                    0.185
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.01,
+                    0.035
+                  ],
+                  "precision": [
+                    0.024,
+                    0.352
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.752,
+                0.7,
+                0.802
+              ],
+              "learned score": [
+                0.796,
+                0.737,
+                0.848
+              ],
+              "learned minus current": [
+                -0.001,
+                0.088
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.269,
+                "recall": 0.706,
+                "precision": 0.2
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.378,
+                "recall": 0.817,
+                "precision": 0.165
+              },
+              "Siaga": {
+                "alarm_share": 0.063,
+                "recall": 0.345,
+                "precision": 0.413
+              },
+              "Bahaya": {
+                "alarm_share": 0.03,
+                "recall": 0.2,
+                "precision": 0.5
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.03,
+                  0.202
+                ],
+                "precision": [
+                  -0.059,
+                  -0.014
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.071,
+                  0.205
+                ],
+                "precision": [
+                  -0.086,
+                  0.104
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.067,
+                  0.168
+                ],
+                "precision": [
+                  -0.054,
+                  0.189
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.269,
+                  "recall": 0.702,
+                  "precision": 0.199
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.187,
+                  "precision": 0.364
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.081,
+                  "precision": 0.413
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.098,
+                    0.091
+                  ],
+                  "precision": [
+                    -0.025,
+                    0.024
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.082,
+                    0.049
+                  ],
+                  "precision": [
+                    -0.147,
+                    0.082
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.044,
+                    0.038
+                  ],
+                  "precision": [
+                    -0.209,
+                    0.161
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.139,
+                  "recall": 0.548,
+                  "precision": 0.347
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.244,
+                  "recall": 0.839,
+                  "precision": 0.304
+                },
+                "Siaga": {
+                  "alarm_share": 0.033,
+                  "recall": 0.258,
+                  "precision": 0.686
+                },
+                "Bahaya": {
+                  "alarm_share": 0.013,
+                  "recall": 0.108,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.298,
+                  "recall": 0.507,
+                  "precision": 0.514
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.391,
+                  "recall": 0.677,
+                  "precision": 0.524
+                },
+                "Siaga": {
+                  "alarm_share": 0.062,
+                  "recall": 0.17,
+                  "precision": 0.833
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.093,
+                  "precision": 0.846
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.29,
+                  "recall": 0.598,
+                  "precision": 0.399
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.472,
+                  "recall": 0.814,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.053,
+                  "recall": 0.206,
+                  "precision": 0.75
+                },
+                "Bahaya": {
+                  "alarm_share": 0.013,
+                  "recall": 0.069,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.537,
+                  "recall": 0.667,
+                  "precision": 0.492
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.601,
+                  "recall": 0.667,
+                  "precision": 0.439
+                },
+                "Siaga": {
+                  "alarm_share": 0.179,
+                  "recall": 0.341,
+                  "precision": 0.754
+                },
+                "Bahaya": {
+                  "alarm_share": 0.1,
+                  "recall": 0.207,
+                  "precision": 0.824
+                }
+              }
+            }
+          },
+          "below_current_share": 0.068,
+          "below_current_with_post_siaga2": 0.013
+        }
+      }
+    },
+    "lag 2": {
+      "snapshots": 4302,
+      "test_snapshots": 3090,
+      "test_days": 1062,
+      "flood_share": 0.221,
+      "large_share": 0.076,
+      "scorers": {
+        "tree \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": null,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.3636,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2021": {
+              "Waspada": 0.215,
+              "Siaga": 0.4419,
+              "Bahaya": null
+            },
+            "2025": {
+              "Waspada": 0.2289,
+              "Siaga": null,
+              "Bahaya": null
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.683,
+                0.653,
+                0.713
+              ],
+              "learned score": [
+                0.741,
+                0.702,
+                0.777
+              ],
+              "learned minus current": [
+                0.023,
+                0.095
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.521,
+                "precision": 0.464
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.152,
+                "recall": 0.318,
+                "precision": 0.461
+              },
+              "Siaga": {
+                "alarm_share": 0.025,
+                "recall": 0.078,
+                "precision": 0.697
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.268,
+                  -0.14
+                ],
+                "precision": [
+                  -0.07,
+                  0.071
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.081,
+                  -0.022
+                ],
+                "precision": [
+                  -0.165,
+                  0.103
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.521,
+                  "precision": 0.452
+                },
+                "Siaga": {
+                  "alarm_share": 0.042,
+                  "recall": 0.127,
+                  "precision": 0.664
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.116,
+                  "precision": 0.782
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.059,
+                    0.061
+                  ],
+                  "precision": [
+                    -0.058,
+                    0.039
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.046,
+                    0.042
+                  ],
+                  "precision": [
+                    -0.205,
+                    0.092
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    0.029,
+                    0.098
+                  ],
+                  "precision": [
+                    -0.157,
+                    0.219
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.732,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.745,
+                0.691,
+                0.794
+              ],
+              "learned minus current": [
+                -0.036,
+                0.064
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.651,
+                "precision": 0.199
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.152,
+                "recall": 0.306,
+                "precision": 0.153
+              },
+              "Siaga": {
+                "alarm_share": 0.025,
+                "recall": 0.102,
+                "precision": 0.316
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.449,
+                  -0.238
+                ],
+                "precision": [
+                  -0.091,
+                  -0.002
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.161,
+                  -0.048
+                ],
+                "precision": [
+                  -0.191,
+                  0.033
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.57,
+                  "precision": 0.17
+                },
+                "Siaga": {
+                  "alarm_share": 0.042,
+                  "recall": 0.213,
+                  "precision": 0.382
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.204,
+                  "precision": 0.475
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.176,
+                    0.019
+                  ],
+                  "precision": [
+                    -0.056,
+                    0.001
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.08,
+                    0.09
+                  ],
+                  "precision": [
+                    -0.15,
+                    0.121
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    0.049,
+                    0.192
+                  ],
+                  "precision": [
+                    -0.154,
+                    0.222
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.136,
+                  "recall": 0.516,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.286,
+                  "recall": 0.462,
+                  "precision": 0.488
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.06,
+                  "recall": 0.161,
+                  "precision": 0.814
+                },
+                "Siaga": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.205,
+                  "recall": 0.559,
+                  "precision": 0.528
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.528,
+                  "recall": 0.902,
+                  "precision": 0.33
+                },
+                "Siaga": {
+                  "alarm_share": 0.059,
+                  "recall": 0.186,
+                  "precision": 0.613
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.531,
+                  "recall": 0.652,
+                  "precision": 0.486
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.343,
+                  "recall": 0.481,
+                  "precision": 0.556
+                },
+                "Siaga": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              }
+            }
+          },
+          "below_current_share": 0.171,
+          "below_current_with_post_siaga2": 0.024
+        },
+        "logistic \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.4665,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.0878,
+              "Siaga": 0.6879,
+              "Bahaya": 0.8947
+            },
+            "2021": {
+              "Waspada": 0.1613,
+              "Siaga": 0.6063,
+              "Bahaya": 0.8125
+            },
+            "2025": {
+              "Waspada": 0.1627,
+              "Siaga": 0.3795,
+              "Bahaya": 0.8486
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.683,
+                0.653,
+                0.713
+              ],
+              "learned score": [
+                0.763,
+                0.722,
+                0.801
+              ],
+              "learned minus current": [
+                0.045,
+                0.114
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.521,
+                "precision": 0.464
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.279,
+                "recall": 0.581,
+                "precision": 0.461
+              },
+              "Siaga": {
+                "alarm_share": 0.044,
+                "recall": 0.146,
+                "precision": 0.73
+              },
+              "Bahaya": {
+                "alarm_share": 0.023,
+                "recall": 0.083,
+                "precision": 0.814
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.004,
+                  0.113
+                ],
+                "precision": [
+                  -0.047,
+                  0.036
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.014,
+                  0.047
+                ],
+                "precision": [
+                  -0.096,
+                  0.099
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.016,
+                  0.052
+                ],
+                "precision": [
+                  -0.024,
+                  0.139
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.529,
+                  "precision": 0.471
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.143,
+                  "precision": 0.81
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.059,
+                  "precision": 0.87
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.053,
+                    0.062
+                  ],
+                  "precision": [
+                    -0.041,
+                    0.049
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.022,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.049,
+                    0.216
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.036
+                  ],
+                  "precision": [
+                    -0.14,
+                    0.321
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.732,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.784,
+                0.718,
+                0.84
+              ],
+              "learned minus current": [
+                0.006,
+                0.098
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.651,
+                "precision": 0.199
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.279,
+                "recall": 0.736,
+                "precision": 0.201
+              },
+              "Siaga": {
+                "alarm_share": 0.044,
+                "recall": 0.209,
+                "precision": 0.358
+              },
+              "Bahaya": {
+                "alarm_share": 0.023,
+                "recall": 0.136,
+                "precision": 0.457
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.009,
+                  0.182
+                ],
+                "precision": [
+                  -0.024,
+                  0.028
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.066,
+                  0.068
+                ],
+                "precision": [
+                  -0.138,
+                  0.054
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.016,
+                  0.098
+                ],
+                "precision": [
+                  -0.08,
+                  0.134
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.643,
+                  "precision": 0.197
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.281,
+                  "precision": 0.545
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.123,
+                  "precision": 0.63
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.106,
+                    0.089
+                  ],
+                  "precision": [
+                    -0.031,
+                    0.026
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    0.0,
+                    0.144
+                  ],
+                  "precision": [
+                    0.016,
+                    0.283
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.103
+                  ],
+                  "precision": [
+                    -0.047,
+                    0.425
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.136,
+                  "recall": 0.516,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.023,
+                  "recall": 0.161,
+                  "precision": 0.625
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.286,
+                  "recall": 0.462,
+                  "precision": 0.488
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.387,
+                  "recall": 0.643,
+                  "precision": 0.503
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.105,
+                  "precision": 0.841
+                },
+                "Bahaya": {
+                  "alarm_share": 0.021,
+                  "recall": 0.057,
+                  "precision": 0.833
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.205,
+                  "recall": 0.559,
+                  "precision": 0.528
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.402,
+                  "recall": 0.745,
+                  "precision": 0.358
+                },
+                "Siaga": {
+                  "alarm_share": 0.032,
+                  "recall": 0.127,
+                  "precision": 0.765
+                },
+                "Bahaya": {
+                  "alarm_share": 0.021,
+                  "recall": 0.088,
+                  "precision": 0.818
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.531,
+                  "recall": 0.652,
+                  "precision": 0.486
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.513,
+                  "recall": 0.585,
+                  "precision": 0.451
+                },
+                "Siaga": {
+                  "alarm_share": 0.208,
+                  "recall": 0.348,
+                  "precision": 0.662
+                },
+                "Bahaya": {
+                  "alarm_share": 0.088,
+                  "recall": 0.185,
+                  "precision": 0.833
+                }
+              }
+            }
+          },
+          "below_current_share": 0.095,
+          "below_current_with_post_siaga2": 0.017
+        },
+        "logistic \u00b7 volume-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.0512,
+              "Siaga": 0.2452,
+              "Bahaya": 0.3861
+            },
+            "2020": {
+              "Waspada": 0.0958,
+              "Siaga": 0.4611,
+              "Bahaya": 0.7072
+            },
+            "2021": {
+              "Waspada": 0.1716,
+              "Siaga": 0.6466,
+              "Bahaya": 0.8404
+            },
+            "2025": {
+              "Waspada": 0.19,
+              "Siaga": 0.6855,
+              "Bahaya": 0.8732
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.683,
+                0.653,
+                0.713
+              ],
+              "learned score": [
+                0.763,
+                0.722,
+                0.801
+              ],
+              "learned minus current": [
+                0.045,
+                0.114
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.521,
+                "precision": 0.464
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.431,
+                "recall": 0.644,
+                "precision": 0.331
+              },
+              "Siaga": {
+                "alarm_share": 0.059,
+                "recall": 0.19,
+                "precision": 0.714
+              },
+              "Bahaya": {
+                "alarm_share": 0.035,
+                "recall": 0.126,
+                "precision": 0.789
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.072,
+                  0.17
+                ],
+                "precision": [
+                  -0.17,
+                  -0.098
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.024,
+                  0.1
+                ],
+                "precision": [
+                  -0.128,
+                  0.102
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.051,
+                  0.102
+                ],
+                "precision": [
+                  -0.097,
+                  0.154
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.529,
+                  "precision": 0.471
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.143,
+                  "precision": 0.81
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.059,
+                  "precision": 0.87
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.053,
+                    0.062
+                  ],
+                  "precision": [
+                    -0.041,
+                    0.049
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.022,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.049,
+                    0.216
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.036
+                  ],
+                  "precision": [
+                    -0.14,
+                    0.321
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.732,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.784,
+                0.718,
+                0.84
+              ],
+              "learned minus current": [
+                0.006,
+                0.098
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.651,
+                "precision": 0.199
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.431,
+                "recall": 0.779,
+                "precision": 0.137
+              },
+              "Siaga": {
+                "alarm_share": 0.059,
+                "recall": 0.345,
+                "precision": 0.445
+              },
+              "Bahaya": {
+                "alarm_share": 0.035,
+                "recall": 0.213,
+                "precision": 0.459
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.045,
+                  0.212
+                ],
+                "precision": [
+                  -0.086,
+                  -0.037
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.062,
+                  0.21
+                ],
+                "precision": [
+                  -0.057,
+                  0.156
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.078,
+                  0.183
+                ],
+                "precision": [
+                  -0.118,
+                  0.158
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.643,
+                  "precision": 0.197
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.281,
+                  "precision": 0.545
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.123,
+                  "precision": 0.63
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.106,
+                    0.089
+                  ],
+                  "precision": [
+                    -0.031,
+                    0.026
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    0.0,
+                    0.144
+                  ],
+                  "precision": [
+                    0.016,
+                    0.283
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.103
+                  ],
+                  "precision": [
+                    -0.047,
+                    0.425
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.136,
+                  "recall": 0.516,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.559,
+                  "recall": 0.882,
+                  "precision": 0.139
+                },
+                "Siaga": {
+                  "alarm_share": 0.049,
+                  "recall": 0.29,
+                  "precision": 0.519
+                },
+                "Bahaya": {
+                  "alarm_share": 0.027,
+                  "recall": 0.194,
+                  "precision": 0.621
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.286,
+                  "recall": 0.462,
+                  "precision": 0.488
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.349,
+                  "recall": 0.603,
+                  "precision": 0.523
+                },
+                "Siaga": {
+                  "alarm_share": 0.071,
+                  "recall": 0.184,
+                  "precision": 0.783
+                },
+                "Bahaya": {
+                  "alarm_share": 0.034,
+                  "recall": 0.099,
+                  "precision": 0.875
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.205,
+                  "recall": 0.559,
+                  "precision": 0.528
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.354,
+                  "recall": 0.686,
+                  "precision": 0.374
+                },
+                "Siaga": {
+                  "alarm_share": 0.027,
+                  "recall": 0.108,
+                  "precision": 0.786
+                },
+                "Bahaya": {
+                  "alarm_share": 0.019,
+                  "recall": 0.078,
+                  "precision": 0.8
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.531,
+                  "recall": 0.652,
+                  "precision": 0.486
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.431,
+                  "recall": 0.556,
+                  "precision": 0.51
+                },
+                "Siaga": {
+                  "alarm_share": 0.097,
+                  "recall": 0.2,
+                  "precision": 0.818
+                },
+                "Bahaya": {
+                  "alarm_share": 0.088,
+                  "recall": 0.185,
+                  "precision": 0.833
+                }
+              }
+            }
+          },
+          "below_current_share": 0.068,
+          "below_current_with_post_siaga2": 0.018
+        },
+        "xgb_monotone \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.5499,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.0897,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2021": {
+              "Waspada": 0.1513,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2025": {
+              "Waspada": 0.1558,
+              "Siaga": 0.4054,
+              "Bahaya": null
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.683,
+                0.653,
+                0.713
+              ],
+              "learned score": [
+                0.793,
+                0.757,
+                0.825
+              ],
+              "learned minus current": [
+                0.078,
+                0.141
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.521,
+                "precision": 0.464
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.317,
+                "recall": 0.631,
+                "precision": 0.44
+              },
+              "Siaga": {
+                "alarm_share": 0.046,
+                "recall": 0.117,
+                "precision": 0.563
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.049,
+                  0.172
+                ],
+                "precision": [
+                  -0.069,
+                  0.018
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.037,
+                  0.014
+                ],
+                "precision": [
+                  -0.256,
+                  -0.069
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.536,
+                  "precision": 0.477
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.141,
+                  "precision": 0.793
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.064,
+                  "precision": 0.957
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.04,
+                    0.07
+                  ],
+                  "precision": [
+                    -0.031,
+                    0.057
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.022,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.048,
+                    0.182
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.008,
+                    0.035
+                  ],
+                  "precision": [
+                    0.043,
+                    0.366
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.732,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.797,
+                0.739,
+                0.847
+              ],
+              "learned minus current": [
+                0.02,
+                0.109
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.651,
+                "precision": 0.199
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.317,
+                "recall": 0.745,
+                "precision": 0.179
+              },
+              "Siaga": {
+                "alarm_share": 0.046,
+                "recall": 0.119,
+                "precision": 0.197
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.0,
+                  0.199
+                ],
+                "precision": [
+                  -0.047,
+                  0.007
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.142,
+                  -0.035
+                ],
+                "precision": [
+                  -0.286,
+                  -0.116
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.647,
+                  "precision": 0.198
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.196,
+                  "precision": 0.38
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.094,
+                  "precision": 0.478
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.098,
+                    0.087
+                  ],
+                  "precision": [
+                    -0.028,
+                    0.025
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.074,
+                    0.056
+                  ],
+                  "precision": [
+                    -0.128,
+                    0.094
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.034,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.14,
+                    0.225
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.136,
+                  "recall": 0.516,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.01,
+                  "recall": 0.086,
+                  "precision": 0.727
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.286,
+                  "recall": 0.462,
+                  "precision": 0.488
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.401,
+                  "recall": 0.677,
+                  "precision": 0.512
+                },
+                "Siaga": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.205,
+                  "recall": 0.559,
+                  "precision": 0.528
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.504,
+                  "recall": 0.824,
+                  "precision": 0.316
+                },
+                "Siaga": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.531,
+                  "recall": 0.652,
+                  "precision": 0.486
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.692,
+                  "recall": 0.741,
+                  "precision": 0.424
+                },
+                "Siaga": {
+                  "alarm_share": 0.358,
+                  "recall": 0.489,
+                  "precision": 0.541
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              }
+            }
+          },
+          "below_current_share": 0.087,
+          "below_current_with_post_siaga2": 0.016
+        },
+        "xgb_monotone \u00b7 volume-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.074,
+              "Siaga": 0.3716,
+              "Bahaya": 0.5082
+            },
+            "2020": {
+              "Waspada": 0.0929,
+              "Siaga": 0.4867,
+              "Bahaya": 0.6427
+            },
+            "2021": {
+              "Waspada": 0.1934,
+              "Siaga": 0.6155,
+              "Bahaya": 0.7618
+            },
+            "2025": {
+              "Waspada": 0.212,
+              "Siaga": 0.6686,
+              "Bahaya": 0.8085
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.683,
+                0.653,
+                0.713
+              ],
+              "learned score": [
+                0.793,
+                0.757,
+                0.825
+              ],
+              "learned minus current": [
+                0.078,
+                0.141
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.521,
+                "precision": 0.464
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.366,
+                "recall": 0.698,
+                "precision": 0.422
+              },
+              "Siaga": {
+                "alarm_share": 0.061,
+                "recall": 0.212,
+                "precision": 0.763
+              },
+              "Bahaya": {
+                "alarm_share": 0.028,
+                "recall": 0.107,
+                "precision": 0.83
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.119,
+                  0.232
+                ],
+                "precision": [
+                  -0.081,
+                  -0.004
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.05,
+                  0.12
+                ],
+                "precision": [
+                  -0.063,
+                  0.133
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.035,
+                  0.079
+                ],
+                "precision": [
+                  -0.02,
+                  0.174
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.536,
+                  "precision": 0.477
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.141,
+                  "precision": 0.793
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.064,
+                  "precision": 0.957
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.04,
+                    0.07
+                  ],
+                  "precision": [
+                    -0.031,
+                    0.057
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.022,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.048,
+                    0.182
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.008,
+                    0.035
+                  ],
+                  "precision": [
+                    0.043,
+                    0.366
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.732,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.797,
+                0.739,
+                0.847
+              ],
+              "learned minus current": [
+                0.02,
+                0.109
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.248,
+                "recall": 0.651,
+                "precision": 0.199
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.366,
+                "recall": 0.804,
+                "precision": 0.167
+              },
+              "Siaga": {
+                "alarm_share": 0.061,
+                "recall": 0.34,
+                "precision": 0.421
+              },
+              "Bahaya": {
+                "alarm_share": 0.028,
+                "recall": 0.196,
+                "precision": 0.523
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.078,
+                  0.235
+                ],
+                "precision": [
+                  -0.055,
+                  -0.01
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.07,
+                  0.201
+                ],
+                "precision": [
+                  -0.076,
+                  0.114
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.062,
+                  0.164
+                ],
+                "precision": [
+                  -0.025,
+                  0.213
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.248,
+                  "recall": 0.647,
+                  "precision": 0.198
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.196,
+                  "precision": 0.38
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.094,
+                  "precision": 0.478
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.098,
+                    0.087
+                  ],
+                  "precision": [
+                    -0.028,
+                    0.025
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.074,
+                    0.056
+                  ],
+                  "precision": [
+                    -0.128,
+                    0.094
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.034,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.14,
+                    0.225
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.136,
+                  "recall": 0.516,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.249,
+                  "recall": 0.839,
+                  "precision": 0.297
+                },
+                "Siaga": {
+                  "alarm_share": 0.032,
+                  "recall": 0.247,
+                  "precision": 0.676
+                },
+                "Bahaya": {
+                  "alarm_share": 0.011,
+                  "recall": 0.097,
+                  "precision": 0.75
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.286,
+                  "recall": 0.462,
+                  "precision": 0.488
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.383,
+                  "recall": 0.66,
+                  "precision": 0.522
+                },
+                "Siaga": {
+                  "alarm_share": 0.063,
+                  "recall": 0.17,
+                  "precision": 0.822
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.091,
+                  "precision": 0.842
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.205,
+                  "recall": 0.559,
+                  "precision": 0.528
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.438,
+                  "recall": 0.755,
+                  "precision": 0.333
+                },
+                "Siaga": {
+                  "alarm_share": 0.044,
+                  "recall": 0.157,
+                  "precision": 0.696
+                },
+                "Bahaya": {
+                  "alarm_share": 0.011,
+                  "recall": 0.059,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.531,
+                  "recall": 0.652,
+                  "precision": 0.486
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.56,
+                  "recall": 0.659,
+                  "precision": 0.466
+                },
+                "Siaga": {
+                  "alarm_share": 0.176,
+                  "recall": 0.341,
+                  "precision": 0.767
+                },
+                "Bahaya": {
+                  "alarm_share": 0.094,
+                  "recall": 0.193,
+                  "precision": 0.812
+                }
+              }
+            }
+          },
+          "below_current_share": 0.064,
+          "below_current_with_post_siaga2": 0.013
+        }
+      }
+    },
+    "lag 3": {
+      "snapshots": 4302,
+      "test_snapshots": 3090,
+      "test_days": 1062,
+      "flood_share": 0.221,
+      "large_share": 0.076,
+      "scorers": {
+        "tree \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": null,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.1818,
+              "Siaga": 0.411,
+              "Bahaya": null
+            },
+            "2021": {
+              "Waspada": 0.2527,
+              "Siaga": 0.6122,
+              "Bahaya": null
+            },
+            "2025": {
+              "Waspada": 0.2289,
+              "Siaga": 0.5488,
+              "Bahaya": null
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.685,
+                0.655,
+                0.714
+              ],
+              "learned score": [
+                0.742,
+                0.702,
+                0.777
+              ],
+              "learned minus current": [
+                0.024,
+                0.093
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.53,
+                "precision": 0.46
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.153,
+                "recall": 0.387,
+                "precision": 0.558
+              },
+              "Siaga": {
+                "alarm_share": 0.044,
+                "recall": 0.152,
+                "precision": 0.759
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.201,
+                  -0.083
+                ],
+                "precision": [
+                  0.04,
+                  0.152
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.016,
+                  0.06
+                ],
+                "precision": [
+                  -0.081,
+                  0.142
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.273,
+                  "recall": 0.561,
+                  "precision": 0.454
+                },
+                "Siaga": {
+                  "alarm_share": 0.042,
+                  "recall": 0.132,
+                  "precision": 0.692
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.116,
+                  "precision": 0.782
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.022,
+                    0.088
+                  ],
+                  "precision": [
+                    -0.05,
+                    0.041
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.04,
+                    0.044
+                  ],
+                  "precision": [
+                    -0.173,
+                    0.102
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    0.029,
+                    0.098
+                  ],
+                  "precision": [
+                    -0.157,
+                    0.219
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.731,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.739,
+                0.676,
+                0.796
+              ],
+              "learned minus current": [
+                -0.043,
+                0.057
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.655,
+                "precision": 0.196
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.153,
+                "recall": 0.532,
+                "precision": 0.264
+              },
+              "Siaga": {
+                "alarm_share": 0.044,
+                "recall": 0.247,
+                "precision": 0.423
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.23,
+                  -0.02
+                ],
+                "precision": [
+                  0.025,
+                  0.113
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.036,
+                  0.112
+                ],
+                "precision": [
+                  -0.093,
+                  0.142
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.273,
+                  "recall": 0.609,
+                  "precision": 0.17
+                },
+                "Siaga": {
+                  "alarm_share": 0.042,
+                  "recall": 0.226,
+                  "precision": 0.408
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.204,
+                  "precision": 0.475
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.135,
+                    0.044
+                  ],
+                  "precision": [
+                    -0.051,
+                    0.0
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.066,
+                    0.096
+                  ],
+                  "precision": [
+                    -0.128,
+                    0.138
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    0.049,
+                    0.192
+                  ],
+                  "precision": [
+                    -0.154,
+                    0.222
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.134,
+                  "recall": 0.516,
+                  "precision": 0.34
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.291,
+                  "recall": 0.473,
+                  "precision": 0.493
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.265,
+                  "recall": 0.484,
+                  "precision": 0.553
+                },
+                "Siaga": {
+                  "alarm_share": 0.06,
+                  "recall": 0.161,
+                  "precision": 0.814
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.225,
+                  "recall": 0.559,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.08,
+                  "recall": 0.245,
+                  "precision": 0.595
+                },
+                "Siaga": {
+                  "alarm_share": 0.059,
+                  "recall": 0.186,
+                  "precision": 0.613
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.551,
+                  "recall": 0.667,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.343,
+                  "recall": 0.481,
+                  "precision": 0.556
+                },
+                "Siaga": {
+                  "alarm_share": 0.091,
+                  "recall": 0.185,
+                  "precision": 0.806
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              }
+            }
+          },
+          "below_current_share": 0.162,
+          "below_current_with_post_siaga2": 0.023
+        },
+        "logistic \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.4715,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.0877,
+              "Siaga": 0.6692,
+              "Bahaya": 0.8944
+            },
+            "2021": {
+              "Waspada": 0.161,
+              "Siaga": 0.6661,
+              "Bahaya": 0.8512
+            },
+            "2025": {
+              "Waspada": 0.1664,
+              "Siaga": 0.5372,
+              "Bahaya": 0.8596
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.685,
+                0.655,
+                0.714
+              ],
+              "learned score": [
+                0.762,
+                0.72,
+                0.801
+              ],
+              "learned minus current": [
+                0.043,
+                0.112
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.53,
+                "precision": 0.46
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.274,
+                "recall": 0.578,
+                "precision": 0.466
+              },
+              "Siaga": {
+                "alarm_share": 0.036,
+                "recall": 0.129,
+                "precision": 0.8
+              },
+              "Bahaya": {
+                "alarm_share": 0.022,
+                "recall": 0.081,
+                "precision": 0.809
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.003,
+                  0.1
+                ],
+                "precision": [
+                  -0.035,
+                  0.043
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.032,
+                  0.031
+                ],
+                "precision": [
+                  -0.023,
+                  0.17
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.014,
+                  0.049
+                ],
+                "precision": [
+                  -0.029,
+                  0.134
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.533,
+                  "precision": 0.463
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.145,
+                  "precision": 0.818
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.059,
+                  "precision": 0.87
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.054,
+                    0.059
+                  ],
+                  "precision": [
+                    -0.043,
+                    0.046
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.023,
+                    0.053
+                  ],
+                  "precision": [
+                    -0.037,
+                    0.219
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.02,
+                    0.036
+                  ],
+                  "precision": [
+                    -0.137,
+                    0.321
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.731,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.78,
+                0.712,
+                0.837
+              ],
+              "learned minus current": [
+                0.0,
+                0.094
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.655,
+                "precision": 0.196
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.274,
+                "recall": 0.745,
+                "precision": 0.206
+              },
+              "Siaga": {
+                "alarm_share": 0.036,
+                "recall": 0.213,
+                "precision": 0.455
+              },
+              "Bahaya": {
+                "alarm_share": 0.022,
+                "recall": 0.132,
+                "precision": 0.456
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  -0.004,
+                  0.184
+                ],
+                "precision": [
+                  -0.014,
+                  0.037
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.062,
+                  0.075
+                ],
+                "precision": [
+                  -0.052,
+                  0.164
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.013,
+                  0.094
+                ],
+                "precision": [
+                  -0.082,
+                  0.131
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.643,
+                  "precision": 0.192
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.289,
+                  "precision": 0.562
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.123,
+                  "precision": 0.63
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.117,
+                    0.087
+                  ],
+                  "precision": [
+                    -0.032,
+                    0.025
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    0.0,
+                    0.16
+                  ],
+                  "precision": [
+                    0.033,
+                    0.304
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.103
+                  ],
+                  "precision": [
+                    -0.052,
+                    0.427
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.134,
+                  "recall": 0.516,
+                  "precision": 0.34
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.023,
+                  "recall": 0.161,
+                  "precision": 0.625
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.291,
+                  "recall": 0.473,
+                  "precision": 0.493
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.387,
+                  "recall": 0.652,
+                  "precision": 0.51
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.11,
+                  "precision": 0.848
+                },
+                "Bahaya": {
+                  "alarm_share": 0.021,
+                  "recall": 0.057,
+                  "precision": 0.833
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.225,
+                  "recall": 0.559,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.381,
+                  "recall": 0.716,
+                  "precision": 0.363
+                },
+                "Siaga": {
+                  "alarm_share": 0.03,
+                  "recall": 0.127,
+                  "precision": 0.812
+                },
+                "Bahaya": {
+                  "alarm_share": 0.017,
+                  "recall": 0.069,
+                  "precision": 0.778
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.551,
+                  "recall": 0.667,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.504,
+                  "recall": 0.57,
+                  "precision": 0.448
+                },
+                "Siaga": {
+                  "alarm_share": 0.126,
+                  "recall": 0.244,
+                  "precision": 0.767
+                },
+                "Bahaya": {
+                  "alarm_share": 0.088,
+                  "recall": 0.185,
+                  "precision": 0.833
+                }
+              }
+            }
+          },
+          "below_current_share": 0.101,
+          "below_current_with_post_siaga2": 0.019
+        },
+        "logistic \u00b7 volume-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.0582,
+              "Siaga": 0.249,
+              "Bahaya": 0.424
+            },
+            "2020": {
+              "Waspada": 0.0976,
+              "Siaga": 0.4616,
+              "Bahaya": 0.7083
+            },
+            "2021": {
+              "Waspada": 0.17,
+              "Siaga": 0.6656,
+              "Bahaya": 0.8467
+            },
+            "2025": {
+              "Waspada": 0.1863,
+              "Siaga": 0.6997,
+              "Bahaya": 0.8746
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.685,
+                0.655,
+                0.714
+              ],
+              "learned score": [
+                0.762,
+                0.72,
+                0.801
+              ],
+              "learned minus current": [
+                0.043,
+                0.112
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.53,
+                "precision": 0.46
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.417,
+                "recall": 0.635,
+                "precision": 0.337
+              },
+              "Siaga": {
+                "alarm_share": 0.059,
+                "recall": 0.192,
+                "precision": 0.724
+              },
+              "Bahaya": {
+                "alarm_share": 0.033,
+                "recall": 0.119,
+                "precision": 0.786
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.051,
+                  0.154
+                ],
+                "precision": [
+                  -0.159,
+                  -0.087
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.026,
+                  0.103
+                ],
+                "precision": [
+                  -0.116,
+                  0.118
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.046,
+                  0.092
+                ],
+                "precision": [
+                  -0.096,
+                  0.146
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.533,
+                  "precision": 0.463
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.145,
+                  "precision": 0.818
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.059,
+                  "precision": 0.87
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.054,
+                    0.059
+                  ],
+                  "precision": [
+                    -0.043,
+                    0.046
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.023,
+                    0.053
+                  ],
+                  "precision": [
+                    -0.037,
+                    0.219
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.02,
+                    0.036
+                  ],
+                  "precision": [
+                    -0.137,
+                    0.321
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.731,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.78,
+                0.712,
+                0.837
+              ],
+              "learned minus current": [
+                0.0,
+                0.094
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.655,
+                "precision": 0.196
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.417,
+                "recall": 0.766,
+                "precision": 0.14
+              },
+              "Siaga": {
+                "alarm_share": 0.059,
+                "recall": 0.34,
+                "precision": 0.442
+              },
+              "Bahaya": {
+                "alarm_share": 0.033,
+                "recall": 0.204,
+                "precision": 0.466
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.022,
+                  0.196
+                ],
+                "precision": [
+                  -0.08,
+                  -0.032
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.058,
+                  0.211
+                ],
+                "precision": [
+                  -0.062,
+                  0.154
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.07,
+                  0.175
+                ],
+                "precision": [
+                  -0.101,
+                  0.158
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.643,
+                  "precision": 0.192
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.289,
+                  "precision": 0.562
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.123,
+                  "precision": 0.63
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.117,
+                    0.087
+                  ],
+                  "precision": [
+                    -0.032,
+                    0.025
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    0.0,
+                    0.16
+                  ],
+                  "precision": [
+                    0.033,
+                    0.304
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.019,
+                    0.103
+                  ],
+                  "precision": [
+                    -0.052,
+                    0.427
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.134,
+                  "recall": 0.516,
+                  "precision": 0.34
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.516,
+                  "recall": 0.839,
+                  "precision": 0.143
+                },
+                "Siaga": {
+                  "alarm_share": 0.051,
+                  "recall": 0.301,
+                  "precision": 0.519
+                },
+                "Bahaya": {
+                  "alarm_share": 0.024,
+                  "recall": 0.172,
+                  "precision": 0.64
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.291,
+                  "recall": 0.473,
+                  "precision": 0.493
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.339,
+                  "recall": 0.592,
+                  "precision": 0.529
+                },
+                "Siaga": {
+                  "alarm_share": 0.069,
+                  "recall": 0.181,
+                  "precision": 0.8
+                },
+                "Bahaya": {
+                  "alarm_share": 0.033,
+                  "recall": 0.093,
+                  "precision": 0.846
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.225,
+                  "recall": 0.559,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.358,
+                  "recall": 0.686,
+                  "precision": 0.37
+                },
+                "Siaga": {
+                  "alarm_share": 0.03,
+                  "recall": 0.127,
+                  "precision": 0.812
+                },
+                "Bahaya": {
+                  "alarm_share": 0.017,
+                  "recall": 0.069,
+                  "precision": 0.778
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.551,
+                  "recall": 0.667,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.466,
+                  "recall": 0.57,
+                  "precision": 0.484
+                },
+                "Siaga": {
+                  "alarm_share": 0.091,
+                  "recall": 0.193,
+                  "precision": 0.839
+                },
+                "Bahaya": {
+                  "alarm_share": 0.088,
+                  "recall": 0.185,
+                  "precision": 0.833
+                }
+              }
+            }
+          },
+          "below_current_share": 0.077,
+          "below_current_with_post_siaga2": 0.018
+        },
+        "xgb_monotone \u00b7 precision-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.5441,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2020": {
+              "Waspada": 0.0801,
+              "Siaga": null,
+              "Bahaya": null
+            },
+            "2021": {
+              "Waspada": 0.1554,
+              "Siaga": 0.5369,
+              "Bahaya": null
+            },
+            "2025": {
+              "Waspada": 0.1515,
+              "Siaga": 0.4363,
+              "Bahaya": null
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.685,
+                0.655,
+                0.714
+              ],
+              "learned score": [
+                0.789,
+                0.752,
+                0.822
+              ],
+              "learned minus current": [
+                0.073,
+                0.135
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.53,
+                "precision": 0.46
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.321,
+                "recall": 0.637,
+                "precision": 0.438
+              },
+              "Siaga": {
+                "alarm_share": 0.057,
+                "recall": 0.152,
+                "precision": 0.588
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.047,
+                  0.169
+                ],
+                "precision": [
+                  -0.064,
+                  0.018
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.011,
+                  0.059
+                ],
+                "precision": [
+                  -0.238,
+                  -0.036
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.546,
+                  "precision": 0.474
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.139,
+                  "precision": 0.785
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.064,
+                  "precision": 0.957
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.04,
+                    0.071
+                  ],
+                  "precision": [
+                    -0.028,
+                    0.06
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.024,
+                    0.049
+                  ],
+                  "precision": [
+                    -0.052,
+                    0.175
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.008,
+                    0.036
+                  ],
+                  "precision": [
+                    0.046,
+                    0.366
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.731,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.792,
+                0.729,
+                0.846
+              ],
+              "learned minus current": [
+                0.017,
+                0.108
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.655,
+                "precision": 0.196
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.321,
+                "recall": 0.762,
+                "precision": 0.18
+              },
+              "Siaga": {
+                "alarm_share": 0.057,
+                "recall": 0.145,
+                "precision": 0.192
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.01,
+                  0.212
+                ],
+                "precision": [
+                  -0.041,
+                  0.01
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  -0.121,
+                  0.0
+                ],
+                "precision": [
+                  -0.295,
+                  -0.12
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.672,
+                  "precision": 0.201
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.191,
+                  "precision": 0.372
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.089,
+                  "precision": 0.457
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.077,
+                    0.109
+                  ],
+                  "precision": [
+                    -0.02,
+                    0.031
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.077,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.133,
+                    0.086
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.037,
+                    0.046
+                  ],
+                  "precision": [
+                    -0.169,
+                    0.207
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.134,
+                  "recall": 0.516,
+                  "precision": 0.34
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.01,
+                  "recall": 0.086,
+                  "precision": 0.727
+                },
+                "Siaga": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.291,
+                  "recall": 0.473,
+                  "precision": 0.493
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.417,
+                  "recall": 0.691,
+                  "precision": 0.502
+                },
+                "Siaga": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.225,
+                  "recall": 0.559,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.498,
+                  "recall": 0.824,
+                  "precision": 0.319
+                },
+                "Siaga": {
+                  "alarm_share": 0.076,
+                  "recall": 0.265,
+                  "precision": 0.675
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.551,
+                  "recall": 0.667,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.683,
+                  "recall": 0.733,
+                  "precision": 0.425
+                },
+                "Siaga": {
+                  "alarm_share": 0.346,
+                  "recall": 0.474,
+                  "precision": 0.542
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              }
+            }
+          },
+          "below_current_share": 0.086,
+          "below_current_with_post_siaga2": 0.016
+        },
+        "xgb_monotone \u00b7 volume-matched": {
+          "thresholds_by_test_year": {
+            "2019": {
+              "Waspada": 0.074,
+              "Siaga": 0.3777,
+              "Bahaya": 0.5077
+            },
+            "2020": {
+              "Waspada": 0.0933,
+              "Siaga": 0.4958,
+              "Bahaya": 0.6575
+            },
+            "2021": {
+              "Waspada": 0.1821,
+              "Siaga": 0.6113,
+              "Bahaya": 0.7728
+            },
+            "2025": {
+              "Waspada": 0.2055,
+              "Siaga": 0.6641,
+              "Bahaya": 0.8107
+            }
+          },
+          "flood": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.685,
+                0.655,
+                0.714
+              ],
+              "learned score": [
+                0.789,
+                0.752,
+                0.822
+              ],
+              "learned minus current": [
+                0.073,
+                0.135
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.53,
+                "precision": 0.46
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.129,
+                "precision": 0.727
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.051,
+                "precision": 0.761
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.359,
+                "recall": 0.687,
+                "precision": 0.423
+              },
+              "Siaga": {
+                "alarm_share": 0.062,
+                "recall": 0.215,
+                "precision": 0.766
+              },
+              "Bahaya": {
+                "alarm_share": 0.028,
+                "recall": 0.105,
+                "precision": 0.837
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.099,
+                  0.213
+                ],
+                "precision": [
+                  -0.075,
+                  0.002
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.05,
+                  0.126
+                ],
+                "precision": [
+                  -0.057,
+                  0.131
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.033,
+                  0.077
+                ],
+                "precision": [
+                  -0.001,
+                  0.175
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.546,
+                  "precision": 0.474
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.139,
+                  "precision": 0.785
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.064,
+                  "precision": 0.957
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.04,
+                    0.071
+                  ],
+                  "precision": [
+                    -0.028,
+                    0.06
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.024,
+                    0.049
+                  ],
+                  "precision": [
+                    -0.052,
+                    0.175
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.008,
+                    0.036
+                  ],
+                  "precision": [
+                    0.046,
+                    0.366
+                  ]
+                }
+              }
+            }
+          },
+          "large": {
+            "roc_auc": {
+              "current (ordinal levels)": [
+                0.731,
+                0.68,
+                0.784
+              ],
+              "learned score": [
+                0.792,
+                0.729,
+                0.846
+              ],
+              "learned minus current": [
+                0.017,
+                0.108
+              ]
+            },
+            "current": {
+              "Waspada": {
+                "alarm_share": 0.255,
+                "recall": 0.655,
+                "precision": 0.196
+              },
+              "Siaga": {
+                "alarm_share": 0.039,
+                "recall": 0.204,
+                "precision": 0.397
+              },
+              "Bahaya": {
+                "alarm_share": 0.015,
+                "recall": 0.085,
+                "precision": 0.435
+              }
+            },
+            "learned": {
+              "Waspada": {
+                "alarm_share": 0.359,
+                "recall": 0.804,
+                "precision": 0.17
+              },
+              "Siaga": {
+                "alarm_share": 0.062,
+                "recall": 0.34,
+                "precision": 0.417
+              },
+              "Bahaya": {
+                "alarm_share": 0.028,
+                "recall": 0.191,
+                "precision": 0.523
+              }
+            },
+            "learned_minus_current": {
+              "Waspada": {
+                "recall": [
+                  0.07,
+                  0.237
+                ],
+                "precision": [
+                  -0.047,
+                  -0.001
+                ]
+              },
+              "Siaga": {
+                "recall": [
+                  0.068,
+                  0.203
+                ],
+                "precision": [
+                  -0.081,
+                  0.105
+                ]
+              },
+              "Bahaya": {
+                "recall": [
+                  0.059,
+                  0.162
+                ],
+                "precision": [
+                  -0.021,
+                  0.212
+                ]
+              }
+            },
+            "equal_volume": {
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.255,
+                  "recall": 0.672,
+                  "precision": 0.201
+                },
+                "Siaga": {
+                  "alarm_share": 0.039,
+                  "recall": 0.191,
+                  "precision": 0.372
+                },
+                "Bahaya": {
+                  "alarm_share": 0.015,
+                  "recall": 0.089,
+                  "precision": 0.457
+                }
+              },
+              "learned_minus_current": {
+                "Waspada": {
+                  "recall": [
+                    -0.077,
+                    0.109
+                  ],
+                  "precision": [
+                    -0.02,
+                    0.031
+                  ]
+                },
+                "Siaga": {
+                  "recall": [
+                    -0.077,
+                    0.05
+                  ],
+                  "precision": [
+                    -0.133,
+                    0.086
+                  ]
+                },
+                "Bahaya": {
+                  "recall": [
+                    -0.037,
+                    0.046
+                  ],
+                  "precision": [
+                    -0.169,
+                    0.207
+                  ]
+                }
+              }
+            }
+          },
+          "per_year": {
+            "2019": {
+              "snapshots": 1055,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.134,
+                  "recall": 0.516,
+                  "precision": 0.34
+                },
+                "Siaga": {
+                  "alarm_share": 0.014,
+                  "recall": 0.118,
+                  "precision": 0.733
+                },
+                "Bahaya": {
+                  "alarm_share": 0.005,
+                  "recall": 0.032,
+                  "precision": 0.6
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.242,
+                  "recall": 0.828,
+                  "precision": 0.302
+                },
+                "Siaga": {
+                  "alarm_share": 0.029,
+                  "recall": 0.247,
+                  "precision": 0.742
+                },
+                "Bahaya": {
+                  "alarm_share": 0.011,
+                  "recall": 0.097,
+                  "precision": 0.75
+                }
+              }
+            },
+            "2020": {
+              "snapshots": 1166,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.291,
+                  "recall": 0.473,
+                  "precision": 0.493
+                },
+                "Siaga": {
+                  "alarm_share": 0.038,
+                  "recall": 0.082,
+                  "precision": 0.659
+                },
+                "Bahaya": {
+                  "alarm_share": 0.012,
+                  "recall": 0.028,
+                  "precision": 0.714
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.38,
+                  "recall": 0.652,
+                  "precision": 0.519
+                },
+                "Siaga": {
+                  "alarm_share": 0.06,
+                  "recall": 0.164,
+                  "precision": 0.829
+                },
+                "Bahaya": {
+                  "alarm_share": 0.031,
+                  "recall": 0.088,
+                  "precision": 0.861
+                }
+              }
+            },
+            "2021": {
+              "snapshots": 528,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.225,
+                  "recall": 0.559,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.006,
+                  "recall": 0.02,
+                  "precision": 0.667
+                },
+                "Bahaya": {
+                  "alarm_share": 0.002,
+                  "recall": 0.01,
+                  "precision": 1.0
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.436,
+                  "recall": 0.765,
+                  "precision": 0.339
+                },
+                "Siaga": {
+                  "alarm_share": 0.049,
+                  "recall": 0.186,
+                  "precision": 0.731
+                },
+                "Bahaya": {
+                  "alarm_share": 0.011,
+                  "recall": 0.059,
+                  "precision": 1.0
+                }
+              }
+            },
+            "2025": {
+              "snapshots": 341,
+              "current": {
+                "Waspada": {
+                  "alarm_share": 0.551,
+                  "recall": 0.667,
+                  "precision": 0.479
+                },
+                "Siaga": {
+                  "alarm_share": 0.173,
+                  "recall": 0.341,
+                  "precision": 0.78
+                },
+                "Bahaya": {
+                  "alarm_share": 0.076,
+                  "recall": 0.156,
+                  "precision": 0.808
+                }
+              },
+              "learned": {
+                "Waspada": {
+                  "alarm_share": 0.531,
+                  "recall": 0.622,
+                  "precision": 0.464
+                },
+                "Siaga": {
+                  "alarm_share": 0.191,
+                  "recall": 0.348,
+                  "precision": 0.723
+                },
+                "Bahaya": {
+                  "alarm_share": 0.094,
+                  "recall": 0.193,
+                  "precision": 0.812
+                }
+              }
+            }
+          },
+          "below_current_share": 0.069,
+          "below_current_with_post_siaga2": 0.013
+        }
+      }
+    }
+  }
+}

@@ -102,8 +102,11 @@ def score(spec: dict, features: dict, names: list[str]) -> tuple[float, dict]:
     return chance, {n: round(float(c), 4) for n, c in zip(names, contribs[:-1])}
 
 
-def today_features(daily: dict, now=None) -> dict | None:
-    """Today's rain so far as the layer was trained on it, or None without today's half-hours."""
+def today_features(daily: dict, now=None, cutoff_h: float = 5.0) -> dict | None:
+    """Today's rain so far as the layer was trained on it, or None without today's half-hours.
+
+    cutoff_h: only half-hours that started by now - cutoff_h count (the layer json's rain_cutoff_h).
+    """
     halfhours = daily.get("today_halfhours")
     if halfhours is None:
         return None
@@ -115,7 +118,7 @@ def today_features(daily: dict, now=None) -> dict | None:
     ts = pd.Timestamp(now) if now is not None else pd.Timestamp.now(tz="UTC")
     ts = (ts.tz_localize("UTC") if ts.tzinfo is None else ts).tz_convert("Asia/Jakarta")
     hour = ts.hour + ts.minute / 60
-    cutoff = hour - 5  # half-hours that started by now - 5 h
+    cutoff = hour - cutoff_h
 
     def so_far(cell):
         return sum(mm for start, mm in (halfhours.get(cell) or {}).items()
@@ -126,13 +129,13 @@ def today_features(daily: dict, now=None) -> dict | None:
             "hour": float(hour)}
 
 
-def city_features(daily: dict, posts: list[dict] | None, now=None) -> dict | None:
+def city_features(daily: dict, posts: list[dict] | None, now=None, cutoff_h: float = 5.0) -> dict | None:
     """The city layer's inputs for this snapshot, or None when one is missing (the rules then decide)."""
     posts_now = water_now(posts)
     d1 = daily.get("water_d1") or {}
     if posts_now is None or _clean(d1.get("w_max")) is None:
         return None  # fewer than 8 river posts now, or no river-post day for yesterday
-    today = today_features(daily, now)
+    today = today_features(daily, now, cutoff_h)
     if today is None:
         return None  # no rain half-hours for today
     # A single missing post reading counts as normal (as in training): a data gap never raises the risk.
@@ -152,7 +155,8 @@ def decide(daily: dict | None, posts: list[dict] | None, now=None) -> dict | Non
         return None
     layer = load()
     spec = layer["lags"].get(str(daily.get("lag_days")))
-    features = city_features(daily, posts, now) if spec is not None else None
+    cutoff_h = float(layer.get("rain_cutoff_h", 5.0))
+    features = city_features(daily, posts, now, cutoff_h) if spec is not None else None
     if features is None:
         return None
     chance, push = score(spec, features, layer["features"])
@@ -179,7 +183,7 @@ def decide_wilayah(daily: dict | None, posts: list[dict] | None, now=None) -> di
         return None
     layer = load_wilayah()
     spec = layer["lags"].get(str(daily.get("lag_days")))
-    base = city_features(daily, posts, now) if spec is not None else None
+    base = city_features(daily, posts, now, float(layer.get("rain_cutoff_h", 5.0))) if spec is not None else None
     kec = daily.get("kecamatan") or {}
     if base is None or not kec:
         return None

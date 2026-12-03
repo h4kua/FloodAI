@@ -154,7 +154,7 @@ def main() -> int:
                    for lag, r in dl.build_rows(types.SimpleNamespace(rows_cache=args.rows_cache), device).items()}
     for rows in rows_by_lag.values():
         rows["hour"] = rows["hour"].where(rows["hour"] >= 0, 6)
-        rows[dl.TODAY] = dl.today_rain(rows, bundle)
+        rows[dl.TODAY] = dl.today_rain(rows, bundle, city_layer.get("rain_cutoff_h", 5.0))  # same rain as the city layer
 
     points = tdl.build_points()
     kecamatan = sorted(k for k in points if k in tdl._CANONICAL_BY_SLUG)
@@ -183,7 +183,8 @@ def main() -> int:
              "wilayah": WILAYAH, "kecamatan_wilayah": {k: kota[k] for k in bundle["kecamatan"]},
              "post_wilayah": dlx.POST_WILAYAH, "upstream_posts": sorted(dlx.UPSTREAM_ALL),
              "frequent": frequent, "frequent_period": "BPBD flood days 2013-2025 (2023-2025 partly readable)",
-             "label": "BPBD flood in one of the wilayah's kecamatan that day", "lags": {}}
+             "label": "BPBD flood in one of the wilayah's kecamatan that day",
+             "rain_cutoff_h": city_layer.get("rain_cutoff_h", 5.0), "lags": {}}
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "device": device,
               "bootstrap": args.bootstrap, "features": W_FEATURES, "frequent": frequent}
     for lag in LAGS:

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-17T14:01:11+00:00",
+  "generated_utc": "2026-12-03T08:09:16+00:00",
   "device": "cuda",
   "bootstrap": 1000,
   "features": [
@@ -119,144 +119,144 @@
     "flood_share": 0.084,
     "city": {
       "roc_auc": [
-        0.779,
-        0.742,
-        0.81
+        0.781,
+        0.747,
+        0.811
       ],
       "levels": {
         "Waspada": {
-          "alarm_share": 0.359,
-          "recall": 0.755,
+          "alarm_share": 0.37,
+          "recall": 0.778,
           "precision": 0.178
         },
         "Siaga": {
-          "alarm_share": 0.064,
-          "recall": 0.285,
-          "precision": 0.376
+          "alarm_share": 0.065,
+          "recall": 0.289,
+          "precision": 0.373
         },
         "Bahaya": {
-          "alarm_share": 0.031,
-          "recall": 0.174,
-          "precision": 0.478
+          "alarm_share": 0.032,
+          "recall": 0.176,
+          "precision": 0.46
         }
       }
     },
     "wilayah": {
       "roc_auc": [
-        0.817,
-        0.786,
+        0.819,
+        0.789,
         0.845
       ],
       "roc_auc_minus_base": [
         0.026,
-        0.051
+        0.05
       ],
       "levels": {
         "Waspada": {
-          "alarm_share": 0.124,
-          "recall": 0.525,
-          "precision": 0.357
+          "alarm_share": 0.129,
+          "recall": 0.533,
+          "precision": 0.349
         },
         "Siaga": {
-          "alarm_share": 0.018,
-          "recall": 0.144,
-          "precision": 0.667
+          "alarm_share": 0.019,
+          "recall": 0.15,
+          "precision": 0.676
         },
         "Bahaya": {
           "alarm_share": 0.011,
-          "recall": 0.085,
-          "precision": 0.673
+          "recall": 0.089,
+          "precision": 0.674
         }
       },
       "levels_minus_base": {
         "Waspada": {
           "recall": [
-            -0.269,
-            -0.193
+            -0.286,
+            -0.205
           ],
           "precision": [
-            0.149,
-            0.208
+            0.141,
+            0.199
           ]
         },
         "Siaga": {
           "recall": [
-            -0.183,
+            -0.177,
             -0.1
           ],
           "precision": [
-            0.204,
-            0.375
+            0.224,
+            0.38
           ]
         },
         "Bahaya": {
           "recall": [
-            -0.124,
-            -0.057
+            -0.119,
+            -0.06
           ],
           "precision": [
-            0.1,
-            0.282
+            0.124,
+            0.304
           ]
         }
       }
     },
     "wilayah_volume_matched": {
       "roc_auc": [
-        0.817,
-        0.786,
+        0.819,
+        0.789,
         0.845
       ],
       "roc_auc_minus_base": [
         0.026,
-        0.051
+        0.05
       ],
       "levels": {
         "Waspada": {
-          "alarm_share": 0.467,
-          "recall": 0.853,
-          "precision": 0.154
+          "alarm_share": 0.476,
+          "recall": 0.861,
+          "precision": 0.153
         },
         "Siaga": {
-          "alarm_share": 0.073,
-          "recall": 0.383,
-          "precision": 0.441
+          "alarm_share": 0.074,
+          "recall": 0.382,
+          "precision": 0.435
         },
         "Bahaya": {
-          "alarm_share": 0.036,
-          "recall": 0.241,
-          "precision": 0.57
+          "alarm_share": 0.037,
+          "recall": 0.243,
+          "precision": 0.555
         }
       },
       "levels_minus_base": {
         "Waspada": {
           "recall": [
-            0.065,
-            0.136
+            0.051,
+            0.121
           ],
           "precision": [
-            -0.033,
-            -0.014
+            -0.034,
+            -0.015
           ]
         },
         "Siaga": {
           "recall": [
-            0.066,
-            0.131
+            0.057,
+            0.126
           ],
           "precision": [
             0.02,
-            0.105
+            0.103
           ]
         },
         "Bahaya": {
           "recall": [
-            0.033,
-            0.103
+            0.036,
+            0.097
           ],
           "precision": [
-            0.015,
-            0.164
+            0.024,
+            0.159
           ]
         }
       }
@@ -266,53 +266,53 @@
         "flood_share": 0.091,
         "city": {
           "Waspada": {
-            "alarm_share": 0.359,
-            "recall": 0.748,
-            "precision": 0.19
+            "alarm_share": 0.37,
+            "recall": 0.787,
+            "precision": 0.194
           },
           "Siaga": {
-            "alarm_share": 0.064,
+            "alarm_share": 0.065,
             "recall": 0.294,
-            "precision": 0.419
+            "precision": 0.411
           },
           "Bahaya": {
-            "alarm_share": 0.031,
-            "recall": 0.184,
-            "precision": 0.547
+            "alarm_share": 0.032,
+            "recall": 0.181,
+            "precision": 0.51
           }
         },
         "wilayah": {
           "Waspada": {
-            "alarm_share": 0.135,
-            "recall": 0.479,
-            "precision": 0.324
+            "alarm_share": 0.139,
+            "recall": 0.493,
+            "precision": 0.323
           },
           "Siaga": {
-            "alarm_share": 0.018,
-            "recall": 0.142,
-            "precision": 0.714
+            "alarm_share": 0.019,
+            "recall": 0.149,
+            "precision": 0.724
           },
           "Bahaya": {
             "alarm_share": 0.011,
-            "recall": 0.078,
-            "precision": 0.647
+            "recall": 0.074,
+            "precision": 0.618
           }
         },
         "wilayah_volume_matched": {
           "Waspada": {
-            "alarm_share": 0.556,
-            "recall": 0.855,
-            "precision": 0.14
+            "alarm_share": 0.562,
+            "recall": 0.858,
+            "precision": 0.139
           },
           "Siaga": {
-            "alarm_share": 0.081,
-            "recall": 0.344,
-            "precision": 0.39
+            "alarm_share": 0.082,
+            "recall": 0.355,
+            "precision": 0.394
           },
           "Bahaya": {
             "alarm_share": 0.038,
-            "recall": 0.238,
-            "precision": 0.573
+            "recall": 0.23,
+            "precision": 0.551
           }
         }
       },
@@ -320,26 +320,26 @@
         "flood_share": 0.016,
         "city": {
           "Waspada": {
-            "alarm_share": 0.359,
+            "alarm_share": 0.37,
             "recall": 0.84,
-            "precision": 0.038
+            "precision": 0.037
           },
           "Siaga": {
-            "alarm_share": 0.064,
-            "recall": 0.52,
-            "precision": 0.131
+            "alarm_share": 0.065,
+            "recall": 0.5,
+            "precision": 0.124
           },
           "Bahaya": {
-            "alarm_share": 0.031,
+            "alarm_share": 0.032,
             "recall": 0.42,
-            "precision": 0.221
+            "precision": 0.21
           }
         },
         "wilayah": {
           "Waspada": {
-            "alarm_share": 0.021,
+            "alarm_share": 0.022,
             "recall": 0.42,
-            "precision": 0.323
+            "precision": 0.304
           },
           "Siaga": {
             "alarm_share": 0.006,
@@ -354,19 +354,19 @@
         },
         "wilayah_volume_matched": {
           "Waspada": {
-            "alarm_share": 0.099,
-            "recall": 0.7,
-            "precision": 0.115
+            "alarm_share": 0.114,
+            "recall": 0.8,
+            "precision": 0.114
           },
           "Siaga": {
-            "alarm_share": 0.01,
-            "recall": 0.28,
-            "precision": 0.438
+            "alarm_share": 0.011,
+            "recall": 0.24,
+            "precision": 0.364
           },
           "Bahaya": {
-            "alarm_share": 0.007,
-            "recall": 0.18,
-            "precision": 0.391
+            "alarm_share": 0.008,
+            "recall": 0.2,
+            "precision": 0.4
           }
         }
       },
@@ -374,53 +374,53 @@
         "flood_share": 0.117,
         "city": {
           "Waspada": {
-            "alarm_share": 0.359,
-            "recall": 0.793,
-            "precision": 0.26
+            "alarm_share": 0.37,
+            "recall": 0.813,
+            "precision": 0.258
           },
           "Siaga": {
-            "alarm_share": 0.064,
-            "recall": 0.284,
-            "precision": 0.52
+            "alarm_share": 0.065,
+            "recall": 0.298,
+            "precision": 0.535
           },
           "Bahaya": {
-            "alarm_share": 0.031,
-            "recall": 0.16,
-            "precision": 0.611
+            "alarm_share": 0.032,
+            "recall": 0.163,
+            "precision": 0.59
           }
         },
         "wilayah": {
           "Waspada": {
-            "alarm_share": 0.179,
-            "recall": 0.606,
+            "alarm_share": 0.18,
+            "recall": 0.612,
             "precision": 0.399
           },
           "Siaga": {
-            "alarm_share": 0.026,
-            "recall": 0.163,
-            "precision": 0.728
+            "alarm_share": 0.027,
+            "recall": 0.168,
+            "precision": 0.726
           },
           "Bahaya": {
-            "alarm_share": 0.013,
-            "recall": 0.094,
-            "precision": 0.85
+            "alarm_share": 0.014,
+            "recall": 0.096,
+            "precision": 0.833
           }
         },
         "wilayah_volume_matched": {
           "Waspada": {
-            "alarm_share": 0.601,
-            "recall": 0.923,
-            "precision": 0.18
+            "alarm_share": 0.617,
+            "recall": 0.939,
+            "precision": 0.179
           },
           "Siaga": {
-            "alarm_share": 0.102,
-            "recall": 0.438,
-            "precision": 0.503
+            "alarm_share": 0.101,
+            "recall": 0.435,
+            "precision": 0.508
           },
           "Bahaya": {
-            "alarm_share": 0.053,
-            "recall": 0.273,
-            "precision": 0.607
+            "alarm_share": 0.055,
+            "recall": 0.281,
+            "precision": 0.6
           }
         }
       },
@@ -428,53 +428,53 @@
         "flood_share": 0.118,
         "city": {
           "Waspada": {
-            "alarm_share": 0.359,
-            "recall": 0.844,
-            "precision": 0.279
+            "alarm_share": 0.37,
+            "recall": 0.847,
+            "precision": 0.271
           },
           "Siaga": {
-            "alarm_share": 0.064,
-            "recall": 0.328,
-            "precision": 0.606
+            "alarm_share": 0.065,
+            "recall": 0.333,
+            "precision": 0.604
           },
           "Bahaya": {
-            "alarm_share": 0.031,
-            "recall": 0.186,
-            "precision": 0.716
+            "alarm_share": 0.032,
+            "recall": 0.197,
+            "precision": 0.72
           }
         },
         "wilayah": {
           "Waspada": {
-            "alarm_share": 0.226,
-            "recall": 0.721,
-            "precision": 0.379
+            "alarm_share": 0.24,
+            "recall": 0.738,
+            "precision": 0.364
           },
           "Siaga": {
             "alarm_share": 0.034,
-            "recall": 0.199,
-            "precision": 0.702
+            "recall": 0.208,
+            "precision": 0.717
           },
           "Bahaya": {
-            "alarm_share": 0.018,
-            "recall": 0.115,
-            "precision": 0.75
+            "alarm_share": 0.02,
+            "recall": 0.128,
+            "precision": 0.758
           }
         },
         "wilayah_volume_matched": {
           "Waspada": {
-            "alarm_share": 0.733,
-            "recall": 0.981,
+            "alarm_share": 0.734,
+            "recall": 0.984,
             "precision": 0.159
           },
           "Siaga": {
-            "alarm_share": 0.136,
-            "recall": 0.546,
-            "precision": 0.475
+            "alarm_share": 0.139,
+            "recall": 0.541,
+            "precision": 0.463
           },
           "Bahaya": {
-            "alarm_share": 0.065,
+            "alarm_share": 0.068,
             "recall": 0.339,
-            "precision": 0.617
+            "precision": 0.593
           }
         }
       },
@@ -482,53 +482,53 @@
         "flood_share": 0.079,
         "city": {
           "Waspada": {
-            "alarm_share": 0.359,
-            "recall": 0.553,
-            "precision": 0.122
+            "alarm_share": 0.37,
+            "recall": 0.598,
+            "precision": 0.128
           },
           "Siaga": {
-            "alarm_share": 0.064,
-            "recall": 0.164,
-            "precision": 0.202
+            "alarm_share": 0.065,
+            "recall": 0.16,
+            "precision": 0.193
           },
           "Bahaya": {
-            "alarm_share": 0.031,
-            "recall": 0.115,
-            "precision": 0.295
+            "alarm_share": 0.032,
+            "recall": 0.111,
+            "precision": 0.27
           }
         },
         "wilayah": {
           "Waspada": {
-            "alarm_share": 0.061,
-            "recall": 0.184,
-            "precision": 0.238
+            "alarm_share": 0.063,
+            "recall": 0.176,
+            "precision": 0.222
           },
           "Siaga": {
-            "alarm_share": 0.007,
-            "recall": 0.041,
-            "precision": 0.435
+            "alarm_share": 0.008,
+            "recall": 0.045,
+            "precision": 0.458
           },
           "Bahaya": {
             "alarm_share": 0.006,
             "recall": 0.029,
-            "precision": 0.368
+            "precision": 0.389
           }
         },
         "wilayah_volume_matched": {
           "Waspada": {
-            "alarm_share": 0.346,
-            "recall": 0.586,
-            "precision": 0.134
+            "alarm_share": 0.352,
+            "recall": 0.578,
+            "precision": 0.13
           },
           "Siaga": {
             "alarm_share": 0.038,
             "recall": 0.123,
-            "precision": 0.256
+            "precision": 0.254
           },
           "Bahaya": {
-            "alarm_share": 0.015,
-            "recall": 0.061,
-            "precision": 0.319
+            "alarm_share": 0.016,
+            "recall": 0.066,
+            "precision": 0.327
           }
         }
       }
@@ -536,19 +536,19 @@
   },
   "thresholds": {
     "1": {
-      "PRE_ALERT": 0.20148,
-      "WARNING": 0.64573,
-      "DANGER": 0.79996
+      "PRE_ALERT": 0.20341,
+      "WARNING": 0.6475,
+      "DANGER": 0.78775
     },
     "2": {
-      "PRE_ALERT": 0.21218,
-      "WARNING": 0.64613,
-      "DANGER": 0.80498
+      "PRE_ALERT": 0.21523,
+      "WARNING": 0.65121,
+      "DANGER": 0.78996
     },
     "3": {
-      "PRE_ALERT": 0.20842,
-      "WARNING": 0.65572,
-      "DANGER": 0.80653
+      "PRE_ALERT": 0.20852,
+      "WARNING": 0.652,
+      "DANGER": 0.79609
     }
   }
 }

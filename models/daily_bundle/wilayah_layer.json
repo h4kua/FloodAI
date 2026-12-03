@@ -1,5 +1,5 @@
 {
-  "version": "20261117",
+  "version": "20261203",
   "kind": "xgb_monotone",
   "features": [
     "p",
@@ -184,32 +184,33 @@
   },
   "frequent_period": "BPBD flood days 2013-2025 (2023-2025 partly readable)",
   "label": "BPBD flood in one of the wilayah's kecamatan that day",
+  "rain_cutoff_h": 5.5,
   "lags": {
     "1": {
       "model_file": "wilayah_layer_lag1.json",
       "train_rows": 21510,
       "thresholds": {
-        "PRE_ALERT": 0.20148,
-        "WARNING": 0.64573,
-        "DANGER": 0.79996
+        "PRE_ALERT": 0.20341,
+        "WARNING": 0.6475,
+        "DANGER": 0.78775
       }
     },
     "2": {
       "model_file": "wilayah_layer_lag2.json",
       "train_rows": 21510,
       "thresholds": {
-        "PRE_ALERT": 0.21218,
-        "WARNING": 0.64613,
-        "DANGER": 0.80498
+        "PRE_ALERT": 0.21523,
+        "WARNING": 0.65121,
+        "DANGER": 0.78996
       }
     },
     "3": {
       "model_file": "wilayah_layer_lag3.json",
       "train_rows": 21510,
       "thresholds": {
-        "PRE_ALERT": 0.20842,
-        "WARNING": 0.65572,
-        "DANGER": 0.80653
+        "PRE_ALERT": 0.20852,
+        "WARNING": 0.652,
+        "DANGER": 0.79609
       }
     }
   }
