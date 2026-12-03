@@ -9,7 +9,8 @@ name: Refresh flood snapshot
 # ping wakes it (auto_start_machines=true) and rebuilds the snapshot. When the
 # scheduler already refreshed recently the endpoint answers 429, which is fine.
 #
-# Required repository secrets (Settings → Secrets and variables → Actions):
+# Without secrets the job only pings /readyz, which wakes a stopped machine.
+# For a forced refresh, set these repository secrets (Settings → Secrets and variables → Actions):
 #   REFRESH_URL      Full URL, e.g. https://<your-app>.fly.dev/internal/refresh-snapshot
 #   INTERNAL_SECRET  Must equal the INTERNAL_SECRET env set on Fly
 #                    (fly secrets set INTERNAL_SECRET=...). If unset on Fly the
@@ -35,10 +36,14 @@ jobs:
         env:
           REFRESH_URL: ${{ secrets.REFRESH_URL }}
           INTERNAL_SECRET: ${{ secrets.INTERNAL_SECRET }}
+          WAKE_URL: https://floodai-8eclra.fly.dev/readyz
         run: |
           if [ -z "$REFRESH_URL" ] || [ -z "$INTERNAL_SECRET" ]; then
-            echo "::error::REFRESH_URL and INTERNAL_SECRET repository secrets must be set."
-            exit 1
+            # No secrets: only wake the machine (auto_start_machines); its own scheduler then refreshes.
+            code="$(curl -sS -m 120 -o /dev/null -w '%{http_code}' "$WAKE_URL" || echo 000)"
+            echo "Wake ping (no REFRESH_URL/INTERNAL_SECRET set): HTTP $code"
+            [ "$code" = "200" ] || { echo "::error::Backend did not answer /readyz with 200."; exit 1; }
+            exit 0
           fi
 
           # -m 120: cold-start wake + the endpoint's own 45s build budget.

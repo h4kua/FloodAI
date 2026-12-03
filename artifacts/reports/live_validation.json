@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-02T17:18:09+00:00",
+  "generated_utc": "2026-12-03T07:17:26+00:00",
   "period": [
     "2026-11-05",
     "2026-12-02"
@@ -32,7 +32,9 @@
       "chance_max": null,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-06": {
       "learned": "SAFE",
@@ -42,7 +44,9 @@
       "chance_max": 0.186,
       "daily_p": 0.2056,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-07": {
       "learned": "SAFE",
@@ -52,7 +56,9 @@
       "chance_max": 0.154,
       "daily_p": 0.1351,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-08": {
       "learned": "SAFE",
@@ -62,7 +68,9 @@
       "chance_max": 0.154,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-09": {
       "learned": "PRE_ALERT",
@@ -72,7 +80,9 @@
       "chance_max": 0.336,
       "daily_p": 0.1212,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-10": {
       "learned": "PRE_ALERT",
@@ -82,7 +92,9 @@
       "chance_max": 0.504,
       "daily_p": 0.1351,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-11": {
       "learned": "PRE_ALERT",
@@ -92,7 +104,9 @@
       "chance_max": 0.309,
       "daily_p": 0.0613,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-12": {
       "learned": "DANGER",
@@ -102,7 +116,9 @@
       "chance_max": 0.265,
       "daily_p": 0.0613,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-13": {
       "learned": "PRE_ALERT",
@@ -112,7 +128,9 @@
       "chance_max": 0.496,
       "daily_p": 0.1351,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-14": {
       "learned": "PRE_ALERT",
@@ -122,7 +140,9 @@
       "chance_max": 0.44,
       "daily_p": 0.0836,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-15": {
       "learned": "PRE_ALERT",
@@ -132,7 +152,9 @@
       "chance_max": 0.205,
       "daily_p": 0.0676,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-16": {
       "learned": "PRE_ALERT",
@@ -142,7 +164,9 @@
       "chance_max": 0.202,
       "daily_p": 0.0613,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-17": {
       "learned": "PRE_ALERT",
@@ -152,7 +176,9 @@
       "chance_max": 0.439,
       "daily_p": 0.0706,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-18": {
       "learned": "SAFE",
@@ -162,7 +188,9 @@
       "chance_max": 0.192,
       "daily_p": 0.0613,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-19": {
       "learned": "PRE_ALERT",
@@ -172,7 +200,9 @@
       "chance_max": 0.223,
       "daily_p": 0.0836,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-20": {
       "learned": "SAFE",
@@ -182,7 +212,9 @@
       "chance_max": 0.176,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-21": {
       "learned": "PRE_ALERT",
@@ -192,7 +224,9 @@
       "chance_max": 0.241,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-22": {
       "learned": "SAFE",
@@ -202,7 +236,9 @@
       "chance_max": 0.195,
       "daily_p": 0.0706,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-23": {
       "learned": "PRE_ALERT",
@@ -212,7 +248,9 @@
       "chance_max": 0.386,
       "daily_p": 0.0836,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": null,
+      "shown_chance": null
     },
     "2026-11-24": {
       "learned": "DANGER",
@@ -222,7 +260,9 @@
       "chance_max": 0.826,
       "daily_p": 0.0676,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "DANGER",
+      "shown_chance": 0.8479
     },
     "2026-11-25": {
       "learned": "PRE_ALERT",
@@ -232,7 +272,9 @@
       "chance_max": 0.415,
       "daily_p": 0.097,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "DANGER",
+      "shown_chance": 0.5248
     },
     "2026-11-26": {
       "learned": "PRE_ALERT",
@@ -242,7 +284,9 @@
       "chance_max": 0.478,
       "daily_p": 0.0836,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "PRE_ALERT",
+      "shown_chance": 0.4749
     },
     "2026-11-27": {
       "learned": "PRE_ALERT",
@@ -252,7 +296,9 @@
       "chance_max": 0.299,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "DANGER",
+      "shown_chance": 0.2752
     },
     "2026-11-28": {
       "learned": "PRE_ALERT",
@@ -262,7 +308,9 @@
       "chance_max": 0.488,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "DANGER",
+      "shown_chance": 0.479
     },
     "2026-11-29": {
       "learned": "PRE_ALERT",
@@ -272,7 +320,9 @@
       "chance_max": 0.316,
       "daily_p": 0.1351,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "WARNING",
+      "shown_chance": null
     },
     "2026-11-30": {
       "learned": "PRE_ALERT",
@@ -282,7 +332,9 @@
       "chance_max": 0.331,
       "daily_p": 0.0836,
       "lag": 1,
-      "flood_reported": false
+      "flood_reported": false,
+      "shown": "DANGER",
+      "shown_chance": 0.2942
     },
     "2026-12-01": {
       "learned": "PRE_ALERT",
@@ -292,7 +344,9 @@
       "chance_max": 0.215,
       "daily_p": 0.0889,
       "lag": 1,
-      "flood_reported": true
+      "flood_reported": true,
+      "shown": "DANGER",
+      "shown_chance": 0.2152
     },
     "2026-12-02": {
       "learned": "PRE_ALERT",
@@ -302,7 +356,9 @@
       "chance_max": 0.383,
       "daily_p": 0.0761,
       "lag": 1,
-      "flood_reported": true
+      "flood_reported": true,
+      "shown": "DANGER",
+      "shown_chance": 0.3831
     }
   },
   "by_level": {

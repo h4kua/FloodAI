@@ -59,6 +59,34 @@ def history(start: pd.Timestamp, end: pd.Timestamp) -> list[dict]:
         offset += 500
 
 
+def shown(start: pd.Timestamp, end: pd.Timestamp) -> dict:
+    """What the site actually showed: the highest logged live level and learned chance per WIB day (decision:* rows).
+
+    The replay already has IMERG half-hours that reached the site later, so it can run ahead of the site
+    (24 Nov 2026: replay 0.83 at 21:32 WIB, site 0.83 only from 22:19)."""
+    from db.supabase_client import get_supabase_client
+
+    client, out, offset = get_supabase_client(), {}, 0
+    lo, hi = (start - pd.Timedelta(hours=7)), (end + pd.Timedelta(hours=17))
+    while True:
+        res = (client.table("realtime_snapshot_store").select("id,snapshot").like("id", "decision:%")
+               .gte("id", f"decision:{lo.isoformat()}").lt("id", f"decision:{hi.isoformat()}")
+               .order("id").range(offset, offset + 499).execute())
+        batch = res.data or []
+        for r in batch:
+            s = r.get("snapshot") or {}
+            if s.get("source") != "live" or s.get("level") not in LEVELS:
+                continue
+            d = out.setdefault(daily_model.wib_date(s.get("t") or r["id"][9:]), {"level": "SAFE", "chance": None})
+            if LEVELS.index(s["level"]) > LEVELS.index(d["level"]):
+                d["level"] = s["level"]
+            if s.get("chance") is not None:
+                d["chance"] = max(d["chance"] or 0.0, float(s["chance"]))
+        if len(batch) < 500:
+            return out
+        offset += 500
+
+
 def daily_states(days: list[pd.Timestamp], water_city: pd.DataFrame) -> dict:
     bundle = daily_model.load_bundle()
     cells = sorted({k["cell"] for k in bundle["kecamatan"].values()} | set(bundle["upstream_cells"].values()))
@@ -107,6 +135,7 @@ def main() -> int:
     days = list(pd.date_range(start, end, freq="D"))
     states = daily_states(days, water_city)
     floods = flood_days(args.labels or None)
+    site = shown(start, end)
 
     per_day, snaps = {}, {"learned": [], "rules": []}
     for r in rows:
@@ -138,8 +167,10 @@ def main() -> int:
                                  for who, lv in snaps.items()},
               "per_day": {}, "by_level": {}}
     for day, d in sorted(per_day.items()):
+        live = site.get(day) or {}
         report["per_day"][day.date().isoformat()] = {**d, "flood_reported": day in floods,
-                                                    "chance_max": None if d["chance_max"] is None else round(d["chance_max"], 3)}
+                                                    "chance_max": None if d["chance_max"] is None else round(d["chance_max"], 3),
+                                                    "shown": live.get("level"), "shown_chance": live.get("chance")}
     for who in ("learned", "rules"):
         report["by_level"][who] = {}
         for k, lvl in enumerate(LEVELS[1:], start=1):
@@ -169,10 +200,14 @@ def markdown(r: dict) -> str:
         for name, x in levels.items():
             L.append(f"| >= {name} | {who} | {x['warning_days']} | {x['flood_days']} | {x['warned_flood_days']} | "
                      f"{x['warned_days_without_report']} | {x['missed_flood_days']} |")
-    L += ["", "| Day | Daily chance (lag) | Layer's highest chance | Learned | Rules | Flood reported |", "|---|---|---|---|---|---|"]
+    L += ["", "Shown = the highest level the site logged live that day (decision log, from 24 Nov 2026) and its chance. "
+          "It includes safety-rule levels; the replay can run ahead of it (IMERG half-hours reach the site later).", "",
+          "| Day | Daily chance (lag) | Layer's highest chance | Learned | Rules | Shown (chance) | Flood reported |",
+          "|---|---|---|---|---|---|---|"]
     for day, d in r["per_day"].items():
+        shown_txt = "-" if not d.get("shown") else f"{NAMES[d['shown']]} ({d['shown_chance'] if d['shown_chance'] is not None else '-'})"
         L.append(f"| {day} | {d['daily_p']:.3f} ({d['lag']}) | {d['chance_max'] if d['chance_max'] is not None else '-'} | "
-                 f"{NAMES[d['learned']]} | {NAMES[d['rules']]} | {'yes' if d['flood_reported'] else 'no'} |")
+                 f"{NAMES[d['learned']]} | {NAMES[d['rules']]} | {shown_txt} | {'yes' if d['flood_reported'] else 'no'} |")
     return "\n".join(L) + "\n"
 
 

@@ -75,7 +75,8 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   column; `calibration_labeled.csv` labels are synthetic.
 - Live history: until 2026-11-05 the server kept only `realtime_snapshot_store` id `latest` (the history
   writers need `DB_*` secrets that Fly lacks). Each refresh now also upserts a compact
-  `history:<fetched_at_utc>` row there (~12 KB, ~220 MB per 6 months: watch the free 500 MB quota).
+  `history:<fetched_at_utc>` row there (~7 KB stored; measured 3 Dec 2026: DB 62 MB, history 18 MB for 28 days, so
+  ~20 MB a month and the free 500 MB lasts ~19 months; not pruned, it is the thesis validation data; the monthly task reports it).
   Older history is only the local `realtime_feature_history.csv`: 1,192 rows on six days (24–26 Apr,
   9–10 May, 16 May 2026), none on the May 2026 BPBD flood days. `FEATURE_HISTORY_DB_ENABLED=false` on Fly,
   so the model's lag features still start empty (as before).
@@ -113,8 +114,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   training stops at 2020–2024 only because the features do.
 - Fly stopped/suspended both machines despite `min_machines_running = 1`, halting the 15-minute
   scheduler. `fly.toml` has `auto_stop_machines = 'off'` (live since 2026-10-27) and the app runs one
-  machine (`6837171a569698`, region `sin`); the GitHub backup cron still needs repo secrets `REFRESH_URL` +
-  `INTERNAL_SECRET` (and `INTERNAL_SECRET` on Fly).
+  machine (`6837171a569698`, region `sin`); the GitHub backup cron (`refresh-snapshot.yml`, disabled by hand after 1,106 failed runs up to
+  Aug 2026) now only pings `/readyz` to wake the machine when the secrets are missing; re-enable it in GitHub Actions. A forced
+  refresh still needs repo secrets `REFRESH_URL` + `INTERNAL_SECRET` and `INTERNAL_SECRET` on Fly (none set on 3 Dec 2026).
 - Groq free tier: 8k tokens/min per model, so roughly 4–8 chat questions a minute across all users;
   heavier use needs a paid tier.
 
@@ -209,6 +211,13 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
 ## Resolved
+- 2026-12-03 (later): learned-layer false alarm. On 24 Nov the layer itself showed Sangat tinggi live 22:19-22:50 WIB (0.83-0.85),
+  no flood reported: 29 mm in one IMERG cell by early evening + three of the 14 posts at Siaga 3 (one the day before); biggest
+  pushes today_max +1.15, w_frac1_now +0.76 log-odds. Not a bug: the layer behaves as trained. The replay reaches 0.83 ~45 min
+  earlier than the site (it already has the late IMERG half-hours). `scripts/live_validation.py` now adds per day what the site
+  logged live (`shown`, `shown_chance`, from `decision:*` rows; includes the safety-rule flashes of 24-30 Nov). Monthly run: local
+  scheduled task `deflood-monthly-validation` (1st of the month, 08:00; refreshes news, reruns the replay, reports the Supabase
+  size; commits nothing). Thesis 5.8/6.3/6.4 updated (incl. the layer reads only the 14 archive posts; new posts act via the safety rules).
 - 2026-12-03: first flood seen live. 1 Dec 2026, Kali Krukut overflowed (BPBD: 4 RT in Pondok Labu and Jagakarsa,
   100-150 cm; detik.com, first report 20:53 WIB). The site showed Sangat tinggi from 16:13 WIB: Jembatan Kali Krukut jumped
   50 -> 68 cm in one step (fast-rise rule at Siaga 2), Siaga 1 at 16:43, peak 146 cm at 17:13; BPBD noted Krukut Hulu
