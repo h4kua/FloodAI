@@ -62,3 +62,19 @@ def test_save_history_sync_rejects_snapshot_without_timestamp():
 def test_save_history_sync_never_raises_on_client_failure():
     with patch("db.snapshot_repository.get_supabase_client", side_effect=RuntimeError("boom")):
         assert sr._save_history_sync(_SNAPSHOT) is False
+
+
+def test_stale_posts_leave_the_snapshot():
+    from services.snapshot_refresh import drop_stale_posts
+
+    snap = {"poskobanjir": [
+        {"nama_pintu_air": "P.A. Manggarai 1", "tanggal": "2026-11-21T09:00:00+07:00", "status_siaga": "Status : Normal"},
+        {"nama_pintu_air": "P.A. Depok 1", "tanggal": "2026-11-21T07:30:00", "status_siaga": "Status : Normal"},  # naive = WIB
+        {"nama_pintu_air": "Rumah Jaga Kali Asin", "tanggal": "2026-11-15T17:35:27", "status_siaga": "Status : Siaga 2"},
+        {"nama_pintu_air": "P.A. Karet 1", "tanggal": "0001-01-01T00:00:00", "tinggi_air": "0"},
+        {"nama_pintu_air": "No time", "status_siaga": "Status : Normal"},
+    ]}
+    out = drop_stale_posts(snap)
+    assert [p["nama_pintu_air"] for p in out["poskobanjir"]] == ["P.A. Manggarai 1", "P.A. Depok 1", "No time"]
+    assert [p["nama_pintu_air"] for p in out["poskobanjir_stale"]] == ["Rumah Jaga Kali Asin", "P.A. Karet 1"]
+    assert drop_stale_posts({"poskobanjir": []}) == {"poskobanjir": []}

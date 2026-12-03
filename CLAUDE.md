@@ -218,9 +218,20 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   `decision_layer.today_features`; 5 h when absent). Lag 1 test: ROC-AUC 0.786 -> 0.789, Siaga recall 0.22 -> 0.228 at precision
   0.758 -> 0.772, Bahaya 0.117 -> 0.122 at 0.842 -> 0.83, Waspada 35.9 -> 37 % of snapshots (H-6: 0.790, `decision_layer_cutoff6h.md`);
   thresholds lag 1 0.203 / 0.648 / 0.788; wilayah ROC-AUC 0.817 -> 0.819. Live replay 5 Nov-3 Dec: same levels except 6 and
-  20 Nov (Rendah -> Sedang). How often a 24-Nov-like snapshot flooded (training rows lag 1, base rate 0.19): layer score >= 0.80
-  62 %, but >= 0.80 with no post at Siaga 2+ only 41 % (n = 32); the closest analogues (today_max 20-40 mm, 15-35 % posts at
-  Siaga 3, no Manggarai/upstream) 38 % (n = 16). Posko SDA Palmerah Siaga 1 on 2 Dec: still no report found.
+  20 Nov (Rendah -> Sedang). Posko SDA Palmerah Siaga 1 on 2 Dec: still no report found.
+- 2026-12-03 (night): frozen DSDA readings. The feed keeps a post's last reading after it stops reporting: Rumah Jaga Kali
+  Asin (Muara Angke) showed its 15 Nov 17:35 reading (294.6 cm, Siaga 2) as current 20-22 Nov; Karet 1 and Kaliduri send
+  `tanggal` 0001-01-01 with 0 cm. 5 Nov-3 Dec: 3.8 % of readings > 3 h behind the snapshot's newest, 238 at Siaga 3+.
+  `services/snapshot_refresh.drop_stale_posts` moves such posts to `poskobanjir_stale` when the snapshot is built (no
+  rule, layer, map, Telegram reads them); `daily_model.posts_from_rows`, Riwayat's day bands and `live_validation` apply it
+  to older history rows too. Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
+  left out of every status. Two level rules were tested and NOT adopted (`scripts/level_rule_experiment.py`,
+  `artifacts/reports/level_rule_experiment.md`, lag 1, test 2019-2021 + 2025): (1) Bahaya from the layer only with a post
+  at Siaga 2+: the 41 layer-only Bahaya test snapshots flooded on 88 % (large 54 %; leave-one-year-out over all years gave
+  41 % of 32, so the samples disagree), and the cap cuts Bahaya recall 0.122 -> 0.069 (CI [-0.072, -0.035]) at no precision
+  gain; live it would only have removed 24 Nov. (2) A higher Sedang threshold: 15 % fewer Sedang lowers flood days warned
+  0.77 -> 0.73 at unchanged precision (CI [-0.003, 0.015]); 30 % fewer misses one of the two live flood days. Run the
+  experiment's live replay BEFORE its archive part (after it the replay saw 2194 instead of 2659 snapshots).
 - 2026-12-03 (later): learned-layer false alarm. On 24 Nov the layer itself showed Sangat tinggi live 22:19-22:50 WIB (0.83-0.85),
   no flood reported: 29 mm in one IMERG cell by early evening + three of the 14 posts at Siaga 3 (one the day before); biggest
   pushes today_max +1.15, w_frac1_now +0.76 log-odds. Not a bug: the layer behaves as trained. The replay reaches 0.83 ~45 min

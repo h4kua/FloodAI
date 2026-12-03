@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-03T08:06:26+00:00",
+  "generated_utc": "2026-12-03T12:26:51+00:00",
   "period": [
     "2026-11-05",
     "2026-12-03"
@@ -11,14 +11,14 @@
   ],
   "snapshot_share": {
     "learned": {
-      "Aman": 0.587,
-      "Waspada": 0.411,
+      "Aman": 0.589,
+      "Waspada": 0.41,
       "Siaga": 0.001,
       "Bahaya": 0.001
     },
     "rules": {
-      "Aman": 0.722,
-      "Waspada": 0.277,
+      "Aman": 0.724,
+      "Waspada": 0.275,
       "Siaga": 0.0,
       "Bahaya": 0.0
     }
@@ -90,7 +90,7 @@
       "snapshots": 96,
       "by_layer": 96,
       "chance_max": 0.502,
-      "daily_p": 0.1351,
+      "daily_p": 0.2056,
       "lag": 1,
       "flood_reported": false,
       "shown": null,
@@ -101,8 +101,8 @@
       "rules": "SAFE",
       "snapshots": 94,
       "by_layer": 94,
-      "chance_max": 0.28,
-      "daily_p": 0.0613,
+      "chance_max": 0.286,
+      "daily_p": 0.0706,
       "lag": 1,
       "flood_reported": false,
       "shown": null,
@@ -137,8 +137,8 @@
       "rules": "SAFE",
       "snapshots": 96,
       "by_layer": 96,
-      "chance_max": 0.54,
-      "daily_p": 0.0836,
+      "chance_max": 0.541,
+      "daily_p": 0.0706,
       "lag": 1,
       "flood_reported": false,
       "shown": null,
@@ -150,7 +150,7 @@
       "snapshots": 96,
       "by_layer": 96,
       "chance_max": 0.246,
-      "daily_p": 0.0676,
+      "daily_p": 0.0613,
       "lag": 1,
       "flood_reported": false,
       "shown": null,
@@ -173,7 +173,7 @@
       "rules": "SAFE",
       "snapshots": 98,
       "by_layer": 98,
-      "chance_max": 0.459,
+      "chance_max": 0.461,
       "daily_p": 0.0706,
       "lag": 1,
       "flood_reported": false,
@@ -353,7 +353,7 @@
       "rules": "PRE_ALERT",
       "snapshots": 98,
       "by_layer": 98,
-      "chance_max": 0.36,
+      "chance_max": 0.442,
       "daily_p": 0.0761,
       "lag": 1,
       "flood_reported": true,
@@ -363,8 +363,8 @@
     "2026-12-03": {
       "learned": "PRE_ALERT",
       "rules": "SAFE",
-      "snapshots": 61,
-      "by_layer": 61,
+      "snapshots": 78,
+      "by_layer": 78,
       "chance_max": 0.301,
       "daily_p": 0.0889,
       "lag": 1,

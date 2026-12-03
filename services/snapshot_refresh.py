@@ -24,7 +24,7 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from utils.paths import DEFAULT_REALTIME_SNAPSHOT, PROJECT_ROOT
 
@@ -64,6 +64,47 @@ def _empty_snapshot() -> dict:
         "summary": {},
         "source_attribution": {},
     }
+
+
+# DSDA keeps serving a post's last reading after the post stops reporting. Rumah Jaga Kali Asin (Muara Angke)
+# kept its 15 Nov 17:35 reading (294.6 cm, Siaga 2) in the feed until 22 Nov; P.A. Karet 1 and Kaliduri send
+# "0001-01-01" with 0 cm. 5 Nov-3 Dec 2026: 3.8 % of readings were > 3 h behind the newest one, 238 of them at
+# Siaga 3+. Such posts leave the snapshot (kept under "poskobanjir_stale"), so no rule, layer, map or
+# Riwayat reads them; the layer counts a missing post as normal, as in training.
+_STALE_AFTER = timedelta(hours=3)
+
+
+def _reading_time(record: dict) -> datetime | None:
+    text = str(record.get("tanggal") or "").strip()
+    if not text:
+        return None
+    try:
+        ts = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if ts.year < 2000:
+        return datetime.min.replace(tzinfo=timezone.utc)  # the feed's "no reading" placeholder
+    return ts if ts.tzinfo else ts.replace(tzinfo=timezone(timedelta(hours=7)))  # naive = WIB
+
+
+def drop_stale_posts(snapshot: dict) -> dict:
+    """Move posts whose reading is > 3 h older than the snapshot's newest reading to poskobanjir_stale.
+    A post without a readable time stays (nothing to judge it by)."""
+    posts = snapshot.get("poskobanjir")
+    if not isinstance(posts, list) or not posts:
+        return snapshot
+    times = [_reading_time(p) if isinstance(p, dict) else None for p in posts]
+    real = [t for t in times if t is not None and t.year >= 2000]
+    if not real:
+        return snapshot
+    newest = max(real)
+    fresh, stale = [], []
+    for post, t in zip(posts, times):
+        (stale if t is not None and newest - t > _STALE_AFTER else fresh).append(post)
+    if stale:
+        logger.info("snapshot_stale_posts n=%s names=%s", len(stale),
+                    [str(p.get("nama_pintu_air")) for p in stale][:10])
+    return {**snapshot, "poskobanjir": fresh, "poskobanjir_stale": stale}
 
 
 def summarize_sources(snapshot: dict) -> dict:
@@ -167,4 +208,4 @@ async def build_fresh_snapshot() -> dict:
     empty = _empty_snapshot()
     for key in _SNAPSHOT_KEYS:
         snapshot.setdefault(key, empty[key])
-    return snapshot
+    return drop_stale_posts(snapshot)

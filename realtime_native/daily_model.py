@@ -33,6 +33,7 @@ import pandas as pd
 
 from realtime_native import daily_features as dfe
 from realtime_native.imerg_client import ImergUnavailable, fetch_rate, fetch_recent
+from services.snapshot_refresh import drop_stale_posts
 
 logger = logging.getLogger("flood.daily_model")
 
@@ -199,7 +200,7 @@ def posts_from_rows(rows: list[dict]) -> pd.DataFrame:
         if ts.tzinfo is None:
             ts = ts.tz_localize("UTC")
         day = pd.Timestamp(ts.tz_convert("Asia/Jakarta").date())
-        for post in row.get("poskobanjir") or []:
+        for post in drop_stale_posts(row).get("poskobanjir") or []:  # as the live snapshot does
             if isinstance(post, dict):
                 records.append((dfe.post_key(post.get("nama_pintu_air")), day, dfe.status_level(post.get("status_siaga"))))
     return pd.DataFrame(records, columns=["post", "date", "status"])
