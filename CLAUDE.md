@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (695, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (40: flood roads, shelter ranking,
+- Tests: `tests/` (696, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (40: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
@@ -231,7 +231,10 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   timed post > 3 h behind the snapshot's own time: the whole feed stalled, so the posts drop out and the rules/L0 decide
   as in a DSDA outage; the Beranda says "Data pos sungai belum diperbarui sejak ..."). A post back from being set aside has
   its `tinggi_air_sebelumnya` dropped for that build (`_forget_gap_rises`), so the gap is no fast rise. The map shows set-aside
-  posts greyed with their last reading time (`stations_set_aside` in `/predict/realtime-native`, `SetAsideMarkers`). Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
+  posts greyed with their last reading time (`stations_set_aside` in `/predict/realtime-native`, `SetAsideMarkers`). Until
+  0e0b8cf the filter reached only Supabase and the history rows: `/predict/realtime-native`, chat and the 3-agent analysis read
+  the raw scraper file (`data/clean/realtime_snapshot.json`), so set-aside posts still counted in the live status; the
+  filtered snapshot is now written back to that file (`_write_back`). Riwayat rows were already filtered. Pump posts ("Pompa ...", e.g. Pompa RW 01 Semanan at Siaga 1 in 76 % of readings) were already
   left out of every status. Two level rules were tested and NOT adopted (`scripts/level_rule_experiment.py`,
   `artifacts/reports/level_rule_experiment.md`, lag 1, test 2019-2021 + 2025): (1) Bahaya from the layer only with a post
   at Siaga 2+: the 41 layer-only Bahaya test snapshots flooded on 88 % (large 54 %; leave-one-year-out over all years gave

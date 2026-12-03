@@ -117,3 +117,20 @@ def test_set_aside_posts_reach_the_map_with_their_last_time():
     assert out[0]["tanggal"] == "2026-11-15T17:35:00+07:00" and out[0]["lat"] == -6.11 and out[0]["reason"] == "stale"
     assert out[1]["tanggal"] is None and out[1]["lat"] is None
     assert _set_aside_posts(None) == []
+
+
+def test_the_filtered_snapshot_replaces_the_raw_file(tmp_path):
+    import json
+
+    from services.snapshot_refresh import _write_back, drop_bad_posts
+
+    path = tmp_path / "realtime_snapshot.json"
+    raw = {"fetched_at_utc": "2026-12-03T06:00:00+00:00", "poskobanjir": [
+        {"nama_pintu_air": "A", "tanggal": "2026-12-03 12:55:00", "tinggi_air": "100", "siaga1": "500"},
+        {"nama_pintu_air": "B", "tanggal": "2026-12-02 12:55:00", "tinggi_air": "300", "siaga1": "500"}]}
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    _write_back(drop_bad_posts(raw), path)
+    saved = json.loads(path.read_text(encoding="utf-8"))  # what /predict/realtime-native reads
+    assert [p["nama_pintu_air"] for p in saved["poskobanjir"]] == ["A"]
+    assert [p["nama_pintu_air"] for p in saved["poskobanjir_set_aside"]] == ["B"]
+    assert not list(tmp_path.glob("*.tmp"))

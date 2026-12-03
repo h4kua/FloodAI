@@ -25,6 +25,7 @@ import logging
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from utils.paths import DEFAULT_REALTIME_SNAPSHOT, PROJECT_ROOT
 
@@ -252,4 +253,16 @@ async def build_fresh_snapshot() -> dict:
     if snapshot.get("poskobanjir_set_aside"):  # logged here only: history readers call drop_bad_posts per row
         logger.info("snapshot_posts_set_aside n=%s posts=%s", len(snapshot["poskobanjir_set_aside"]),
                     [(str(p.get("nama_pintu_air")), p["set_aside"]) for p in snapshot["poskobanjir_set_aside"]][:10])
+    _write_back(snapshot)
     return snapshot
+
+
+def _write_back(snapshot: dict, path=None) -> None:
+    """The live prediction, chat and crew analysis read the snapshot FILE, not Supabase: give them the filtered one."""
+    path = Path(path or DEFAULT_REALTIME_SNAPSHOT)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        tmp.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, path)
+    except (OSError, TypeError, ValueError) as exc:
+        logger.warning("snapshot_write_back_failed error_type=%s error=%s", type(exc).__name__, exc)
