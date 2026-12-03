@@ -110,3 +110,8 @@ _skills_tmp/
 poskobanjir/data/raw/*.json
 poskobanjir/data/clean/*
 artifacts/reports/latest_realtime_native_prediction.json
+
+# Local only (v1.0 cleanup): unserved model candidates, thesis drafting notes
+models/candidates/
+docs/prompt_skripsi.md
+docs/referensi_jurnal_topik_*.md
