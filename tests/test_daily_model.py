@@ -135,6 +135,43 @@ def test_refresh_without_token_keeps_monthly_model(monkeypatch):
     assert daily_model.current() is None
 
 
+class _FakeTable:
+    def __init__(self, store):
+        self.store, self.q = store, {}
+
+    def upsert(self, row):
+        self.store[row["id"]] = row
+        return self
+
+    def select(self, _cols):
+        return self
+
+    def eq(self, _col, value):
+        self.q["id"] = value
+        return self
+
+    def limit(self, _n):
+        return self
+
+    def execute(self):
+        row = self.store.get(self.q.get("id"))
+        return type("R", (), {"data": [row] if row else []})()
+
+
+def test_a_restart_serves_todays_saved_state(monkeypatch):
+    store = {}
+    monkeypatch.setattr("db.supabase_client.get_supabase_client",
+                        lambda: type("C", (), {"table": lambda self, _t: _FakeTable(store)})())
+    today = daily_model.wib_date().date().isoformat()
+    daily_model._save_state({"date": today, "city_probability": float("nan"), "computed_at_utc": "x"})
+    assert store["daily_state"]["snapshot"]["city_probability"] is None  # NaN is not valid jsonb
+    assert daily_model.restore()["date"] == today
+    assert daily_model.current() is not None
+    daily_model._reset_for_tests()
+    store["daily_state"]["snapshot"]["date"] = "2026-01-01"  # yesterday's state is not served
+    assert daily_model.restore() is None and daily_model.current() is None
+
+
 def test_adaptive_thresholds_take_the_daily_base():
     profile = AdaptiveThresholder().build_thresholds([], {}, 0.5, base=(0.05, 0.12, 0.25))
     assert profile.pre_alert_threshold == 0.05

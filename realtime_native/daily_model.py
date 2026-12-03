@@ -342,6 +342,7 @@ def refresh(now: datetime | None = None) -> dict | None:
             state["posts_d1"] = _post_cache.get(today - pd.Timedelta(days=1))
             state["computed_at_utc"] = now.astimezone(timezone.utc).isoformat(timespec="seconds")
             _state = state
+            _save_state(state)
             last_refresh.update(at=now.isoformat(timespec="seconds"), ok=True, reason=None)
             logger.info("daily_model_refreshed date=%s lag=%s city_p=%.4f level=%s",
                         state["date"], state["lag_days"], state["city_probability"], state["city_level"])
@@ -361,6 +362,45 @@ def current(now: datetime | None = None) -> dict | None:
     if not enabled() or state is None or state["date"] != wib_date(now).date().isoformat():
         return None
     return state
+
+
+# Today's state also lives in one Supabase row, so a restart does not hand the first visitors the
+# monthly model while refresh() runs cold (~20-30 s; Tinggi on 3 Dec 2026 13:16 UTC).
+STATE_ROW_ID = "daily_state"
+
+
+def _save_state(state: dict) -> None:
+    try:
+        from db.supabase_client import get_supabase_client
+
+        row = json.loads(json.dumps(state), parse_constant=lambda _: None)  # NaN is not valid jsonb
+        get_supabase_client().table("realtime_snapshot_store").upsert(
+            {"id": STATE_ROW_ID, "snapshot": row, "fetched_at": state["computed_at_utc"]}).execute()
+    except Exception as exc:  # noqa: BLE001 - the in-memory state still serves
+        logger.warning("daily_state_save_failed error_type=%s error=%s", type(exc).__name__, exc)
+
+
+def restore(now: datetime | None = None) -> dict | None:
+    """At startup: today's last saved state, until the first refresh() replaces it. Never raises."""
+    global _state
+    if not enabled() or _state is not None:
+        return _state
+    try:
+        from db.supabase_client import get_supabase_client
+
+        res = (get_supabase_client().table("realtime_snapshot_store").select("snapshot")
+               .eq("id", STATE_ROW_ID).limit(1).execute())
+        state = (res.data or [{}])[0].get("snapshot")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("daily_state_restore_failed error_type=%s error=%s", type(exc).__name__, exc)
+        return None
+    if not isinstance(state, dict) or state.get("date") != wib_date(now).date().isoformat():
+        return None
+    with _lock:
+        if _state is None:
+            _state = state
+            logger.info("daily_state_restored date=%s computed_at=%s", state["date"], state.get("computed_at_utc"))
+    return _state
 
 
 def _reset_for_tests() -> None:

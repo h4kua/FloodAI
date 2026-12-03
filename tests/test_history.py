@@ -170,7 +170,36 @@ def test_after_a_restart_the_daily_model_loads_before_the_first_status(monkeypat
     async def refresh():
         order.append("refresh")  # builds the snapshot and logs the first decision
 
+    from realtime_native import daily_model
+
+    monkeypatch.setattr(daily_model, "restore", lambda: order.append("saved_state"))
     monkeypatch.setattr(main, "_scheduled_daily_model", daily)
     monkeypatch.setattr(main, "_scheduled_refresh", refresh)
     asyncio.run(main._startup_jobs())
-    assert order == ["daily_model", "refresh"]
+    assert order == ["saved_state", "daily_model", "refresh"]
+
+
+def test_replay_applies_the_live_post_rules_to_every_post():
+    """1 Dec 2026: Jembatan Kali Krukut (not one of the 14 archive posts) jumped 50 -> 85 cm at Siaga 2; the
+    site showed Sangat tinggi, the replay read only the archive posts and said Sedang."""
+    from realtime_native.inference import safety_floor
+    from scripts.live_validation import with_previous
+
+    def post(level, t):
+        return {"nama_pintu_air": "Jembatan Kali Krukut", "lokasi": "Krukut", "tanggal": t, "tinggi_air": str(level),
+                "siaga1": "100", "siaga2": "80", "siaga3": "60", "siaga4": "0", "status_siaga": "Status : Normal",
+                "record_status": "1"}
+
+    rows = [{"fetched_at_utc": f"2026-12-01T09:{m}:00+00:00", "poskobanjir": [post(lvl, t)]}
+            for m, lvl, t in (("00", 50, "2026-12-01T16:00:00"), ("15", 85, "2026-12-01T16:13:00"),
+                              ("30", 85, "2026-12-01T16:13:00"))]
+    out = with_previous(rows)
+    assert [r["poskobanjir"][0].get("tinggi_air_sebelumnya") for r in out] == [None, "50", "50"]
+    assert [safety_floor(r["poskobanjir"]) for r in out] == [None, "DANGER", "DANGER"]
+    assert safety_floor([post(101, "2026-12-01T16:00:00")]) == "DANGER"  # L1: Siaga 1
+    assert safety_floor([post(50, "2026-12-01T16:00:00")]) is None
+    # Rows from 3 Dec 2026 keep DSDA's own previous reading: it wins over the estimate.
+    from db.snapshot_repository import compact_for_history
+
+    own = compact_for_history({"poskobanjir": [{**post(85, "2026-12-01T16:13:00"), "tinggi_air_sebelumnya": "80"}]})
+    assert with_previous([rows[0], {**own, "fetched_at_utc": "x"}])[1]["poskobanjir"][0]["tinggi_air_sebelumnya"] == "80"

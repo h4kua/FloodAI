@@ -536,6 +536,10 @@ async def _scheduled_daily_model() -> None:
 
 
 async def _startup_jobs() -> None:
+    from realtime_native import daily_model
+
+    # Today's saved state serves at once; the cold refresh below replaces it.
+    await asyncio.to_thread(daily_model.restore)
     await _scheduled_daily_model()
     await _scheduled_refresh()
 

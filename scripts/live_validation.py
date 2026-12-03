@@ -4,8 +4,10 @@ Live validation: what the site said vs the floods reported afterwards (re-run ev
 
 Decisions: every 15-minute snapshot the server kept (realtime_snapshot_store rows "history:*", read only)
 is replayed through the code now served: the daily kecamatan model for that WIB day (IMERG Early from
-Giovanni for the whole period, rain lag chosen as live), the learned decision layer and its safety rule
-(a river post at Siaga 1 -> Bahaya), falling back to the river-post rules where the layer cannot decide.
+Giovanni for the whole period, rain lag chosen as live), the learned decision layer and the live safety rules
+on EVERY post in the feed (L1: a post at Siaga 1; L1.6: a fast rise at a post at Siaga 2+; inference.safety_floor),
+falling back to the river-post rules where the layer cannot decide. History rows keep no DSDA previous reading,
+so a post's rise is taken from the rows before (with_previous).
 For comparison: the rules alone (highest river-post status, or Waspada when the daily model raises it).
 BMKG's L1.7 floor is not replayed. This is what the current code says about those moments, not a log of
 what the site showed then (the code changed during the period).
@@ -36,6 +38,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 from realtime_native import daily_features as dfe  # noqa: E402
 from realtime_native import daily_model, decision_layer  # noqa: E402
 from realtime_native.imerg_client import fetch_rate  # noqa: E402
+from realtime_native.inference import safety_floor  # noqa: E402
 from services.snapshot_refresh import drop_bad_posts  # noqa: E402
 from utils.paths import PROCESSED_DATA_DIR, REPORTS_DIR  # noqa: E402
 
@@ -86,6 +89,31 @@ def shown(start: pd.Timestamp, end: pd.Timestamp) -> dict:
         if len(batch) < 500:
             return out
         offset += 500
+
+
+def with_previous(rows: list[dict]) -> list[dict]:
+    """Each row with bad posts set aside (as the live snapshot) and each kept post given DSDA's previous
+    reading from the rows before when the row has none (rows before 3 Dec 2026 do not keep tinggi_air_sebelumnya;
+    the rapid-rise rule reads it). That estimate can overstate a rise: DSDA reads every ~10 min, the rows are
+    15 min apart (3 Dec 20:10 WIB, Waduk Kaja Ciracas 83 -> 97 cm: replay Bahaya, the site Sedang).
+    A post missing or set aside in the row before starts without one, as live (_forget_gap_rises)."""
+    last, prev, out = {}, {}, []
+    for r in rows:
+        kept = drop_bad_posts(r)
+        seen, posts = set(), []
+        for p in kept.get("poskobanjir") or []:
+            name, t = p.get("nama_pintu_air"), p.get("tanggal")
+            seen.add(name)
+            if name in last and last[name][0] != t:
+                prev[name] = last[name][1]
+            last[name] = (t, p.get("tinggi_air"))
+            own = p.get("tinggi_air_sebelumnya") not in (None, "")
+            posts.append({**p, "tinggi_air_sebelumnya": prev[name]} if name in prev and not own else p)
+        for name in set(last) - seen:
+            last.pop(name)
+            prev.pop(name, None)
+        out.append({**kept, "poskobanjir": posts})
+    return out
 
 
 def daily_states(days: list[pd.Timestamp], water_city: pd.DataFrame) -> dict:
@@ -139,16 +167,16 @@ def main() -> int:
     site = shown(start, end)
 
     per_day, snaps = {}, {"learned": [], "rules": []}
-    for r in rows:
+    for r in with_previous(rows):
         day = daily_model.wib_date(r["fetched_at"])
-        st, posts = states.get(day), drop_bad_posts(r).get("poskobanjir")  # as the live snapshot does
+        st, posts = states.get(day), r.get("poskobanjir")
         now = decision_layer.water_now(posts)
         if st is None or now is None or day < start or day > end:
             continue
         rules = LEVELS[max(int(now["w_max"] or 0), 1 if st["city_level"] != "SAFE" else 0)]
         out = decision_layer.decide(st, posts, now=r["fetched_at"])
         learned = out["risk_level"] if out else rules
-        if (now["w_max"] or 0) >= 3:
+        if safety_floor(posts) == "DANGER":  # every post, not only the 14 the layer reads
             learned = "DANGER"
         d = per_day.setdefault(day, {"learned": "SAFE", "rules": "SAFE", "snapshots": 0, "by_layer": 0,
                                      "chance_max": None, "daily_p": st["city_probability"], "lag": st["lag_days"]})

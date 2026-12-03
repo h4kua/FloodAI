@@ -3,7 +3,8 @@
     "schema_version": "1",
     "generated_at": "2026-05-21T00:22:44.876492+00:00",
     "source": "jakartasatu AWLR FeatureServer (via awlr_threshold_fetcher)",
-    "station_count": 28
+    "station_count": 28,
+    "siaga_note": "The Siaga values here come from the AWLR FeatureServer and differ from DSDA's live feed for 10 posts (those carry 'dsda_live'; e.g. Manggarai Siaga 1 250 vs 950 cm). The live app reads each post's limits from the feed; experiments use data/bundled/dsda_siaga_limits_2026-11-10.json. Names, coordinates and rivers here are fine."
   },
   "stations": [
     {
@@ -22,7 +23,13 @@
         "min": 150.0,
         "max": 250.0
       },
-      "siaga_4": 150.0
+      "siaga_4": 150.0,
+      "dsda_live": {
+        "name": "P.S. Angke Hulu 1",
+        "siaga1_cm": 300.0,
+        "siaga2_cm": 250.0,
+        "siaga3_cm": 150.0
+      }
     },
     {
       "station_name": "PS. Pesanggrahan",
@@ -40,7 +47,13 @@
         "min": 0.0,
         "max": 50.0
       },
-      "siaga_4": 50.0
+      "siaga_4": 50.0,
+      "dsda_live": {
+        "name": "P.S. Pesanggrahan 1",
+        "siaga1_cm": 350.0,
+        "siaga2_cm": 250.0,
+        "siaga3_cm": 150.0
+      }
     },
     {
       "station_name": "PS. Krukut Hulu",
@@ -58,7 +71,13 @@
         "min": 750.0,
         "max": 850.0
       },
-      "siaga_4": 750.0
+      "siaga_4": 750.0,
+      "dsda_live": {
+        "name": "P.S. Krukut Hulu 2",
+        "siaga1_cm": 300.0,
+        "siaga2_cm": 250.0,
+        "siaga3_cm": 150.0
+      }
     },
     {
       "station_name": "PS. Bendung Katulampa",
@@ -76,7 +95,13 @@
         "min": 200.0,
         "max": 250.0
       },
-      "siaga_4": 200.0
+      "siaga_4": 200.0,
+      "dsda_live": {
+        "name": "Bendung. Katulampa 2",
+        "siaga1_cm": 200.0,
+        "siaga2_cm": 150.0,
+        "siaga3_cm": 80.0
+      }
     },
     {
       "station_name": "Pompa Pasar Ikan",
@@ -112,7 +137,13 @@
         "min": 80.0,
         "max": 150.0
       },
-      "siaga_4": 80.0
+      "siaga_4": 80.0,
+      "dsda_live": {
+        "name": "P.S. Depok 2",
+        "siaga1_cm": 350.0,
+        "siaga2_cm": 270.0,
+        "siaga3_cm": 200.0
+      }
     },
     {
       "station_name": "P.A. Manggarai",
@@ -130,7 +161,13 @@
         "min": 170.0,
         "max": 200.0
       },
-      "siaga_4": 170.0
+      "siaga_4": 170.0,
+      "dsda_live": {
+        "name": "P.A. Manggarai 2",
+        "siaga1_cm": 950.0,
+        "siaga2_cm": 850.0,
+        "siaga3_cm": 750.0
+      }
     },
     {
       "station_name": "P.A. Pulo Gadung",
@@ -148,7 +185,13 @@
         "min": 140.0,
         "max": 200.0
       },
-      "siaga_4": 140.0
+      "siaga_4": 140.0,
+      "dsda_live": {
+        "name": "P.A. Pulo Gadung 2",
+        "siaga1_cm": 770.0,
+        "siaga2_cm": 700.0,
+        "siaga3_cm": 550.0
+      }
     },
     {
       "station_name": "PS. Sunter Hulu",
@@ -166,7 +209,13 @@
         "min": 150.0,
         "max": 250.0
       },
-      "siaga_4": 150.0
+      "siaga_4": 150.0,
+      "dsda_live": {
+        "name": "P.S. Sunter Hulu",
+        "siaga1_cm": 250.0,
+        "siaga2_cm": 200.0,
+        "siaga3_cm": 140.0
+      }
     },
     {
       "station_name": "P.A. Marina Ancol",
@@ -274,7 +323,13 @@
         "min": 150.0,
         "max": 250.0
       },
-      "siaga_4": 150.0
+      "siaga_4": 150.0,
+      "dsda_live": {
+        "name": "P.A. Jembatan Merah 1",
+        "siaga1_cm": 250.0,
+        "siaga2_cm": 200.0,
+        "siaga3_cm": 150.0
+      }
     },
     {
       "station_name": "P.A. Istiqlal",
@@ -310,7 +365,13 @@
         "min": 220.0,
         "max": 270.0
       },
-      "siaga_4": 220.0
+      "siaga_4": 220.0,
+      "dsda_live": {
+        "name": "P.A. Hek Kramat Jati 1",
+        "siaga1_cm": 300.0,
+        "siaga2_cm": 250.0,
+        "siaga3_cm": 200.0
+      }
     },
     {
       "station_name": "PS. Cipinang Hulu",

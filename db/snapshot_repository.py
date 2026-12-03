@@ -33,6 +33,9 @@ _HISTORY_PREFIX = "history:"
 _POST_FIELDS = (
     "kode_stasiun", "id_pintu_air", "nama_pintu_air", "lokasi", "tanggal",
     "tinggi_air", "siaga1", "siaga2", "siaga3", "siaga4", "status_siaga", "record_status",
+    # DSDA's own previous reading (the rapid-rise rule reads it); kept from 3 Dec 2026, so replays of later rows
+    # see the rise the site saw instead of estimating it from the row 15 minutes before.
+    "tinggi_air_sebelumnya",
 )
 _OPENWEATHER_FIELDS = ("dt", "main", "wind", "clouds", "rain", "weather")
 _SNAPSHOT_FIELDS = (

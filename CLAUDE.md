@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (697, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (40: flood roads, shelter ranking,
+- Tests: `tests/` (699, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (40: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
@@ -211,6 +211,18 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   polder, and recorded floods sit in the river valleys (Kampung Melayu comes out 14 m above its river). Not served.
 
 ## Resolved
+- 2026-12-03 (late): (1) a restart no longer serves the monthly model first: each daily-model refresh also upserts its state to
+  `realtime_snapshot_store` id `daily_state`, and `api/main._startup_jobs` restores today's copy (`daily_model.restore`)
+  before the cold refresh. (2) `scripts/live_validation.py` (and `backfill_decision_log.py`) now apply the live post rules
+  L1/L1.6 to EVERY post (`inference.safety_floor`, the same `analyze_hydrology` call as the engine), not only the 14 archive
+  posts: 1-2 Dec now replay Bahaya (Jembatan Kali Krukut, Waduk Kaja Ciracas, Posko SDA Palmerah), as the site showed. History
+  rows keep `tinggi_air_sebelumnya` from now on; older rows get it from the row before (`with_previous`), which can overstate a
+  rise (DSDA reads every ~10 min, rows are 15 min apart): 3 Dec 20:10 WIB Waduk Kaja Ciracas 83 -> 97 cm (Siaga 2) replays
+  Bahaya, the site said Sedang. The replay's flood labels end with the news fetched (Nov), so 1 Dec shows no report yet.
+  (3) `awlr_stations.json` marks the 10 posts whose AWLR Siaga limits differ from the DSDA feed (`dsda_live`, `_meta.siaga_note`).
+  (4) `openpyxl` + `et-xmlfile` pinned in requirements.txt; the local `.env` GROQ_MODEL line is commented out. Upstream
+  posts (Katulampa -6.63, Cibalok -6.65) lie outside the map's Jakarta bounds, so a set-aside Cibalok has no marker, like
+  Katulampa when normal.
 - 2026-12-03 (evening): the learned layers read today's rain as the site really has it. Training counted IMERG half-hours
   that started by H-5 h, but live they arrive later: on 305 live decisions the site's rain matched H-4.5 / H-5 / H-5.5 / H-6
   in 57 / 72 / 78 / 71 % of snapshots (at H-5 the replay was ahead in 28 %). `scripts/train_decision_layer.py --rain-cutoff`

@@ -71,6 +71,30 @@ def _snapshot_freshness_minutes(snapshot: dict, now=None) -> float:
     return (ref - fetched).total_seconds() / 60.0
 
 
+def _hydrology(raw_posts, snapshot: dict | None = None):
+    posts = scored_station_records(raw_posts)
+    perception = PerceptionAgent()
+    return analyze_hydrology(
+        posts, water_level_delta=perception._extract_water_level_delta(snapshot or {}, posts),
+        station_deltas={str(r.get("nama_pintu_air") or r.get("name") or ""): perception._station_water_level_delta(r)
+                        for r in posts},
+    )
+
+
+def safety_floor(raw_posts) -> str | None:
+    """"DANGER" when the live engine's post rules force it: L1 (a post at Siaga 1 by its own band,
+    chronic posts one lower) or L1.6 (a fast rise at a post at Siaga 2+, gate posts excluded).
+    For replays (scripts/live_validation.py); the live path runs the whole engine."""
+    from domain.decision import _BAND_SIAGA1, _HYDRO_RAPID_SEVERITY
+
+    hydro = _hydrology(raw_posts)
+    if not hydro.stations:
+        return None
+    if hydro.severity_score >= _BAND_SIAGA1 or (hydro.rapid_escalation and hydro.severity_score >= _HYDRO_RAPID_SEVERITY):
+        return "DANGER"
+    return None
+
+
 def _live_decision(snapshot, engineered, probability, ood_detection, thresholds, model_card, *, now=None,
                    learned=None):
     """
@@ -113,13 +137,7 @@ def _live_decision(snapshot, engineered, probability, ood_detection, thresholds,
     # Scored posts only: pump and uncalibrated stations have no flood thresholds.
     # The rise rate comes from each post's own previous reading, as in
     # PerceptionAgent, not from the feature history (months old after downtime).
-    posts = scored_station_records(snapshot.get("poskobanjir"))
-    perception = PerceptionAgent()
-    hydrology = analyze_hydrology(
-        posts, water_level_delta=perception._extract_water_level_delta(snapshot, posts),
-        station_deltas={str(r.get("nama_pintu_air") or r.get("name") or ""): perception._station_water_level_delta(r)
-                        for r in posts},
-    )
+    hydrology = _hydrology(snapshot.get("poskobanjir"), snapshot)
     decision = run_decision_engine(
         evaluation_risk_level=_classify(probability, thresholds),
         adjusted_confidence=max(0.05, confidence - compute_confidence_penalty(failures)),

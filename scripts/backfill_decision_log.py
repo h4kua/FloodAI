@@ -49,7 +49,7 @@ def main() -> int:
     days = list(pd.date_range(start, end, freq="D"))
     states = lv.daily_states(days, water_city)
     out = []
-    for r in rows:
+    for r in lv.with_previous(rows):
         if r["fetched_at"] in have:
             continue
         day = daily_model.wib_date(r["fetched_at"])
@@ -64,7 +64,7 @@ def main() -> int:
         rules = LEVELS[max(int(now["w_max"] or 0), 1 if st["city_level"] != "SAFE" else 0)]
         level = learned["risk_level"] if learned else rules
         layer = "L3_LEARNED" if learned else "rules"
-        if (now["w_max"] or 0) >= 3:
+        if lv.safety_floor(snap_posts) == "DANGER":
             level, layer = "DANGER", "L1_SIAGA"
         out.append({"t": r["fetched_at"], "level": level, "layer": layer,
                     "chance": learned["score"] if learned and layer == "L3_LEARNED" else None,
