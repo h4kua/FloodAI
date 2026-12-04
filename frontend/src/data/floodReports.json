@@ -576,7 +576,15 @@
      "url": "https://news.detik.com/berita/d-8778891/4-rt-di-jaksel-banjir-usai-hujan-deras-ketinggian-air-capai-150-cm",
      "time": "20:53"
     }
-   ]
+   ],
+   "onset": {
+    "time": "20:00",
+    "what_id": "Kali Krukut meluap menurut BPBD",
+    "what_en": "Kali Krukut overflowed according to BPBD",
+    "id": "Kali Krukut meluap pukul 20.00 WIB menurut BPBD. Warga Pondok Labu menyebut genangan sudah ada sejak sore.",
+    "en": "Kali Krukut overflowed at 20:00 WIB according to BPBD. Pondok Labu residents say the water was already there in the afternoon.",
+    "url": "https://news.detik.com/berita/d-8779397/sudah-surut-banjir-di-tb-simatupang-dipicu-luapan-kali-krukut"
+   }
   },
   "2026-12-02": {
    "first": "08:05",

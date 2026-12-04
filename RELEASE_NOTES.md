@@ -11,7 +11,10 @@ Satu tambahan setelah freeze, atas permintaan: bukti dari luar situs, bukan angk
   - Kalender memberi titik biru pada hari yang ada beritanya; hari yang dipilih menautkan artikelnya.
 - Hasil 30 hari sampai 3 Des 2026: banjir diberitakan pada 4 hari.
   - 24 dan 27 Nov tidak dinilai (galat sistem).
-  - 1 Des: Sangat tinggi sejak 16.13 WIB, 4,7 jam sebelum berita pertama.
+  - 1 Des: Sangat tinggi sejak 16.13 WIB, 3,8 jam sebelum Kali Krukut meluap pukul 20.00 WIB menurut BPBD
+    (4,7 jam sebelum berita pertama). Warga Pondok Labu menyebut air sudah masuk sejak sore, tanpa jam.
+  - Bila artikel menyebut jam banjir mulai, selisih waktu diukur dari jam itu (`ONSET` di `build_flood_reports.py`,
+    dibaca manual); selain itu dari jam berita pertama.
   - 2 Des: banjir yang sama berlanjut.
   - Dari 9 hari Tinggi ke atas, 2 ada beritanya dan 7 adalah galat sistem yang sudah diperbaiki.
 - Perbaikan: `fetch_news_flood_days.py` memakai ulang halaman pencarian November yang disimpan 25 Nov, sehingga

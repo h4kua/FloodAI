@@ -206,8 +206,10 @@ export default function History() {
     if (KNOWN_ISSUES[k]) return isId ? `${short(k)}: kami lewati, karena sistem kami sedang bermasalah hari itu. ${news}.` : `${short(k)}: skipped, because our system had a problem that day. ${news}.`;
     if (d.top === "SAFE") return isId ? `${short(k)}: situs tetap Rendah, jadi banjir ini terlewat. ${news}.` : `${short(k)}: the site stayed Low, so it missed this flood. ${news}.`;
     // A flood still reported from the day before began before this day's first report: no lead time.
+    // Where an article quotes when the flooding began (rep.onset), the lead is measured against that instead.
     const goingOn = floodReports.days[wibKey(keyDate(k).getTime() - 86400000)];
-    const lead = goingOn ? null : leadMinutes(k, d.rows, rep.first, d.top);
+    const onset = rep.onset;
+    const lead = goingOn ? null : leadMinutes(k, d.rows, onset?.time ?? rep.first, d.top);
     const since = formatWibAt(firstAt(d.rows, d.top), isId, { date: false });
     const shown = isId ? `situs sudah ${names[d.top]} sejak pukul ${since} WIB` : `the site was at ${names[d.top]} from ${since} WIB`;
     if (goingOn || lead == null) {
@@ -217,13 +219,14 @@ export default function History() {
     }
     const h = (Math.abs(lead) / 60).toFixed(1);
     const hId = h.replace(".", ",");
-    const first = isId ? clock(rep.first) : rep.first;
+    const first = isId ? clock(onset?.time ?? rep.first) : (onset?.time ?? rep.first);
+    const what = onset ? onset[isId ? "what_id" : "what_en"] : (isId ? "berita pertama muncul" : "the first report came out");
     const gap = lead >= 30
-      ? (isId ? `sekitar ${hId} jam sebelum berita pertama muncul (${first} WIB)` : `about ${h} h before the first report came out (${first} WIB)`)
+      ? (isId ? `sekitar ${hId} jam sebelum ${what} (${first} WIB)` : `about ${h} h before ${what} (${first} WIB)`)
       : lead <= -30
-        ? (isId ? `tapi baru sekitar ${hId} jam setelah berita pertama muncul (${first} WIB)` : `but only about ${h} h after the first report came out (${first} WIB)`)
-        : (isId ? `hampir bersamaan dengan berita pertama (${first} WIB)` : `about when the first report came out (${first} WIB)`);
-    return `${short(k)}: ${shown}, ${gap}.`;
+        ? (isId ? `tapi baru sekitar ${hId} jam setelah ${what} (${first} WIB)` : `but only about ${h} h after ${what} (${first} WIB)`)
+        : (isId ? `hampir bersamaan dengan saat ${what} (${first} WIB)` : `about when ${what} (${first} WIB)`);
+    return `${short(k)}: ${shown}, ${gap}.${onset ? ` ${news}.` : ""}`;
   };
   const missed = track.floodJudged - track.floodWarned;
   const trackLead = !track.checked ? null : !track.floodDays.length
@@ -414,6 +417,7 @@ export default function History() {
                           ? `, yang pertama muncul pukul ${clock(selReport.first)} WIB.`
                           : `; the first report came out at ${selReport.first} WIB.`}
                       </p>
+                      {selReport.onset && <p><a href={selReport.onset.url} target="_blank" rel="noopener noreferrer">{selReport.onset[isId ? "id" : "en"]}</a></p>}
                       <ul>
                         {selReport.articles.map((a) => (
                           <li key={a.url}><a href={a.url} target="_blank" rel="noopener noreferrer">{a.title}</a> <small>{clock(a.time)} WIB</small></li>

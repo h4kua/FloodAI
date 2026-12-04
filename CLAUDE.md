@@ -226,7 +226,10 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   The refetch found a flood on 24 Nov (3 RT in Cibubur/Pekayon, Kali Cipinang, BPBD, 20:37 WIB; the layer's own Sangat tinggi
   came at 22:19, after it) and a tidal flood at Muara Angke on 27 Nov (gate-error day); 20 Nov was a celebrity story
   (hot.detik.com, now dropped). 12 Nov (Katulampa 2 read 540 cm) added to `KNOWN_ISSUES`. 30 days to 3 Dec: 4 flood days,
-  2 not judged, 1 Dec Sangat tinggi 4.7 h before the first report, 2 Dec the same flood going on; of 9 high days 2 had a
+  2 not judged, 1 Dec Sangat tinggi 4.7 h before the first report (3.8 h before Kali Krukut
+  overflowed at 20:00, the time BPBD gives; residents say the water came in the afternoon, no time; articles rarely say when a
+  flood began, `ONSET` in `build_flood_reports.py` holds those read by hand and the lead is measured against it, thesis rev 419),
+  2 Dec the same flood going on; of 9 high days 2 had a
   report and 7 were fixed system errors. New months show only after the two scripts run and the frontend is redeployed.
   Follow-up the same night (v1.0.1): `build_flood_reports.py` also skips kelurahan named like ordinary words (Tengah, Gunung,
   Karet; "Anomali Banjir di Tengah Kemarau", 19 Jul, was about Sumatra). `scripts/live_validation.py` now takes its flood days

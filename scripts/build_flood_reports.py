@@ -8,7 +8,7 @@ mapped to the 42 model kecamatan, with each report's publication time in WIB). K
 Jakarta or a Jakarta place (the search also returns other cities: Kendari, Padang). The page shows the titles, not
 the kecamatan: an article names places that did not flood (posts, officials' offices). Writes
 frontend/src/data/floodReports.json:
-  {generated, source, through, days: {"YYYY-MM-DD": {first: "HH:MM", articles: [{title, url, time}]}}}
+  {generated, source, through, days: {"YYYY-MM-DD": {first: "HH:MM", articles: [{title, url, time}], onset?: {time, id, en, url}}}}
 `through` is the last day the news was checked: the day before the CSV was written. The page must not read a later
 day as "no flood reported".
 
@@ -45,6 +45,21 @@ def jakarta_title(title: str, places: re.Pattern) -> bool:
     return bool(JAKARTA.search(title) or places.search(title))
 
 
+# When the flooding began, where an article quotes an official time (read by hand from the cached articles: most give
+# only the state at a time, "hingga pukul 20.00 tergenang", or the report time). The Rekam jejak measures the site's
+# lead against this when it exists, else against the first report.
+ONSET = {
+    "2026-12-01": {
+        "time": "20:00",
+        "what_id": "Kali Krukut meluap menurut BPBD",
+        "what_en": "Kali Krukut overflowed according to BPBD",
+        "id": "Kali Krukut meluap pukul 20.00 WIB menurut BPBD. Warga Pondok Labu menyebut genangan sudah ada sejak sore.",
+        "en": "Kali Krukut overflowed at 20:00 WIB according to BPBD. Pondok Labu residents say the water was already there in the afternoon.",
+        "url": "https://news.detik.com/berita/d-8779397/sudah-surut-banjir-di-tb-simatupang-dipicu-luapan-kali-krukut",
+    },
+}
+
+
 # Celebrity and lifestyle sections tell stories about floods, not reports of one (hot.detik.com, 20 Nov 2026: a singer's
 # house "floods every year").
 NOT_NEWS = re.compile(r"^https://(hot|wolipop|food|travel|health|oto|sport|inet)\.detik\.com/")
@@ -59,6 +74,8 @@ def build(news: pd.DataFrame, places: re.Pattern) -> dict:
             "first": arts["time"].iloc[0],
             "articles": [{"title": r.title, "url": r.url, "time": r.time} for r in arts.head(MAX_ARTICLES).itertuples()],
         }
+        if str(date) in ONSET:
+            days[str(date)]["onset"] = ONSET[str(date)]
     return days
 
 
