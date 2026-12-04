@@ -192,9 +192,9 @@ def _daily_model_note(daily, en):
     name = daily.get("top_kecamatan", "")
     if en:
         return (f" Rain over the last few days raises today's flood chance, highest {pct} in {name} "
-                f"(daily model, satellite rain up to {daily.get('rain_through')}).")
+                f"(satellite rain up to {daily.get('rain_through')}).")
     return (f" Hujan beberapa hari terakhir menaikkan peluang banjir hari ini, tertinggi {pct} di Kec. {name} "
-            f"(model harian, hujan satelit sampai {daily.get('rain_through')}).")
+            f"(hujan satelit sampai {daily.get('rain_through')}).")
 
 
 def _set_aside_posts(records) -> list[dict]:

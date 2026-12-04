@@ -221,7 +221,7 @@ def _feature_text(name: str, value, en: bool) -> str:
     when = ("yesterday" if en else "kemarin") if name.endswith("_d1") else ("now" if en else "sekarang")
     base = name.rsplit("_", 1)[0]
     if name == "p":
-        return f"daily model chance {value * 100:.0f}%" if en else f"peluang model harian {value * 100:.0f}%"
+        return f"chance from the last days' rain {value * 100:.0f}%" if en else f"peluang dari hujan beberapa hari terakhir {value * 100:.0f}%"
     status = ("no data" if en else "tidak ada data") if value is None else STATUS_NAMES.get(int(round(value)), "?")
     if base == "w_max":
         return f"highest river post {when} {status}" if en else f"pos sungai tertinggi {when} {status}"

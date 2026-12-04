@@ -172,11 +172,11 @@ export default function AreaCheck({ riskData }) {
                 <p className="area-check-big">{formatChance(today.probability)}</p>
                 <p style={{ display: "flex", gap: "0.4rem", alignItems: "center", flexWrap: "wrap" }}>
                   <RiskBadge level={modelLevelKey(today.risk_level)} />
-                  <span>{isId ? `Kecamatan ${chosen.kec.name}, model harian` : `${chosen.kec.name} kecamatan, daily model`}</span>
+                  <span>{isId ? `Perkiraan untuk Kecamatan ${chosen.kec.name}, dari hujan beberapa hari terakhir` : `Estimate for ${chosen.kec.name} kecamatan, from the last few days' rain`}</span>
                 </p>
               </>
             ) : (
-              <p>{isId ? "Model harian belum tersedia saat ini." : "The daily model is not available right now."}</p>
+              <p>{isId ? "Perkiraan untuk kecamatan ini belum ada. Coba lagi nanti." : "There is no estimate for this kecamatan yet. Try again later."}</p>
             )}
           </div>
           <div className="area-check-cell">

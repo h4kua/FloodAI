@@ -155,15 +155,17 @@ export default function About({ riskContext = {}, onNavigate }) {
         <Doc id="about-trust" title={id ? "Seberapa bisa dipercaya" : "How far to trust it"}>
           <ul className="doc-list">
             {(id ? [
-              "Pada hari-hari uji, model memberi peluang lebih tinggi pada hari banjir sekitar 8 dari 10 kali.",
-              "Uji Januari–Mei 2026: 6 dari 10 hari banjir tertangkap, sama baiknya dengan aturan sederhana “hujan 7 hari terakhir”. Dua banjir terbesar (29 Jan, 8 Mar) terlewat.",
-              "Peluang biasanya kecil (10–40%). Itu peluang genangan di satu kecamatan, bukan banjir besar.",
-              "Di musim hujan, status Sedang muncul hampir tiap hari. Itu peringatan ringan.",
+              "Kami mengujinya dengan data tahun-tahun lalu. Kalau satu hari banjir disandingkan dengan satu hari tanpa banjir, hari banjirlah yang diberi peluang lebih tinggi sekitar 8 dari 10 kali.",
+              "Pada Januari sampai Mei 2026, 6 dari 10 hari banjir tertangkap. Itu sama baiknya dengan patokan sederhana \"hujan 7 hari terakhir\". Dua banjir terbesar (29 Jan dan 8 Mar) terlewat.",
+              "Peluangnya biasanya kecil, sekitar 10 sampai 40%. Itu peluang ada genangan di satu kecamatan, bukan banjir besar.",
+              "Di musim hujan, status Sedang muncul hampir tiap hari. Anggap saja pengingat ringan.",
+              "Mau lihat buktinya? Bagian Rekam jejak di halaman Riwayat mencocokkan status situs setiap hari dengan berita banjir.",
             ] : [
-              "On test days, the model gave flood days a higher chance about 8 times in 10.",
-              "Jan–May 2026 test: 6 in 10 flood days caught, as good as the simple rule “rain over the last 7 days”. The two largest floods (29 Jan, 8 Mar) were missed.",
-              "Chances are usually small (10–40%). That is the chance of waterlogging in one kecamatan, not a big flood.",
-              "In the rainy season, Medium shows almost daily. It is a light notice.",
+              "We tested it on past years. When one flood day is set beside one day without a flood, the flood day gets the higher chance about 8 times in 10.",
+              "From January to May 2026 it caught 6 in 10 flood days. That is as good as the simple rule of thumb \"rain over the last 7 days\". The two largest floods (29 Jan and 8 Mar) were missed.",
+              "The chance is usually small, around 10 to 40%. It is the chance of waterlogging in one kecamatan, not of a big flood.",
+              "In the rainy season, Medium shows almost every day. Think of it as a gentle reminder.",
+              "Want to see how it did? The track record on the History page checks the site's status each day against flood news.",
             ]).map((text) => <li key={text}>{text}</li>)}
           </ul>
         </Doc>
@@ -202,7 +204,7 @@ export default function About({ riskContext = {}, onNavigate }) {
       >
         <div className="doc">
           <Doc id="tech-perf" title={id ? "Performa model" : "Model performance"}
-               note={id ? "Ukuran: AUC-ROC (0,5 = menebak, 1 = sempurna)." : "Measure: AUC-ROC (0.5 = guessing, 1 = perfect)."}>
+               note={id ? "Ukuran: AUC-ROC, peluang model memberi angka lebih tinggi pada hari banjir daripada hari tanpa banjir (0,5 = menebak, 1 = sempurna)." : "Measure: AUC-ROC, the chance the model scores a flood day above a day without a flood (0.5 = guessing, 1 = perfect)."}>
             <p className="doc-aside" style={{ marginTop: 0 }}>
               {id
                 ? "Uji per tahun: untuk 2019, 2020, 2021 dan 2025, model hanya dilatih dengan tahun-tahun sebelumnya, lalu dicek pada tahun itu terhadap hari banjir yang dicatat BPBD. Angka untuk model keputusan Jakarta, dibandingkan dengan aturan lama (status pos sungai + model harian)."
@@ -261,7 +263,7 @@ export default function About({ riskContext = {}, onNavigate }) {
               desc={id ? "Menggabungkan peluang model harian, status pos sungai sekarang dan kemarin, dan hujan hari ini menjadi peluang untuk Jakarta. Ambang Sedang (20%), Tinggi (65%) dan Sangat tinggi (79%) dipelajari dari data. Status pos yang lebih tinggi atau hujan yang lebih deras tidak pernah menurunkan risiko."
                        : "Combines the daily model's chance, the river posts now and yesterday and today's rain into a chance for Jakarta. The Medium (20%), High (65%) and Very high (79%) thresholds are learned from data. A higher post status or heavier rain can never lower the risk."} />
             <Row tag={id ? "Aturan" : "Rules"} title={id ? "Aturan pengaman" : "Safety rules"}
-              desc={id ? "Data rusak → Tidak diketahui; pos di Siaga 1 → Sangat tinggi; pos yang sudah di Siaga 2 atau lebih dan naik lebih dari 10% batas Siaga 1 di antara dua bacaan → Sangat tinggi; peringatan BMKG parah → minimal Tinggi. Kenaikan di pos yang masih rendah dan di pos pintu air (Jembatan Merah, Istiqlal, Hek) tidak dihitung (galat 24–25 dan 27–30 Nov 2026 diperbaiki). Jika data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
+              desc={id ? "Data rusak → Tidak diketahui; pos di Siaga 1 → Sangat tinggi; pos yang sudah di Siaga 2 atau lebih dan naik lebih dari 10% batas Siaga 1 di antara dua bacaan → Sangat tinggi; peringatan BMKG parah → minimal Tinggi. Kenaikan di pos yang masih rendah dan di pos pintu air (Jembatan Merah, Istiqlal, Hek) tidak dihitung (kesalahan 24–25 dan 27–30 Nov 2026 sudah diperbaiki). Jika data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
                        : "Broken data → Unknown; a post at Siaga 1 → Very high; a post already at Siaga 2 or higher that rises by more than 10% of its Siaga 1 limit between two readings → Very high; a severe BMKG warning → at least High. A rise at a post that is still low or at a gate post (Jembatan Merah, Istiqlal, Hek) does not count (the 24–25 and 27–30 Nov 2026 errors were fixed). When the model's data is incomplete, the old 10-layer rules decide."} />
             <Row tag="LLM" title="Groq — Qwen3 (qwen3.8-27b)"
               desc={id ? "Menulis penjelasan dan menjawab chat. Tidak ikut menentukan status; jika gagal, dipakai template tetap." : "Writes explanations and answers chat. It does not decide the status; a fixed template is used if it fails."} />

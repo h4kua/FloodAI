@@ -96,7 +96,7 @@ def test_describe_names_the_chance_and_what_raised_it():
                "push": {"p": 0.6, "w_max_now": 0.3, "w_frac2_d1": 0.01}}
     text = decision_layer.describe(learned)
     assert "peluang banjir hari ini 34%" in text and "Sedang mulai 22%, Tinggi 61%, Sangat tinggi 75%" in text
-    assert "peluang model harian 17%; pos sungai tertinggi sekarang Siaga 3" in text and "kemarin" not in text
+    assert "peluang dari hujan beberapa hari terakhir 17%; pos sungai tertinggi sekarang Siaga 3" in text and "kemarin" not in text
     en = decision_layer.describe(learned, en=True)
     assert "flood chance today 34%" in en and "Medium from 22%, High 61%, Very high 75%" in en
 

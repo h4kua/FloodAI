@@ -395,7 +395,7 @@ export function layerReasonText(name, value, isId) {
   const pct = (v) => (v == null ? "?" : `${Math.round(v * 100)}%`);
   const mm = (v) => `${Math.round(v ?? 0)} mm`;
   switch (base) {
-    case "p": return isId ? `peluang model harian ${pct(value)}` : `daily model chance ${pct(value)}`;
+    case "p": return isId ? `peluang dari hujan beberapa hari terakhir ${pct(value)}` : `chance from the last days' rain ${pct(value)}`;
     case "w_max": return isId ? `pos sungai tertinggi ${when} ${status}` : `highest river post ${when} ${status}`;
     case "w_frac1": return isId ? `${pct(value)} pos sungai di Siaga 3 ke atas ${when}` : `${pct(value)} of river posts at Siaga 3 or higher ${when}`;
     case "w_frac2": return isId ? `${pct(value)} pos sungai di Siaga 2 ke atas ${when}` : `${pct(value)} of river posts at Siaga 2 or higher ${when}`;

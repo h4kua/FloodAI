@@ -10,9 +10,9 @@ import { formatChance, layerTopReasons } from "../../lib/dashboardHelpers";
 import { RiskBadge } from "./primitives";
 
 const SAFETY = [
-  { key: "L0_PHYSICAL", id: "Data sungai tidak tersedia", en: "No river data" },
-  { key: "L1_SIAGA", id: "Pos di Siaga 1 atau air naik cepat", en: "A post at Siaga 1 or water rising fast" },
-  { key: "L1_7_BMKG_SAFETY_FLOOR", id: "Peringatan cuaca ekstrem BMKG", en: "BMKG severe weather warning" },
+  { key: "L0_PHYSICAL", id: "Data sungai tidak masuk", en: "No river data came in" },
+  { key: "L1_SIAGA", id: "Ada pos sungai di Siaga 1, atau air naik cepat", en: "A river post at Siaga 1, or water rising fast" },
+  { key: "L1_7_BMKG_SAFETY_FLOOR", id: "BMKG mengeluarkan peringatan cuaca ekstrem", en: "BMKG issued a severe weather warning" },
 ];
 const NAMES = {
   id: { PRE_ALERT: "Sedang", WARNING: "Tinggi", DANGER: "Sangat tinggi" },
@@ -39,26 +39,26 @@ export default function DecisionPathCard({ riskData }) {
   return (
     <div className="panel panel-body ai-card fade-in">
       <div className="ai-card-head">
-        <span className="ai-card-label">{isId ? "Bagaimana keputusan dibuat" : "How the status was decided"}</span>
+        <span className="ai-card-label">{isId ? "Dari mana status ini?" : "Where this status comes from"}</span>
       </div>
       <ol className="decision-steps">
         <li className="decision-step">
-          <h4>{isId ? "Data masuk" : "Data in"}</h4>
+          <h4>{isId ? "Yang kami baca" : "What we read"}</h4>
           <p>
             {isId
-              ? `${posts} pos air (tiap 15 menit)${daily?.city_probability != null ? `, model harian (peluang tertinggi ${formatChance(daily.city_probability)})` : ""}, hujan satelit, dan peringatan BMKG.`
-              : `${posts} water posts (every 15 minutes)${daily?.city_probability != null ? `, the daily model (highest chance ${formatChance(daily.city_probability)})` : ""}, satellite rain and BMKG warnings.`}
+              ? `Tinggi air di ${posts} pos sungai (dibaca tiap 15 menit)${daily?.city_probability != null ? `, hujan beberapa hari terakhir (dari situ, peluang tertinggi di satu kecamatan ${formatChance(daily.city_probability)})` : ""}, hujan hari ini dari satelit, dan peringatan BMKG.`
+              : `The water level at ${posts} river posts (read every 15 minutes)${daily?.city_probability != null ? `, the rain of the last few days (which puts the highest chance in one kecamatan at ${formatChance(daily.city_probability)})` : ""}, today's rain from satellite, and BMKG warnings.`}
           </p>
         </li>
         <li className="decision-step">
-          <h4>{isId ? "Aturan keselamatan diperiksa dulu" : "Safety rules checked first"}</h4>
+          <h4>{isId ? "Pertama, kami cek tanda bahaya yang jelas" : "First, we check for clear warning signs"}</h4>
           <ul className="rule-list">
             {SAFETY.map((s) => {
               const hit = s.key === decidedBy;
               return (
                 <li key={s.key} className={hit ? "rule-hit" : undefined}>
                   <span className="rule-mark" aria-hidden="true">{hit ? "!" : "✓"}</span>
-                  <span>{isId ? s.id : s.en}: {hit ? (isId ? "terpicu, menentukan status" : "triggered, sets the status") : (isId ? "tidak terpicu" : "not triggered")}</span>
+                  <span>{isId ? s.id : s.en}: {hit ? (isId ? "ya, jadi status langsung naik" : "yes, so the status goes up at once") : (isId ? "tidak" : "no")}</span>
                 </li>
               );
             })}
@@ -68,11 +68,11 @@ export default function DecisionPathCard({ riskData }) {
           <li className="decision-step">
             {learned ? (
               <>
-                <h4>{isId ? `Lapisan keputusan terlatih: peluang ${formatChance(layer.score)}` : `Learned decision layer: ${formatChance(layer.score)} chance`}</h4>
+                <h4>{isId ? `Lalu kami hitung peluangnya: ${formatChance(layer.score)}` : `Then we work out the chance: ${formatChance(layer.score)}`}</h4>
                 <p>
                   {isId
-                    ? "Model terlatih menggabungkan semua data di atas menjadi satu peluang."
-                    : "A trained model combines all of the above into one chance."}
+                    ? "Tidak ada tanda bahaya yang jelas, jadi semua data di atas digabung menjadi satu angka peluang. Cara menggabungkannya dipelajari dari catatan banjir BPBD sejak 2016. Status naik setiap kali peluang melewati batas di bawah ini."
+                    : "There is no clear warning sign, so all the data above is combined into one chance. How to combine it was learned from BPBD flood records since 2016. The status goes up each time the chance passes a mark below."}
                 </p>
                 <div className="chance-bar" role="img"
                      aria-label={isId ? `Peluang ${formatChance(layer.score)}` : `Chance ${formatChance(layer.score)}`}>
@@ -88,18 +88,18 @@ export default function DecisionPathCard({ riskData }) {
                 </ul>
                 {reasons.length > 0 && (
                   <>
-                    <p>{isId ? "Yang paling menaikkan peluang:" : "What raised the chance most:"}</p>
+                    <p>{isId ? "Yang paling banyak menaikkan peluang:" : "What pushed the chance up most:"}</p>
                     <ul>{reasons.map((r) => <li key={r}>{r}</li>)}</ul>
                   </>
                 )}
               </>
             ) : (
               <>
-                <h4>{isId ? "Aturan pos sungai" : "River-post rules"}</h4>
+                <h4>{isId ? "Lalu kami pakai cara hitung sederhana" : "Then we use a simple count"}</h4>
                 <p>
                   {isId
-                    ? "Data model belum lengkap, jadi status mengikuti aturan status pos dan model harian."
-                    : "The model's data is incomplete, so the status follows the post rules and the daily model."}
+                    ? "Sebagian data belum masuk, jadi untuk sementara status dihitung dari tinggi air sungai dan hujan beberapa hari terakhir saja."
+                    : "Some data has not come in, so for now the status comes from the river water levels and the last few days' rain alone."}
                 </p>
               </>
             )}
@@ -111,17 +111,17 @@ export default function DecisionPathCard({ riskData }) {
             <RiskBadge level={badge} />
             <span>
               {safetyHit
-                ? (isId ? "ditetapkan oleh aturan keselamatan." : "set by a safety rule.")
+                ? (isId ? "karena ada tanda bahaya yang jelas." : "because of a clear warning sign.")
                 : learned
-                  ? (isId ? "dari peluang lapisan terlatih dan ambangnya." : "from the learned layer's chance and its thresholds.")
-                  : (isId ? "dari aturan pos sungai." : "from the river-post rules.")}
+                  ? (isId ? "karena peluang banjir melewati batas status ini." : "because the flood chance passed this status's mark.")
+                  : (isId ? "dari cara hitung sederhana tadi." : "from that simple count.")}
             </span>
           </p>
           {decision.held_from && (
             <p>
               {isId
-                ? `Bacaan terakhir lebih rendah (${names[decision.held_from] ?? "Rendah"}). Status baru turun bila bacaan 15 menit berikutnya juga lebih rendah.`
-                : `The latest reading is lower (${names[decision.held_from] ?? "Low"}). The status drops only if the next reading, 15 minutes later, is lower too.`}
+                ? `Bacaan terakhir sebenarnya sudah lebih rendah (${names[decision.held_from] ?? "Rendah"}). Supaya status tidak naik-turun terus, status baru turun kalau bacaan 15 menit berikutnya juga lebih rendah.`
+                : `The latest reading is already lower (${names[decision.held_from] ?? "Low"}). So the status does not keep jumping up and down, it only drops if the next reading, 15 minutes later, is lower too.`}
             </p>
           )}
         </li>

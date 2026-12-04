@@ -81,10 +81,10 @@ test("a level set by the learned decision layer leads with today's flood chance"
 
 test("learned-layer reasons read like the backend's and skip the hour", () => {
   assert.equal(layerReasonText("w_max_d1", 1, true), "pos sungai tertinggi kemarin Siaga 3");
-  assert.equal(layerReasonText("p", 0.21, false), "daily model chance 21%");
+  assert.equal(layerReasonText("p", 0.21, false), "chance from the last days' rain 21%");
   assert.equal(layerReasonText("today_max", 12.4, true), "hujan hari ini hingga 12 mm");
   const layer = { push: { hour: 0.9, p: 0.4, w_max_now: 0.02, today_max: 0.2 }, features: { p: 0.3, today_max: 8 } };
-  assert.deepEqual(layerTopReasons(layer, true), ["peluang model harian 30%", "hujan hari ini hingga 8 mm"]);
+  assert.deepEqual(layerTopReasons(layer, true), ["peluang dari hujan beberapa hari terakhir 30%", "hujan hari ini hingga 8 mm"]);
   assert.deepEqual(layerTopReasons(null, true), []);
 });
 
