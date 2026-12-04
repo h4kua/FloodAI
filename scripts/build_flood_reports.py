@@ -37,6 +37,7 @@ from scripts.fetch_news_flood_days import JAKARTA, WIB, place_index  # noqa: E40
 NEWS = _ROOT / "data" / "processed" / "news_flood_reports_2026.csv"
 OUT = _ROOT / "frontend" / "src" / "data" / "floodReports.json"
 MAX_ARTICLES = 3
+ORDINARY_WORDS = {"tengah", "gunung", "karet"}
 
 
 def jakarta_title(title: str, places: re.Pattern) -> bool:
@@ -71,7 +72,8 @@ def main() -> int:
     news = pd.read_csv(path, dtype=str)
     if "time" not in news:
         raise SystemExit(f"{path} has no time column: rerun scripts/fetch_news_flood_days.py")
-    names = sorted(place_index(), key=len, reverse=True)
+    # Kelurahan named like ordinary words ("Anomali Banjir di Tengah Kemarau", 19 Jul 2026, was about Sumatra).
+    names = sorted(set(place_index()) - ORDINARY_WORDS, key=len, reverse=True)
     places = re.compile(r"\b(" + "|".join(map(re.escape, names)) + r")\b", re.I)
     written = datetime.fromtimestamp(path.stat().st_mtime, WIB)
     out = {

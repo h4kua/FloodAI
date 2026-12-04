@@ -228,6 +228,13 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   (hot.detik.com, now dropped). 12 Nov (Katulampa 2 read 540 cm) added to `KNOWN_ISSUES`. 30 days to 3 Dec: 4 flood days,
   2 not judged, 1 Dec Sangat tinggi 4.7 h before the first report, 2 Dec the same flood going on; of 9 high days 2 had a
   report and 7 were fixed system errors. New months show only after the two scripts run and the frontend is redeployed.
+  Follow-up the same night (v1.0.1): `build_flood_reports.py` also skips kelurahan named like ordinary words (Tengah, Gunung,
+  Karet; "Anomali Banjir di Tengah Kemarau", 19 Jul, was about Sumatra). `scripts/live_validation.py` now takes its flood days
+  from `floodReports.json` (same filter as the site). Rerun 5 Nov-3 Dec: flood days 24 Nov, 27 Nov, 1 and 2 Dec; replay
+  Bahaya on 24 Nov, 1 and 2 Dec, Waspada on 27 Nov (tidal, no rain or river signal); the one Bahaya without a report is 3 Dec
+  (the replay's overstated Waduk Kaja Ciracas rise). The monthly task now fetches `--start 2026-01` into
+  `news_flood_reports_2026.csv` and rebuilds `floodReports.json`. Thesis rev 416: 24 Nov is a late Sangat tinggi, not a false
+  one; 27 Nov rob; a "Track record against outside reports" paragraph in 5.8. `RELEASE_NOTES.md` has v1.0.1.
 - 2026-12-03 (v1.0 check): Riwayat named a pump ("Siaga 1 di ... RW 01 Semanan") as a cause on 1 Dec: `history_service._bands_of`
   skipped only posts without limits, and Pompa RW 01 Semanan has DSDA limits; pumps are now skipped by name (`_is_pump_station`).
   Leaving Beranda with a map popup open threw `setMaxBounds` on the removed map (`PopupKeeper`, now guarded). Tentang and

@@ -12,8 +12,8 @@ For comparison: the rules alone (highest river-post status, or Waspada when the 
 BMKG's L1.7 floor is not replayed. This is what the current code says about those moments, not a log of
 what the site showed then (the code changed during the period).
 
-Floods: days with a Jakarta flood report in data/processed/news_flood_reports_2026.csv
-(scripts/fetch_news_flood_days.py --start 2026-11 --end <month> --out ...), plus any extra CSV of
+Floods: days with a Jakarta flood report in frontend/src/data/floodReports.json (the site's Rekam jejak, built by
+scripts/build_flood_reports.py from data/processed/news_flood_reports_2026.csv), plus any extra CSV of
 date,kecamatan rows passed with --labels (for BPBD or PetaBencana records when they arrive). News is a
 partial label: a day without a report may still have had a small flood.
 
@@ -43,6 +43,7 @@ from services.snapshot_refresh import drop_bad_posts  # noqa: E402
 from utils.paths import PROCESSED_DATA_DIR, REPORTS_DIR  # noqa: E402
 
 NEWS = PROCESSED_DATA_DIR / "news_flood_reports_2026.csv"
+FLOOD_REPORTS = _PROJECT_ROOT / "frontend" / "src" / "data" / "floodReports.json"
 LEVELS = ["SAFE", "PRE_ALERT", "WARNING", "DANGER"]
 NAMES = {"SAFE": "Aman", "PRE_ALERT": "Waspada", "WARNING": "Siaga", "DANGER": "Bahaya"}
 
@@ -138,7 +139,12 @@ def daily_states(days: list[pd.Timestamp], water_city: pd.DataFrame) -> dict:
 
 def flood_days(extra: str | None) -> set:
     frames = []
-    if NEWS.exists():
+    # The same filtered days as the site's Rekam jejak (Jakarta titles, news sections only; built from NEWS by
+    # scripts/build_flood_reports.py): the raw CSV also holds stories that only mention floods.
+    if FLOOD_REPORTS.exists():
+        days = json.loads(FLOOD_REPORTS.read_text(encoding="utf-8"))["days"]
+        frames.append(pd.DataFrame({"date": list(days)}))
+    elif NEWS.exists():
         frames.append(pd.read_csv(NEWS, usecols=["date", "kecamatan"]))
     if extra:
         frames.append(pd.read_csv(extra, usecols=["date", "kecamatan"]))

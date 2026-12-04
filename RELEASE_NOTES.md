@@ -1,3 +1,28 @@
+# deFlood.ai v1.0.1 — 4 Desember 2026
+
+Satu tambahan setelah freeze, atas permintaan: bukti dari luar situs, bukan angka internal.
+
+- Riwayat punya kartu **Rekam jejak**: status yang benar-benar ditampilkan situs tiap hari dibandingkan berita
+  banjir detik.com yang mengutip BPBD DKI.
+  - Hari banjir ditampilkan dengan level situs dan selisih waktunya terhadap berita pertama.
+  - Hari dengan galat sistem yang sudah diperbaiki tidak dinilai.
+  - Banjir lanjutan dari hari sebelumnya tidak diberi selisih waktu.
+  - Hari setelah pengecekan berita terakhir ditandai "belum dicek".
+  - Kalender memberi titik biru pada hari yang ada beritanya; hari yang dipilih menautkan artikelnya.
+- Hasil 30 hari sampai 3 Des 2026: banjir diberitakan pada 4 hari.
+  - 24 dan 27 Nov tidak dinilai (galat sistem).
+  - 1 Des: Sangat tinggi sejak 16.13 WIB, 4,7 jam sebelum berita pertama.
+  - 2 Des: banjir yang sama berlanjut.
+  - Dari 9 hari Tinggi ke atas, 2 ada beritanya dan 7 adalah galat sistem yang sudah diperbaiki.
+- Perbaikan: `fetch_news_flood_days.py` memakai ulang halaman pencarian November yang disimpan 25 Nov, sehingga
+  26–30 Nov belum pernah dicek. Halaman bulan yang belum selesai sekarang diambil ulang.
+  - Ternyata ada banjir kecil pada 24 Nov (3 RT Cibubur/Pekayon, Kali Cipinang). Sebelumnya hari itu dianggap tanpa banjir.
+  - Ada juga banjir rob di Muara Angke pada 27 Nov.
+- 12 Nov (Katulampa 2 terbaca 540 cm) ditambahkan ke daftar galat sistem.
+- Pemeriksaan: 42 tes frontend dan build lulus; dicek dengan klik sungguhan di 1280 px dan 375 px, juga di production.
+- Pembaruan bulanan: `fetch_news_flood_days.py --start 2026-01 --end <bulan>`, lalu `build_flood_reports.py`, lalu
+  commit `frontend/src/data/floodReports.json` dan push.
+
 # deFlood.ai v1.0 — 3 Desember 2026
 
 Produk akhir skripsi. Mulai versi ini tidak ada eksperimen atau fitur baru, hanya perbaikan bug.
