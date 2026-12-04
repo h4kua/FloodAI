@@ -37,8 +37,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (699, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (40: flood roads, shelter ranking,
-  post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts)
+- Tests: `tests/` (699, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (42: flood roads, shelter ranking,
+  post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
+  track record against news reports)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
   (`components/charts.jsx`, no chart library)
@@ -215,6 +216,18 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-04: "Rekam jejak" on Riwayat (asked for: the model against outside information, not internal metrics). The
+  site's live status per day against detik.com flood reports quoting BPBD (`scripts/build_flood_reports.py` ->
+  `frontend/src/data/floodReports.json`, `lib/trackRecord.js`): flood days, the site's level and how long before the first
+  report it was shown; a blue dot on the calendar tile; the picked day links its articles. A day in `KNOWN_ISSUES` is not
+  judged; a flood still reported from the day before gets no lead time; days after `through` (the day before the news was
+  fetched) are "not checked yet". `fetch_news_flood_days.py` now saves each report's time (WIB) and re-fetches a search page
+  saved before its month was over: the 3 Dec run had reused the November pages of 25 Nov, so 26-30 Nov were never checked.
+  The refetch found a flood on 24 Nov (3 RT in Cibubur/Pekayon, Kali Cipinang, BPBD, 20:37 WIB; the layer's own Sangat tinggi
+  came at 22:19, after it) and a tidal flood at Muara Angke on 27 Nov (gate-error day); 20 Nov was a celebrity story
+  (hot.detik.com, now dropped). 12 Nov (Katulampa 2 read 540 cm) added to `KNOWN_ISSUES`. 30 days to 3 Dec: 4 flood days,
+  2 not judged, 1 Dec Sangat tinggi 4.7 h before the first report, 2 Dec the same flood going on; of 9 high days 2 had a
+  report and 7 were fixed system errors. New months show only after the two scripts run and the frontend is redeployed.
 - 2026-12-03 (v1.0 check): Riwayat named a pump ("Siaga 1 di ... RW 01 Semanan") as a cause on 1 Dec: `history_service._bands_of`
   skipped only posts without limits, and Pompa RW 01 Semanan has DSDA limits; pumps are now skipped by name (`_is_pump_station`).
   Leaving Beranda with a map popup open threw `setMaxBounds` on the removed map (`PopupKeeper`, now guarded). Tentang and

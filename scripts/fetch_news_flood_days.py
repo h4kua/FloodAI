@@ -11,7 +11,7 @@ BPBD place lists (events_clean.csv, rekap_kejadian_2020_2025.csv). The publicati
 as the flood date.
 
 Cached in data/raw/news/ (search pages and articles, so a rerun resumes); writes
-data/processed/news_flood_reports_2023_2025.csv (date, url, title, kecamatan, kelurahan).
+data/processed/news_flood_reports_2023_2025.csv (date, time WIB, url, title, kecamatan, kelurahan).
 Polite: one request every 1.5 s, a plain User-Agent.
 
 Usage (repo root):  python scripts/fetch_news_flood_days.py [--start 2023-01] [--end 2025-12]
@@ -62,9 +62,10 @@ def _get(url: str, params: dict | None = None) -> str:
     return ""
 
 
-def _cached(name: str, fetch) -> str:
+def _cached(name: str, fetch, final_after: datetime | None = None) -> str:
+    """Read a cached page; one saved before final_after (its month was not over yet) is fetched again."""
     path = CACHE / name
-    if path.exists():
+    if path.exists() and (final_after is None or datetime.fromtimestamp(path.stat().st_mtime, WIB) >= final_after):
         return path.read_text(encoding="utf-8")
     text = fetch()
     path.write_text(text, encoding="utf-8")
@@ -79,7 +80,10 @@ def search_month(query: str, month: pd.Period) -> list[dict]:
         params = {"query": query, "sortby": "time", "page": page,
                   "fromdatex": start.strftime("%d/%m/%Y"), "todatex": end.strftime("%d/%m/%Y")}
         key = hashlib.md5(repr(sorted(params.items())).encode()).hexdigest()[:16]
-        text = _cached(f"search_{month}_{key}.html", lambda: _get(SEARCH, params))
+        # A month's search pages are final only once the month is over (the 3 Dec 2026 run reused November
+        # pages saved on 25 Nov, so 26-30 Nov went unchecked).
+        month_over = (end + pd.Timedelta(days=1)).normalize().to_pydatetime().replace(tzinfo=WIB)
+        text = _cached(f"search_{month}_{key}.html", lambda: _get(SEARCH, params), final_after=month_over)
         arts = re.findall(r'<article class="list-content__item">(.*?)</article>', text, re.S)
         if not arts:
             break
@@ -88,8 +92,9 @@ def search_month(query: str, month: pd.Period) -> list[dict]:
             title = re.search(r'dtr-ttl="([^"]*)"', a)
             ts = re.search(r'd-time="(\d+)"', a)
             if link and title and ts:
+                at = datetime.fromtimestamp(int(ts.group(1)), WIB)
                 rows.append({"url": link.group(1), "title": html.unescape(title.group(1)),
-                             "date": datetime.fromtimestamp(int(ts.group(1)), WIB).date()})
+                             "date": at.date(), "time": at.strftime("%H:%M")})
         page += 1
     return rows
 
@@ -149,7 +154,7 @@ def main() -> int:
         places = {m.lower() for m in pattern.findall(text)}
         for kec in sorted({index[p] for p in places}):
             rows.append({**r, "kecamatan": kec, "kelurahan": ", ".join(sorted(p for p in places if index[p] == kec))})
-    out = pd.DataFrame(rows, columns=["date", "url", "title", "kecamatan", "kelurahan"])
+    out = pd.DataFrame(rows, columns=["date", "time", "url", "title", "kecamatan", "kelurahan"])
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_path, index=False)

@@ -62,6 +62,10 @@ sebelumnya. Label: banjir BPBD di salah satu kecamatan hari itu. Snapshot lag 1.
 - Uji di luar waktu 2026 (hari banjir dari berita): ROC-AUC 0,844, tetapi jumlah hujan 7 hari saja memberi 0,821.
   Selisihnya tidak bermakna.
 - Banjir kecil sering terlewat. Banjir tanpa sinyal hujan (kiriman dari hulu, pasang laut) juga tidak tertangkap.
+- Rekam jejak di halaman Riwayat: status yang benar-benar ditampilkan situs dibandingkan berita banjir detik.com yang
+  mengutip BPBD. Perbarui tiap bulan:
+  `python scripts/fetch_news_flood_days.py --start 2026-01 --end <bulan> --out data/processed/news_flood_reports_2026.csv`,
+  lalu `python scripts/build_flood_reports.py`, lalu commit `frontend/src/data/floodReports.json`.
 
 Laporan lengkap ada di `artifacts/reports/` (`decision_layer.md`, `daily_live_model.md`,
 `news_2026_retrospective.md`, `live_validation.md`). Riwayat temuan dan batasan ada di [`CLAUDE.md`](CLAUDE.md).
@@ -138,7 +142,7 @@ Hanya nama; nilainya ada di `.env` / secret Fly / Vercel dan tidak pernah di-com
 
 ```bash
 python -m pytest tests -q        # 699 tes backend
-cd frontend && npm test          # 40 tes frontend (node --test)
+cd frontend && npm test          # 42 tes frontend (node --test)
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) menjalankan tes backend, tes frontend, dan build frontend pada setiap

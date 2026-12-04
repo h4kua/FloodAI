@@ -10,6 +10,8 @@ import { API_BASE } from "../lib/api";
 import { LEVEL_COLOR, formatChance, formatWibAt } from "../lib/dashboardHelpers";
 import { TimeLine } from "../components/charts";
 import LoadingSpinner from "../components/LoadingSpinner";
+import { firstAt, leadMinutes, trackRecord } from "../lib/trackRecord";
+import floodReports from "../data/floodReports.json";
 
 const RANGES = [7, 14, 30];
 const TELEGRAM_URL = (import.meta.env.VITE_TELEGRAM_URL ?? "").trim();
@@ -39,9 +41,13 @@ const KNOWN_ISSUES = {
     id: "Tinggi sebentar dari aturan cadangan saat model harian mati (data hujan NASA bolong). Tidak ada laporan banjir. Model diperbaiki 30 Nov.",
     en: "Briefly High from the fallback rules while the daily model was down (gaps in NASA rain data). No flood was reported. Fixed 30 Nov.",
   },
+  "2026-11-12": {
+    id: "Sangat tinggi hari ini adalah galat sistem: pos Katulampa 2 sekali terbaca 540 cm (biasanya di bawah 2 cm). Bacaan mustahil kini disisihkan.",
+    en: "The Very high status this day was a system error: the Katulampa 2 post once read 540 cm (usually under 2 cm). Impossible readings are now set aside.",
+  },
   "2026-11-24": {
-    id: "Sebagian besar status Sangat tinggi hari ini adalah galat sistem (kenaikan kecil di Katulampa terbaca sebagai banjir kiriman). Sudah diperbaiki 25 Nov.",
-    en: "Most of this Very high status was a system error (a small rise at Katulampa read as an upstream surge). Fixed 25 Nov.",
+    id: "Sebagian besar status Sangat tinggi hari ini adalah galat sistem (kenaikan kecil di Katulampa terbaca sebagai banjir kiriman). Sudah diperbaiki 25 Nov. Sore itu memang ada banjir kecil di 3 RT Jakarta Timur.",
+    en: "Most of this Very high status was a system error (a small rise at Katulampa read as an upstream surge). Fixed 25 Nov. A small flood did hit 3 RT in East Jakarta that evening.",
   },
   "2026-11-25": {
     id: "Sangat tinggi sampai 09.35 WIB adalah galat yang sama, sudah diperbaiki. Setelah itu Sedang.",
@@ -161,6 +167,36 @@ export default function History() {
       ? `${dayCounts.SAFE} dari ${logged} hari peluangnya Rendah sepanjang hari.${hot ? ` Tinggi atau sangat tinggi: ${hot} hari${hotErr ? `, ${hotErr} di antaranya galat sistem yang sudah diperbaiki` : ""}.` : ""}`
       : `${dayCounts.SAFE} of ${logged} days stayed Low all day.${hot ? ` High or very high: ${hot} days${hotErr ? `, ${hotErr} of them a system error, now fixed` : ""}.` : ""}`;
 
+  // Rekam jejak: the days the news reported a flood, against what the site showed (scripts/build_flood_reports.py).
+  const track = useMemo(() => trackRecord(keys, byDay, floodReports, KNOWN_ISSUES), [keys, byDay]);
+  const clock = (hhmm) => (isId ? hhmm.replace(":", ".") : hhmm);
+  const short = (k) => fmt(k, isId, { day: "numeric", month: "short" });
+  const floodLine = (k) => {
+    const d = byDay[k];
+    const rep = floodReports.days[k];
+    const news = isId ? `berita pertama ${clock(rep.first)} WIB` : `first report ${rep.first} WIB`;
+    if (KNOWN_ISSUES[k]) return isId ? `${short(k)}: status hari itu terganggu galat sistem, jadi tidak dinilai; ${news}.` : `${short(k)}: the status that day was hit by a system error, so it is not judged; ${news}.`;
+    if (d.top === "SAFE") return isId ? `${short(k)}: situs tetap Rendah; ${news}.` : `${short(k)}: the site stayed Low; ${news}.`;
+    // A flood still reported from the day before began before this day's first report: no lead time.
+    const goingOn = floodReports.days[wibKey(keyDate(k).getTime() - 86400000)];
+    const lead = goingOn ? null : leadMinutes(k, d.rows, rep.first, d.top);
+    const hours = lead >= 30 ? (lead / 60).toFixed(1) : null;
+    const since = formatWibAt(firstAt(d.rows, d.top), isId, { date: false });
+    return isId
+      ? `${short(k)}: ${goingOn ? "banjir hari sebelumnya berlanjut; " : ""}${names[d.top]} sejak ${since} WIB; ${news}${hours ? ` (${hours.replace(".", ",")} jam sebelumnya)` : ""}.`
+      : `${short(k)}: ${goingOn ? "the flood of the day before went on; " : ""}${names[d.top]} from ${since} WIB; ${news}${hours ? ` (${hours} h later)` : ""}.`;
+  };
+  const missed = track.floodJudged - track.floodWarned;
+  const trackLead = !track.checked ? null : !track.floodDays.length
+    ? (isId ? `Tidak ada berita banjir di Jakarta pada ${track.checked} hari yang sudah dicek.` : `No flood in Jakarta was reported in the news on the ${track.checked} days checked.`)
+    : isId
+      ? `Berita melaporkan banjir pada ${track.floodDays.length} dari ${track.checked} hari.${track.floodError ? ` Status ${track.floodError} hari di antaranya terganggu galat sistem, jadi tidak dinilai.` : ""}${track.floodJudged ? ` Pada ${track.floodError ? `${track.floodJudged} hari sisanya` : "hari-hari itu"} situs menunjukkan Tinggi atau lebih ${track.floodHigh} kali${track.floodWarned > track.floodHigh ? `, Sedang ${track.floodWarned - track.floodHigh} kali` : ""}${missed ? `, dan Rendah ${missed} kali` : ""}.` : ""}`
+      : `The news reported a flood on ${track.floodDays.length} of ${track.checked} days.${track.floodError ? ` On ${track.floodError} of them the status was hit by a system error, so they are not judged.` : ""}${track.floodJudged ? ` On the ${track.floodJudged} ${track.floodError ? "other " : ""}days the site showed High or above ${track.floodHigh} times${track.floodWarned > track.floodHigh ? `, Medium ${track.floodWarned - track.floodHigh}` : ""}${missed ? `, and Low ${missed}` : ""}.` : ""}`;
+  const trackHigh = !track.highDays ? null : isId
+    ? `Hari dengan Tinggi atau lebih: ${track.highDays}. ${[track.highReported && `${track.highReported} ada berita banjir`, track.highError && `${track.highError} galat sistem yang sudah diperbaiki`, track.highNone && `${track.highNone} tanpa berita banjir`].filter(Boolean).join(", ")}.`
+    : `Days at High or above: ${track.highDays}. ${[track.highReported && `${track.highReported} with a flood report`, track.highError && `${track.highError} a system error, now fixed`, track.highNone && `${track.highNone} without a flood report`].filter(Boolean).join(", ")}.`;
+  const selReport = floodReports.days[selected];
+
   // The daily model off for 2 h or more at the end of the log (it failed silently on 29-30 Nov 2026): say so.
   const modelOffSince = useMemo(() => {
     let i = decisions.length;
@@ -248,6 +284,28 @@ export default function History() {
             </ul>
           </section>
 
+          {trackLead && (
+            <section className="hist-track" aria-label={isId ? "Rekam jejak" : "Track record"}>
+              <h2>{isId ? "Rekam jejak: dibandingkan berita banjir" : "Track record: against flood reports"}</h2>
+              <p>{trackLead}</p>
+              {track.floodDays.length > 0 && (
+                <ul className="hist-track-days">
+                  {track.floodDays.map((k) => (
+                    <li key={k}>
+                      <button type="button" onClick={() => setPicked(k)} aria-pressed={k === selected}>{floodLine(k)}</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {trackHigh && <p>{trackHigh}</p>}
+              <p className="hist-note">
+                {isId
+                  ? `Sumber: berita detik.com yang mengutip BPBD DKI, dicek sampai ${short(floodReports.through)}${track.unchecked ? `; ${track.unchecked} hari terakhir belum dicek` : ""}. Banjir kecil sering tidak diberitakan, jadi ini gambaran kasar, bukan hitungan lengkap.`
+                  : `Source: detik.com reports quoting BPBD DKI, checked through ${short(floodReports.through)}${track.unchecked ? `; ${track.unchecked === 1 ? "the last day is" : `the last ${track.unchecked} days are`} not checked yet` : ""}. Small floods often go unreported, so this is a rough picture, not a full count.`}
+              </p>
+            </section>
+          )}
+
           <div className="hist-body">
             <section className="hist-calwrap" aria-label={isId ? "Kalender status" : "Status calendar"}>
               <div className="hist-cal-head" aria-hidden="true">{wdNames.map((w) => <span key={w}>{w}</span>)}</div>
@@ -260,17 +318,18 @@ export default function History() {
                   return (
                     <button key={k} type="button" className={`hist-day${k === selected ? " is-selected" : ""}${d ? "" : " is-empty"}`}
                             style={level ? { "--c": LEVEL_COLOR[level] } : undefined} aria-pressed={k === selected}
-                            aria-label={`${fmt(k, isId, { weekday: "long", day: "numeric", month: "long" })}: ${level ? names[level] : (isId ? "tidak ada data" : "no data")}${rain ? `, ${isId ? "hujan" : "rain"} ${mm(rain.jakarta_mean)}` : ""}`}
+                            aria-label={`${fmt(k, isId, { weekday: "long", day: "numeric", month: "long" })}: ${level ? names[level] : (isId ? "tidak ada data" : "no data")}${rain ? `, ${isId ? "hujan" : "rain"} ${mm(rain.jakarta_mean)}` : ""}${floodReports.days[k] ? (isId ? ", ada berita banjir" : ", flood reported") : ""}`}
                             onClick={() => setPicked(k)}>
                       <span className="hist-day-wd">{fmt(k, isId, { weekday: "short" })}</span>
                       <span className="hist-day-n">{fmt(k, isId, { day: "numeric" })}</span>
                       <span className="hist-day-level"><span className="hist-lv-full">{level ? names[level] : "–"}</span><span className="hist-lv-init" aria-hidden="true">{level ? names[level][0] : "–"}</span></span>
                       <span className="hist-day-rain">{rain ? mm(rain.jakarta_mean) : "–"}</span>
+                      {floodReports.days[k] && <span className="hist-day-news" aria-hidden="true" />}
                     </button>
                   );
                 })}
               </div>
-              <p className="hist-legend-note">{isId ? "Warna = status tertinggi. Angka = hujan Jakarta." : "Colour = highest status. Number = Jakarta rain."}</p>
+              <p className="hist-legend-note">{isId ? "Warna = status tertinggi. Angka = hujan Jakarta. Titik biru = ada berita banjir." : "Colour = highest status. Number = Jakarta rain. Blue dot = flood reported."}</p>
             </section>
 
             <section className="hist-detail" aria-live="polite">
@@ -301,6 +360,27 @@ export default function History() {
                     <TimeLine points={selPoints} yMax={1} levelStrip shade={ruledShade} height={120} thresholds={thresholds}
                               xLabels={[selPoints[0].t, (selPoints[0].t + selPoints[selPoints.length - 1].t) / 2, selPoints[selPoints.length - 1].t].map((t) => formatWibAt(t, isId, { date: false }))}
                               ariaLabel={isId ? "Peluang banjir sepanjang hari" : "Flood chance through the day"} />
+                  )}
+                  {selReport ? (
+                    <div className="hist-news">
+                      <p>
+                        <b>{isId ? "Berita banjir" : "Flood reported"}</b>
+                        {isId
+                          ? `: pertama ${clock(selReport.first)} WIB.`
+                          : `: first at ${selReport.first} WIB.`}
+                      </p>
+                      <ul>
+                        {selReport.articles.map((a) => (
+                          <li key={a.url}><a href={a.url} target="_blank" rel="noopener noreferrer">{a.title}</a> <small>{clock(a.time)} WIB</small></li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : sel.top !== "SAFE" && (
+                    <p className="hist-muted">
+                      {selected <= floodReports.through
+                        ? (isId ? "Tidak ada berita banjir hari ini." : "No flood was reported in the news this day.")
+                        : (isId ? "Berita hari ini belum dicek." : "The news for this day is not checked yet.")}
+                    </p>
                   )}
                   {selRain && (
                     <p className="hist-muted">
