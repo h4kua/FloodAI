@@ -1,3 +1,16 @@
+# deFlood.ai v1.0.2 — 6 Desember 2026
+
+Perbaikan bug, tanpa fitur baru.
+
+- Status sempat **Tinggi** sesaat setelah tengah malam (00.07 WIB pada 4 dan 5 Des 2026; 5 Des masih Tinggi pada
+  00.22 karena status menunggu dua bacaan lebih rendah sebelum turun). Sebabnya: model harian hanya melayani
+  perkiraan bertanggal hari ini. Begitu tanggal WIB berganti, perkiraan kemarin ditolak sampai refresh 30 menit
+  berikutnya, sehingga status memakai model bulanan cadangan.
+  - Snapshot pertama di hari baru sekarang menghitung model harian dulu (`daily_model.day_changed`).
+  - Model harian juga dihitung tepat setelah tengah malam WIB (17.00 UTC).
+  - Riwayat 4 dan 5 Des tetap mencatat apa yang tampil saat itu.
+- Pemeriksaan: 700 tes backend lulus.
+
 # deFlood.ai v1.0.1 — 4 Desember 2026
 
 Satu tambahan setelah freeze, atas permintaan: bukti dari luar situs, bukan angka internal.

@@ -205,3 +205,40 @@ def test_replay_applies_the_live_post_rules_to_every_post():
 
     own = compact_for_history({"poskobanjir": [{**post(85, "2026-12-01T16:13:00"), "tinggi_air_sebelumnya": "80"}]})
     assert with_previous([rows[0], {**own, "fetched_at_utc": "x"}])[1]["poskobanjir"][0]["tinggi_air_sebelumnya"] == "80"
+
+
+def test_first_snapshot_after_midnight_refreshes_the_daily_model_before_deciding(monkeypatch):
+    """4 and 5 Dec 2026: at 00:07 WIB the daily state still held yesterday, so the status
+    came from the monthly fallback (Tinggi). The refresh now runs first."""
+    import asyncio
+    import sys
+    import types
+
+    from api import main
+
+    daily_model._state = {"date": "2026-12-04"}
+    assert daily_model.day_changed("2026-12-04T16:59:00Z") is False  # 23:59 WIB, same day
+    assert daily_model.day_changed("2026-12-04T17:07:00Z") is True   # 00:07 WIB, 5 Dec
+
+    order = []
+
+    def refresh():
+        order.append("daily_model")
+        daily_model._state = {"date": "2026-12-05"}
+
+    snap = {"fetched_at_utc": "2026-12-04T17:07:00Z"}
+
+    async def build():
+        return snap
+
+    async def save(_):
+        return True
+
+    monkeypatch.setattr(daily_model, "refresh", refresh)
+    monkeypatch.setitem(sys.modules, "services.snapshot_refresh", types.SimpleNamespace(build_fresh_snapshot=build))
+    monkeypatch.setattr("db.snapshot_repository.save_snapshot", save)
+    monkeypatch.setattr("db.snapshot_repository.save_history", save)
+    monkeypatch.setattr(history_service, "log_decision", lambda t: order.append("decision"))
+    asyncio.run(main._scheduled_refresh())
+    asyncio.run(main._scheduled_refresh())  # same day now: no second refresh
+    assert order == ["daily_model", "decision", "decision"]

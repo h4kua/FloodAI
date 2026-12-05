@@ -364,6 +364,14 @@ def current(now: datetime | None = None) -> dict | None:
     return state
 
 
+def day_changed(now: datetime | None = None) -> bool:
+    """True after WIB midnight while the state still holds an earlier day, until refresh() runs.
+    current() serves nothing then, so the status fell back to the monthly model (Tinggi at 00:07
+    WIB on 4 and 5 Dec 2026)."""
+    state = _state
+    return enabled() and state is not None and state["date"] != wib_date(now).date().isoformat()
+
+
 # Today's state also lives in one Supabase row, so a restart does not hand the first visitors the
 # monthly model while refresh() runs cold (~20-30 s; Tinggi on 3 Dec 2026 13:16 UTC).
 STATE_ROW_ID = "daily_state"

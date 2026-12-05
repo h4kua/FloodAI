@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (699, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (42: flood roads, shelter ranking,
+- Tests: `tests/` (700, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (42: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
   track record against news reports)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
@@ -216,6 +216,12 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-06 (v1.0.2): a Tinggi flash after WIB midnight (00:07 on 4 and 5 Dec, layer L3_ML; 5 Dec 00:22 held at Tinggi).
+  `daily_model.current()` serves only a state dated today, so from 00:00 WIB until the next 30-minute refresh the
+  status came from the monthly fallback. `_scheduled_refresh` now runs `daily_model.refresh` first when
+  `daily_model.day_changed(fetched_at)`, and a cron job refreshes the daily model at 17:00:10 UTC. Riwayat rows of 4-5 Dec
+  keep what was shown. Also seen 5 Dec: Jembatan Kali Krukut 52 -> 106 cm 20:18-20:48 WIB, peak 134 cm at 22:03 (Siaga 1
+  107), slow fall: Sangat tinggi from 20:48 via L1_SIAGA; a smooth hydrograph like 1 Dec, news not checked yet.
 - 2026-12-04: "Rekam jejak" on Riwayat (asked for: the model against outside information, not internal metrics). The
   site's live status per day against detik.com flood reports quoting BPBD (`scripts/build_flood_reports.py` ->
   `frontend/src/data/floodReports.json`, `lib/trackRecord.js`): flood days, the site's level and how long before the first

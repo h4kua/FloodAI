@@ -510,9 +510,14 @@ async def _scheduled_refresh() -> None:
         await save_history(snapshot)
         # The decision the site shows for this snapshot goes to the decision log (Riwayat page),
         # and a level change may go to the Telegram channel. Never raises.
+        from realtime_native import daily_model
         from services.history_service import log_decision
 
         async with _HEAVY_JOB_LOCK:
+            # First snapshot of a new WIB day: compute today's daily model before deciding, or the
+            # status (and its Riwayat row) comes from the monthly fallback.
+            if daily_model.day_changed(snapshot["fetched_at_utc"]):
+                await asyncio.to_thread(daily_model.refresh)
             await asyncio.to_thread(log_decision, snapshot["fetched_at_utc"])
         _log.info(f"scheduled_refresh_finish (duration_ms={duration_ms})")
     except Exception as exc:  # noqa: BLE001 — scheduled job must never raise.
@@ -598,6 +603,17 @@ async def lifespan(app: FastAPI):
             # Offset from the 15-minute refresh so the two do not start at the same second.
             next_run_time=datetime.now(timezone.utc) + timedelta(minutes=_DAILY_MODEL_INTERVAL_MIN - 7),
             id="daily_model_refresh",
+            replace_existing=True,
+            max_instances=1,
+        )
+        # And right after WIB midnight (17:00 UTC), so pages opened then do not get the monthly model.
+        scheduler.add_job(
+            _scheduled_daily_model,
+            "cron",
+            hour=17,
+            minute=0,
+            second=10,
+            id="daily_model_midnight",
             replace_existing=True,
             max_instances=1,
         )
