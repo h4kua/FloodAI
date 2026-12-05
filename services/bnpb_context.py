@@ -126,6 +126,7 @@ _EXACT_ALIASES: dict[str, str] = {
     "kembangan":            "Jakarta Barat",
     "grogol petamburan":    "Jakarta Barat",
     "taman sari":           "Jakarta Barat",
+    "tamansari":            "Jakarta Barat",
     "tambora":              "Jakarta Barat",
     "palmerah":             "Jakarta Barat",
     # Notable kelurahan / landmarks
@@ -151,9 +152,11 @@ _EXACT_ALIASES: dict[str, str] = {
     # Kecamatan (10)
     "matraman":             "Jakarta Timur",
     "pulo gadung":          "Jakarta Timur",
+    "pulogadung":           "Jakarta Timur",
     "jatinegara":           "Jakarta Timur",
     "duren sawit":          "Jakarta Timur",
     "kramat jati":          "Jakarta Timur",
+    "kramatjati":           "Jakarta Timur",
     "cakung":               "Jakarta Timur",
     "pasar rebo":           "Jakarta Timur",
     "ciracas":              "Jakarta Timur",
@@ -194,6 +197,8 @@ _EXACT_ALIASES: dict[str, str] = {
     "tebet":                "Jakarta Selatan",
     "setiabudi":            "Jakarta Selatan",
     "mampang prapatan":     "Jakarta Selatan",
+    "mampang":              "Jakarta Selatan",
+    "setia budi":           "Jakarta Selatan",
     "pasar minggu":         "Jakarta Selatan",
     "cilandak":             "Jakarta Selatan",
     "kebayoran baru":       "Jakarta Selatan",
@@ -337,6 +342,31 @@ def _hazard_2023_for(district: str) -> dict:
 
 
 _KELURAHAN_HISTORY_PATH = Path(__file__).resolve().parents[1] / "data" / "bundled" / "kelurahan_flood_history.json"
+
+
+# Kelurahan names that are also ordinary words: exact matches only, never found inside a longer string.
+_ORDINARY_WORD_KELURAHAN = frozenset({"tengah", "gunung", "karet", "dukuh", "gedong", "duri"})
+
+
+@lru_cache(maxsize=1)
+def _kelurahan_aliases() -> dict[str, str]:
+    """Kelurahan (lower case) -> kota, for every kelurahan in kelurahan_flood_history.json.
+
+    The alias table above lists kecamatan only, so 449 of 652 BPBD kelurahan names mapped to nothing, and the
+    substring tier sent kelurahan named after another kecamatan to that kecamatan's kota (Menteng Atas, in
+    Setiabudi, went to Jakarta Pusat via "menteng"). The kota comes from the kelurahan's KECAMATAN, not from the
+    file's own kota column, which repeats BPBD's misfiled rows (Menteng Atas under Jakarta Barat). A name the
+    hand-written table already holds keeps its entry.
+    """
+    by_compact = {alias.replace(" ", ""): kota for alias, kota in _EXACT_ALIASES.items()}
+    out: dict[str, str] = {}
+    for name, rec in (_load_kelurahan_flood_history().get("kelurahan") or {}).items():
+        kec = re.sub(r"\s+", " ", str(rec.get("kecamatan") or "").lower()).strip()
+        kota = _EXACT_ALIASES.get(kec) or by_compact.get(kec.replace(" ", ""))
+        key = re.sub(r"\s+", " ", str(name).lower()).strip()
+        if kota and key and key not in _EXACT_ALIASES:
+            out[key] = kota
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -492,11 +522,14 @@ def map_to_jakarta_district(location_str: str) -> tuple[str | None, float]:
     if n in _CANONICAL_LOWER:
         return _CANONICAL_LOWER[n], 1.0
 
-    # Tier 2 & 3: exact alias lookup (kota-level vs kecamatan-level)
+    # Tier 2 & 3: exact alias lookup (kota-level vs kecamatan/kelurahan-level)
     if n in _EXACT_ALIASES:
         district = _EXACT_ALIASES[n]
         confidence = 0.95 if n in _KOTA_LEVEL_TOKENS else 0.90
         return district, confidence
+    kelurahan = _kelurahan_aliases()
+    if n in kelurahan:
+        return kelurahan[n], 0.90
 
     # Tier 4: canonical kota name contained in the input string
     for canon_lower, canon in _CANONICAL_LOWER.items():
@@ -504,9 +537,10 @@ def map_to_jakarta_district(location_str: str) -> tuple[str | None, float]:
             return canon, 0.80
 
     # Tier 5: kecamatan/kelurahan alias contained in input (minimum length guard)
-    # Sort by alias length descending so more specific matches win
-    for alias, district in sorted(_EXACT_ALIASES.items(), key=lambda x: -len(x[0])):
-        if len(alias) >= 6 and alias in n:
+    # Sort by alias length descending so more specific matches win ("menteng atas" before "menteng")
+    aliases = {**{k: v for k, v in kelurahan.items() if k not in _ORDINARY_WORD_KELURAHAN}, **_EXACT_ALIASES}
+    for alias, district in sorted(aliases.items(), key=lambda x: -len(x[0])):
+        if len(alias) >= 6 and re.search(rf"\b{re.escape(alias)}\b", n):
             return district, 0.75
 
     return None, 0.0
