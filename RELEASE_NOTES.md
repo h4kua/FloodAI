@@ -9,7 +9,12 @@ Perbaikan bug, tanpa fitur baru.
   - Snapshot pertama di hari baru sekarang menghitung model harian dulu (`daily_model.day_changed`).
   - Model harian juga dihitung tepat setelah tengah malam WIB (17.00 UTC).
   - Riwayat 4 dan 5 Des tetap mencatat apa yang tampil saat itu.
-- Pemeriksaan: 700 tes backend lulus.
+  - Riwayat memberi 4 Des catatan galat sistem (tidak dinilai di Rekam jejak). Hari yang puncaknya datang dari model
+    bulanan cadangan tidak lagi dijelaskan sebagai aturan keselamatan (pos naik cepat atau BMKG).
+- Rekam jejak: berita diambil 6 Des 02.35 WIB, tidak ada laporan banjir 3-4 Des. Berita yang diambil sebelum 12.00 WIB
+  kini hanya menilai sampai dua hari sebelumnya, karena banjir malam hari (5 Des, Kali Krukut) biasanya baru
+  diberitakan esok paginya.
+- Pemeriksaan: 701 tes backend dan 42 tes frontend lulus.
 
 # deFlood.ai v1.0.1 — 4 Desember 2026
 

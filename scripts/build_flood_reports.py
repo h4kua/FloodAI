@@ -9,7 +9,8 @@ Jakarta or a Jakarta place (the search also returns other cities: Kendari, Padan
 the kecamatan: an article names places that did not flood (posts, officials' offices). Writes
 frontend/src/data/floodReports.json:
   {generated, source, through, days: {"YYYY-MM-DD": {first: "HH:MM", articles: [{title, url, time}], onset?: {time, id, en, url}}}}
-`through` is the last day the news was checked: the day before the CSV was written. The page must not read a later
+`through` is the last day the news was checked: the day before the CSV was written (two days before when written
+before 12:00 WIB, as an evening flood is often reported only the next morning). The page must not read a later
 day as "no flood reported".
 
 The site shows a new month only after this file is rebuilt and the frontend redeployed.
@@ -79,6 +80,13 @@ def build(news: pd.DataFrame, places: re.Pattern) -> dict:
     return days
 
 
+def checked_through(written: datetime):
+    """Last day the news can be read as complete: the day before, once that day's next morning is over. A flood in the
+    evening is often first reported the next morning (the 6 Dec 2026 02:35 WIB fetch had nothing yet on the 5 Dec
+    evening Kali Krukut rise)."""
+    return written.date() - timedelta(days=1 if written.hour >= 12 else 2)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("--news", default=str(NEWS))
@@ -96,7 +104,7 @@ def main() -> int:
     out = {
         "generated": written.strftime("%Y-%m-%dT%H:%M+07:00"),
         "source": "detik.com (mengutip BPBD DKI)",
-        "through": (written.date() - timedelta(days=1)).isoformat(),
+        "through": checked_through(written).isoformat(),
         "days": build(news, places),
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

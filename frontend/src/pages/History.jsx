@@ -45,6 +45,10 @@ const KNOWN_ISSUES = {
     id: "Status sempat Tinggi sebentar karena data hujan dari satelit NASA terputus, jadi situs memakai cara hitung cadangan yang lebih kasar. Tidak ada laporan banjir. Sudah kami perbaiki 30 Nov.",
     en: "The status was briefly High because the rain data from NASA's satellite broke off, so the site fell back on a rougher way of counting. No flood was reported. We fixed it on 30 Nov.",
   },
+  "2026-12-04": {
+    id: "Status Tinggi pukul 00.07 WIB salah: saat ganti hari, perkiraan harian belum dihitung ulang. Tidak ada laporan banjir. Sudah kami perbaiki 6 Des.",
+    en: "The High status at 00:07 WIB was wrong: at the change of day the daily forecast had not been recomputed yet. No flood was reported. We fixed it on 6 Dec.",
+  },
   "2026-11-12": {
     id: "Status Sangat tinggi tanggal ini salah. Alat ukur di pos Katulampa 2 sempat mencatat 540 cm, padahal biasanya di bawah 2 cm. Angka yang tidak masuk akal seperti ini sekarang diabaikan.",
     en: "The Very high status on this date was wrong. The gauge at Katulampa 2 once read 540 cm, where it usually reads under 2 cm. Readings that make no sense like this are now ignored.",
@@ -85,12 +89,14 @@ function summariseDay(rows) {
   const chances = rows.map((r) => r.chance).filter((c) => c != null);
   const peak = chances.length ? Math.max(...chances) : null;
   const ruled = top !== "SAFE" && !atTop.some((r) => r.chance != null && r.chance >= (LEVEL_FROM[top] ?? 0));
+  // The monthly fallback (daily model unavailable) logs no chance either, but no safety rule raised it (4 Dec 00:07 WIB).
+  const fallback = ruled && atTop.every((r) => r.layer === "L3_ML");
   const isAbove = (r) => r.level !== "SAFE" && r.level !== "UNKNOWN";
   const above = rows.filter(isAbove);
   const first = rows.findIndex(isAbove);
   const last = rows.findLastIndex(isAbove);
   return {
-    top, peak, ruled, rows,
+    top, peak, ruled, fallback, rows,
     aboveHours: above.length * 0.25,
     topHours: atTop.length * 0.25,
     topFrom: atTop[0]?.t ?? null,
@@ -391,7 +397,11 @@ export default function History() {
                   </p>
                   {sel.top !== "SAFE" && (
                     <p className="hist-muted">
-                      {sel.ruled
+                      {sel.fallback
+                        ? (isId
+                          ? "Status ini datang dari cara hitung cadangan yang lebih kasar, karena perkiraan harian sedang tidak tersedia."
+                          : "This status came from a rougher backup way of counting, because the daily forecast was not available.")
+                        : sel.ruled
                         ? (isId
                           ? `Status ini naik karena ${siaga1Posts.length ? `air di pos ${listWords(siaga1Posts, true)} sudah mencapai Siaga 1, batas paling atas` : "air di salah satu pos sungai naik cepat, atau BMKG mengeluarkan peringatan cuaca"}. Dalam keadaan seperti itu situs langsung menaikkan status tanpa menunggu hitungan peluang, jadi garis di grafik bisa saja tetap rendah. Bagian berwarna di grafik menandai jam-jam itu.`
                           : `The status went up because ${siaga1Posts.length ? `the water at ${listWords(siaga1Posts, false)} reached Siaga 1, the top level` : "the water at a river post rose fast, or BMKG issued a weather warning"}. When that happens the site raises the status straight away without waiting for the chance, so the line in the chart can stay low. The coloured parts of the chart mark those hours.`)
