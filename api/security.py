@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import os
 from collections import defaultdict, deque
 from typing import Deque
@@ -37,7 +38,7 @@ def require_api_key(request: Request, x_api_key: str = Header(default="")) -> st
     keys = _api_keys()
     if not keys:
         raise HTTPException(status_code=503, detail="api_not_configured")
-    if x_api_key not in keys:
+    if not any(hmac.compare_digest(x_api_key.encode(), key.encode()) for key in keys):
         raise HTTPException(status_code=401, detail="invalid_api_key")
 
     enforce_rate_limit(_buckets, x_api_key, _rate_limit())

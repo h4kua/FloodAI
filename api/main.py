@@ -60,18 +60,33 @@ _log = get_logger("flood.api")
 # Replaces starlette.middleware.cors.CORSMiddleware, which was rejecting
 # preflight OPTIONS with 400 "Disallowed CORS origin" despite allow_origins=["*"].
 # This raw ASGI middleware:
-#   * Echoes the request Origin (or "*" when absent) so credentialed requests
-#     also work.
-#   * Short-circuits OPTIONS preflight with a 200 response carrying the full
-#     set of CORS headers — never delegates preflight to downstream middleware
-#     (TrustedHostMiddleware, routing) where it can be rejected.
-#   * Injects Access-Control-* headers onto every other response via a wrapped
-#     ``send`` callable, so simple and actual requests are also CORS-safe.
+#   * Allows only the site's own origins (`_CORS_DEFAULT_ORIGINS` plus the comma-separated
+#     ``CORS_ORIGINS`` env). Until 2026-12-06 it echoed ANY origin with credentials, so any web
+#     page could make its visitors' browsers post reports, votes or chat to this API.
+#   * Sends no ``allow-credentials``: the frontend uses no cookies.
+#   * Short-circuits OPTIONS preflight with a 200 response — never delegates preflight to
+#     downstream middleware (TrustedHostMiddleware, routing) where it can be rejected. A preflight
+#     from another origin gets no Access-Control-* headers, so the browser blocks the request.
+#   * Injects Access-Control-* headers onto every other response from an allowed origin via a
+#     wrapped ``send`` callable, so simple and actual requests are also CORS-safe.
+_CORS_DEFAULT_ORIGINS = (
+    "https://deflood.vercel.app",
+    "http://localhost:3000", "http://localhost:3002", "http://localhost:5173",
+    "http://127.0.0.1:3000", "http://127.0.0.1:3002", "http://127.0.0.1:5173",
+)
+
+
+def _cors_origins() -> set[str]:
+    extra = {o.strip().rstrip("/") for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()}
+    return set(_CORS_DEFAULT_ORIGINS) | extra
+
+
 class RawCORSMiddleware:
-    """ASGI middleware that unconditionally allows cross-origin requests."""
+    """ASGI middleware that allows cross-origin requests from the site's own origins only."""
 
     def __init__(self, app) -> None:
         self.app = app
+        self.origins = _cors_origins()
 
     async def __call__(self, scope, receive, send) -> None:
         if scope["type"] != "http":
@@ -82,7 +97,8 @@ class RawCORSMiddleware:
             k.decode("latin-1").lower(): v.decode("latin-1")
             for k, v in scope.get("headers", [])
         }
-        origin = headers.get("origin", "*")
+        origin = headers.get("origin", "")
+        allowed = origin in self.origins
         req_method = headers.get("access-control-request-method", "*")
         req_headers = headers.get(
             "access-control-request-headers",
@@ -91,7 +107,6 @@ class RawCORSMiddleware:
 
         cors_headers = [
             (b"access-control-allow-origin", origin.encode("latin-1")),
-            (b"access-control-allow-credentials", b"true"),
             (b"access-control-allow-methods",
              b"GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD"),
             (b"access-control-allow-headers", req_headers.encode("latin-1")),
@@ -99,7 +114,7 @@ class RawCORSMiddleware:
              b"Content-Type, Deprecation, Sunset, Link, X-Request-ID"),
             (b"access-control-max-age", b"86400"),
             (b"vary", b"Origin"),
-        ]
+        ] if allowed else [(b"vary", b"Origin")]
 
         if scope["method"] == "OPTIONS":
             await send({
@@ -635,11 +650,23 @@ async def lifespan(app: FastAPI):
         close_pool()
 
 
+def _docs_enabled() -> bool:
+    """/docs, /redoc and /openapi.json map every endpoint: off on Fly unless API_DOCS_ENABLED=true."""
+    flag = os.getenv("API_DOCS_ENABLED")
+    if flag is not None:
+        return flag.strip().lower() in {"1", "true", "yes"}
+    return not os.getenv("FLY_APP_NAME")
+
+
+_DOCS = _docs_enabled()
 app = FastAPI(
     title="Jakarta Flood Prediction API",
     version="2.0.0",
     description="Realtime flood prediction with 5-stage agentic decision pipeline and flood-aware routing.",
     lifespan=lifespan,
+    docs_url="/docs" if _DOCS else None,
+    redoc_url="/redoc" if _DOCS else None,
+    openapi_url="/openapi.json" if _DOCS else None,
 )
 
 _configure_prometheus_instrumentation(app)
@@ -738,8 +765,14 @@ async def readiness() -> dict:
         ) from exc
 
 
-@app.get("/metrics")
-async def metrics() -> Response:
+@app.get("/metrics", include_in_schema=False)
+async def metrics(x_internal_secret: Optional[str] = Header(default=None)) -> Response:
+    # Process and request metrics: open locally, on Fly only with X-Internal-Secret (404 otherwise,
+    # also while INTERNAL_SECRET is unset).
+    if os.getenv("FLY_APP_NAME"):
+        expected = os.getenv("INTERNAL_SECRET", "")
+        if not expected or not x_internal_secret or not hmac.compare_digest(x_internal_secret, expected):
+            raise HTTPException(status_code=404, detail="Not Found")
     return metrics_response()
 
 

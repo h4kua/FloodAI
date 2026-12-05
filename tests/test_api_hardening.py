@@ -127,3 +127,35 @@ def test_request_id_middleware_logs_exception_context(monkeypatch):
     assert kwargs["request_id"] == "req-456"
     assert kwargs["path"] == "/boom"
     assert kwargs["method"] == "GET"
+
+
+def test_cors_allows_only_the_site_origins():
+    client = TestClient(app)
+    ok = client.get("/healthz", headers={"Origin": "https://deflood.vercel.app"})
+    assert ok.headers["access-control-allow-origin"] == "https://deflood.vercel.app"
+    assert "access-control-allow-credentials" not in ok.headers
+    evil = client.get("/healthz", headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in evil.headers
+    pre = client.options("/api/chat", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"})
+    assert "access-control-allow-origin" not in pre.headers
+
+
+def test_metrics_on_fly_needs_the_internal_secret(monkeypatch):
+    client = TestClient(app)
+    monkeypatch.setenv("FLY_APP_NAME", "test")
+    monkeypatch.delenv("INTERNAL_SECRET", raising=False)
+    assert client.get("/metrics").status_code == 404
+    monkeypatch.setenv("INTERNAL_SECRET", "s3cret")
+    assert client.get("/metrics", headers={"X-Internal-Secret": "wrong"}).status_code == 404
+    assert client.get("/metrics", headers={"X-Internal-Secret": "s3cret"}).status_code == 200
+
+
+def test_api_docs_are_off_on_fly(monkeypatch):
+    monkeypatch.delenv("API_DOCS_ENABLED", raising=False)
+    monkeypatch.setenv("FLY_APP_NAME", "test")
+    assert main._docs_enabled() is False
+    monkeypatch.setenv("API_DOCS_ENABLED", "true")
+    assert main._docs_enabled() is True
+    monkeypatch.delenv("API_DOCS_ENABLED")
+    monkeypatch.delenv("FLY_APP_NAME")
+    assert main._docs_enabled() is True
