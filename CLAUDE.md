@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (701, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (42: flood roads, shelter ranking,
+- Tests: `tests/` (735, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (43: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
   track record against news reports)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
@@ -100,7 +100,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   quoted by news (1–25 May 2026 only); bpbd.jakarta.go.id posted no genangan updates 24 Apr–5 Nov 2026.
 - AUC 0.9452 belongs to the legacy Jakarta model (`flood_model_jakarta.pkl`, random 80:20 split).
   Its endpoint `/predict/realtime` was retired 2026-10-24 (410 Gone); the UI uses `/predict/realtime-native`.
-- BNPB district mapping gap (kecamatan write-back); InaRISK falls back to bundled static JSON.
+- BNPB district mapping: kelurahan now map through their kecamatan (449 -> 50 unmapped names); the 50 left are not
+  in the 244-kelurahan history file. `kelurahan_flood_history.json` `by_kota` repeats BPBD misfilings (Menteng Atas
+  under Jakarta Barat): rebuilding it changes a model input (retrain). InaRISK falls back to bundled static JSON.
 - Model experiment 2026-10-27 (by year, test 2024): 609 variants; logistic regression without the proxy
   features ranked floods better (PR-AUC 0.27 vs 0.10) but no variant beat the served model's precision at
   ~86 % recall. The XGBoost candidate without proxies + Platt on the latest year (`scripts/train_candidate.py`,
@@ -216,6 +218,17 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-06 (branch `fix/audit-hardening`, local commits, not pushed or deployed): audit. (1) Security: CORS allow-list
+  (`RawCORSMiddleware`, `CORS_ORIGINS`), no `/docs` or `/metrics` on Fly without `API_DOCS_ENABLED` / `INTERNAL_SECRET`,
+  constant-time key checks, CSP and other headers in `frontend/vercel.json` (the root `vercel.json` is ignored by Vercel).
+  (2) BNPB kelurahan mapping (above). (3) `scripts/evaluate_status_levels.py` -> `artifacts/reports/status_evaluation.md`:
+  served city status vs TMA rules vs persistence, out of time (test 2019-2021 + 2025, lag 1); isotonic on the year before
+  lowers ECE 0.099 -> 0.049 but ROC-AUC 0.724 -> 0.689 and is worse in 2021, so the layer stays uncalibrated (ECE 0.08).
+  (4) Fail-safe (`tests/test_live_failsafe.py`): a failed source arrives as {} or [] and counted as present, so an empty
+  feed or data > 60 min old gave Rendah; `domain.decide` now turns such a SAFE into UNKNOWN (`STALE_FOR_SAFE_MIN`, page
+  `STALE_STATUS_MIN` 60). The scheduler no longer stores an all-empty snapshot; a failed Supabase save or Telegram
+  state read no longer stops the decision and its alert; a non-numeric level is set aside instead of crashing.
+  Live 6 Nov-6 Dec: 19 of 2,918 snapshots had an empty post feed, 17 an empty weather block.
 - 2026-12-06 (v1.0.2): a Tinggi flash after WIB midnight (00:07 on 4 and 5 Dec, layer L3_ML; 5 Dec 00:22 held at Tinggi).
   `daily_model.current()` serves only a state dated today, so from 00:00 WIB until the next 30-minute refresh the
   status came from the monthly fallback. `_scheduled_refresh` now runs `daily_model.refresh` first when

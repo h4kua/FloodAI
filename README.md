@@ -35,7 +35,8 @@ NASA GPM IMERG Early (tiap 30 mnt) ─► model harian ─► lapisan keputusan 
    (sekarang dan kemarin), hujan hari ini, dan jam. Setiap input monoton naik, kecuali jam. Ambang lag 1:
    Sedang 20 %, Tinggi 65 %, Sangat tinggi 79 %.
 4. **Aturan pengaman** selalu berlaku di atasnya:
-   - data rusak → Tidak diketahui;
+   - data rusak, hilang, atau lebih tua dari 60 menit → tidak pernah Rendah, melainkan Tidak diketahui
+     (tingkat yang sudah naik tetap; lihat *Kasus gagal*);
    - pos di Siaga 1 → Sangat tinggi;
    - pos di Siaga 2+ yang naik > 10 % batas Siaga 1 dalam satu bacaan → Sangat tinggi;
    - peringatan BMKG parah → minimal Tinggi.
@@ -49,27 +50,97 @@ panduan 13 langkah (tombol "?").
 
 ## Evaluasi (jujur)
 
-Uji per tahun: tahun 2019, 2020, 2021, dan 2025 masing-masing diuji dengan model yang dilatih hanya pada tahun
-sebelumnya. Label: banjir BPBD di salah satu kecamatan hari itu. Snapshot lag 1.
+### Status kota, uji di luar waktu
 
-| | Aturan lama | Lapisan terlatih |
-|---|---|---|
-| ROC-AUC | 0,694 | 0,789 |
-| Tinggi: presisi / recall | 0,73 / 0,13 | 0,77 / 0,23 |
-| Sangat tinggi: presisi / recall | 0,76 / 0,05 | 0,83 / 0,12 |
+`python scripts/evaluate_status_levels.py` → `artifacts/reports/status_evaluation.md`. Tahun uji 2019, 2020, 2021, dan
+2025 (3.090 snapshot pada 1.062 hari, lag 1). Setiap tahun diuji dengan model yang dilatih hanya pada tahun sebelumnya.
+Label: banjir BPBD di salah satu dari 42 kecamatan hari itu (22,1 % snapshot; banjir besar, 5+ kecamatan: 7,6 %).
+Interval 95 % dengan resampling per hari.
+
+Pembanding:
+- **Aturan TMA**: tingkat dari pita Siaga pos sungai saja.
+- **Persistence**: banjir kemarin → Siaga; 5+ kecamatan kemarin → Bahaya. Pembanding ini optimistis: catatan BPBD
+  kemarin jarang sudah lengkap pagi harinya.
+
+Setiap tingkat berarti "pada tingkat ini atau lebih tinggi". FN = snapshot banjir yang tidak mencapai tingkat itu
+(dari 683 snapshot banjir).
+
+| Metode | Sedang: presisi / recall / FN | Tinggi: presisi / recall / FN | Sangat tinggi: presisi / recall / FN |
+|---|---|---|---|
+| Lapisan terlatih (dipakai situs) | 0,43 / 0,72 / 193 | 0,77 / 0,23 / 527 | 0,83 / 0,12 / 600 |
+| Aturan TMA | 0,49 / 0,44 / 380 | 0,73 / 0,13 / 595 | 0,76 / 0,05 / 648 |
+| Persistence | 0,49 / 0,47 / 363 | 0,49 / 0,47 / 363 | 0,67 / 0,22 / 532 |
+
+| Peluang | ROC-AUC | Brier | ECE (10 bin) |
+|---|---|---|---|
+| Dipakai situs (tanpa kalibrasi) | 0,789 [0,759–0,820] | 0,145 | 0,080 [0,061–0,105] |
+| Mentah (model tanpa tahun kalibrasi) | 0,724 [0,687–0,761] | 0,159 | 0,099 [0,075–0,125] |
+| Sesudah kalibrasi (isotonic, tahun sebelum uji) | 0,689 [0,646–0,729] | 0,154 | 0,049 [0,044–0,074] |
+| Persistence (banjir kemarin 0/1) | 0,666 [0,633–0,701] | 0,224 | 0,224 |
+
+Diagram reliabilitas: `artifacts/reports/figures/status_reliability.png`.
+
+Yang perlu dibaca dari tabel ini:
+- Lapisan terlatih lebih baik dari aturan TMA: recall Tinggi 0,23 vs 0,13 dan Sangat tinggi 0,12 vs 0,05, dengan
+  presisi yang sama atau lebih tinggi.
+- Persistence menangkap lebih banyak hari banjir di Tinggi (recall 0,47) dan Sangat tinggi (0,22, banjir besar 0,39
+  vs 0,23), tetapi separuh peringatannya keliru. Lagi pula, persistence butuh catatan BPBD kemarin, yang di lapangan
+  belum tersedia.
+- Sebagian besar banjir tetap terlewat di Tinggi ke atas (527 dari 683 snapshot).
+- Kalibrasi menurunkan ECE (0,099 → 0,049), tetapi juga menurunkan ROC-AUC (0,724 → 0,689), dan per tahun hasilnya
+  campur: pada 2021 ECE naik dari 0,063 menjadi 0,132. Data kalibrasinya hanya satu tahun (± 1.000 snapshot) per
+  tahun uji, jadi **datanya tidak cukup** untuk kalibrasi yang stabil. Situs tetap memakai peluang tanpa kalibrasi;
+  ECE-nya 0,08, dengan 0,15–0,18 pada 2020 dan 2025.
+- Cek kebocoran: tanggal latih dan tanggal kalibrasi selalu sebelum tahun uji, dan label bukan fitur. Peta isotonic
+  model harian dipasang pada prediksi out-of-sample semua tahun, termasuk tahun uji. Tanpa peta itu ROC-AUC sama
+  (0,790 vs 0,789), jadi pengaruhnya tidak terukur.
+
+### Lainnya
 
 - Model harian per kecamatan: ROC-AUC 0,836 (2023–2025, lag 1).
 - Uji di luar waktu 2026 (hari banjir dari berita): ROC-AUC 0,844, tetapi jumlah hujan 7 hari saja memberi 0,821.
   Selisihnya tidak bermakna.
-- Banjir kecil sering terlewat. Banjir tanpa sinyal hujan (kiriman dari hulu, pasang laut) juga tidak tertangkap.
 - Rekam jejak di halaman Riwayat: status yang benar-benar ditampilkan situs dibandingkan berita banjir detik.com yang
   mengutip BPBD. Perbarui tiap bulan:
   `python scripts/fetch_news_flood_days.py --start 2026-01 --end <bulan> --out data/processed/news_flood_reports_2026.csv`,
   lalu `python scripts/build_flood_reports.py`, lalu commit `frontend/src/data/floodReports.json`.
 
-Laporan lengkap ada di `artifacts/reports/` (`decision_layer.md`, `daily_live_model.md`,
-`news_2026_retrospective.md`, `live_validation.md`). Riwayat temuan dan batasan ada di [`CLAUDE.md`](CLAUDE.md).
+Laporan lengkap ada di `artifacts/reports/` (`status_evaluation.md`, `decision_layer.md`, `daily_live_model.md`,
+`news_2026_retrospective.md`, `live_validation.md`). Riwayat temuan ada di [`CLAUDE.md`](CLAUDE.md).
 [`context.md`](context.md) menggambarkan keadaan 24 Oktober 2026, sebelum model harian dan lapisan terlatih.
+
+---
+
+## Kasus gagal
+
+Prinsipnya: data yang hilang tidak pernah dibaca sebagai Rendah. Tingkat yang sudah naik tidak diturunkan oleh data
+yang hilang. Tes: `tests/test_live_failsafe.py` (23 tes).
+
+| Kasus | Yang terjadi |
+|---|---|
+| Semua sumber mati | Snapshot kosong tidak disimpan; snapshot lama tetap dipakai dan menua. Status: Tidak diketahui. |
+| Feed pos sungai atau cuaca kosong | Status Tidak diketahui, kecuali aturan lain sudah menaikkan tingkatnya. |
+| Data lebih tua dari 60 menit, atau tanpa waktu | Tidak pernah Rendah. Halaman menulis "Data terakhir masuk … lalu" dan memudarkan status. |
+| Satu pos beku (> 3 jam di belakang) atau seluruh feed macet | Pos disisihkan, tampil abu-abu di peta dengan waktu bacaan terakhirnya. |
+| Nilai di luar rentang | Bacaan bukan angka atau di atas 2× Siaga 1 disisihkan; hujan > batas fisik → Tidak diketahui. Level negatif di pos pesisir dianggap wajar (arsip DSDA sampai −226 cm). |
+| Database (Supabase) mati | Keputusan dan peringatan Telegram tetap jalan. Tingkat terakhir yang dikirim disimpan di memori. Yang hilang hanya baris riwayat. |
+| LLM lambat atau mati | Status tidak terpengaruh. Penjelasan dan analisis 3 agen memakai templat; Telegram selalu memakai teks templat. Chat: model cadangan, lalu 429 `ai_busy`. |
+| Model harian tanpa data IMERG | Model bulanan dan aturan lama yang memutuskan. |
+
+---
+
+## Batasan
+
+- Kurang dari seperempat snapshot banjir mencapai Tinggi. Banjir kecil dan banjir tanpa sinyal hujan atau sungai
+  (kiriman dari hulu, pasang laut) sering terlewat.
+- Label uji adalah catatan BPBD per kecamatan per hari, bukan pengamatan per jam. Waktu mulai banjir jarang tercatat,
+  jadi waktu tunggu (lead time) hanya kasar.
+- Lapisan terlatih membaca 14 pos sungai. Satu bacaan yang hilang dihitung normal, seperti saat pelatihan. Jika kurang
+  dari 8 pos tersedia, aturan lama yang memutuskan. Pos baru hanya bekerja lewat aturan pengaman.
+- Peringatan BMKG yang kosong tidak bisa dibedakan dari BMKG yang gagal diambil, jadi BMKG tidak ikut cek kelengkapan.
+- Kalibrasi peluang belum bisa dibuktikan stabil (lihat di atas). Angka peluang adalah urutan risiko, bukan frekuensi pasti.
+- Data riwayat langsung (live) baru ada sejak 5 November 2026. Validasi di musim hujan masih berjalan tiap bulan.
+- Pemetaan BNPB per kota: 50 kelurahan belum ada di daftar 244 kelurahan riwayat, jadi tetap tidak terpetakan.
 
 ---
 
@@ -89,7 +160,7 @@ npm ci
 npm run dev                        # http://localhost:3000
 ```
 
-Swagger UI: `http://localhost:8080/docs`.
+Swagger UI: `http://localhost:8080/docs` (lokal saja; di Fly mati kecuali `API_DOCS_ENABLED=true`).
 
 ---
 
@@ -123,7 +194,8 @@ Hanya nama; nilainya ada di `.env` / secret Fly / Vercel dan tidak pernah di-com
 | `FLOOD_IP_RATE_LIMIT`, `FLOOD_CHAT_RATE_LIMIT` | Batas per IP |
 | `COMMUNITY_REPORTS_ENABLED`, `COMMUNITY_API_ENABLED` | Laporan warga (default aktif); `/sos`, `/family/*` (default mati) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_MIN_LEVEL` | Opsional: peringatan Telegram |
-| `INTERNAL_SECRET` | `POST /internal/refresh-snapshot` (cadangan dari GitHub Actions) |
+| `INTERNAL_SECRET` | `POST /internal/refresh-snapshot` (cadangan dari GitHub Actions) dan `/metrics` di Fly |
+| `CORS_ORIGINS`, `API_DOCS_ENABLED` | Origin tambahan di luar situs dan localhost; dokumentasi API di Fly |
 | `VITE_API_BASE_URL`, `VITE_TELEGRAM_URL` (frontend) | URL backend; tautan grup Telegram (opsional) |
 
 ---
@@ -141,8 +213,8 @@ Hanya nama; nilainya ada di `.env` / secret Fly / Vercel dan tidak pernah di-com
 ## Tes & CI
 
 ```bash
-python -m pytest tests -q        # 699 tes backend
-cd frontend && npm test          # 42 tes frontend (node --test)
+python -m pytest tests -q        # 735 tes backend
+cd frontend && npm test          # 43 tes frontend (node --test)
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) menjalankan tes backend, tes frontend, dan build frontend pada setiap
