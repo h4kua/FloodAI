@@ -1,0 +1,867 @@
+{
+  "generated_utc": "2026-12-05T20:18:50+00:00",
+  "lag": 1,
+  "test_years": [
+    2019,
+    2020,
+    2021,
+    2025
+  ],
+  "test_snapshots": 3090,
+  "test_days": 1062,
+  "flood_share": 0.221,
+  "large_share": 0.076,
+  "leak_check": [
+    {
+      "test_year": 2019,
+      "train_years": "2016-2018",
+      "train_last_date": "2018-12-31",
+      "calibration_year": 2018,
+      "model_for_calibration_years": "2016-2017",
+      "test_first_date": "2019-03-01"
+    },
+    {
+      "test_year": 2020,
+      "train_years": "2016-2019",
+      "train_last_date": "2019-12-31",
+      "calibration_year": 2019,
+      "model_for_calibration_years": "2016-2018",
+      "test_first_date": "2020-01-07"
+    },
+    {
+      "test_year": 2021,
+      "train_years": "2016-2020",
+      "train_last_date": "2020-12-31",
+      "calibration_year": 2020,
+      "model_for_calibration_years": "2016-2019",
+      "test_first_date": "2021-08-01"
+    },
+    {
+      "test_year": 2025,
+      "train_years": "2016-2021",
+      "train_last_date": "2021-12-31",
+      "calibration_year": 2021,
+      "model_for_calibration_years": "2016-2020",
+      "test_first_date": "2025-01-02"
+    }
+  ],
+  "levels": {
+    "learned layer (served)": {
+      "any flood": {
+        "Waspada": {
+          "share": 0.37,
+          "precision": 0.429,
+          "recall": 0.717,
+          "false_negatives": 193
+        },
+        "Siaga": {
+          "share": 0.065,
+          "precision": 0.772,
+          "recall": 0.228,
+          "false_negatives": 527
+        },
+        "Bahaya": {
+          "share": 0.032,
+          "precision": 0.83,
+          "recall": 0.122,
+          "false_negatives": 600
+        }
+      },
+      "large flood": {
+        "Waspada": {
+          "share": 0.37,
+          "precision": 0.169,
+          "recall": 0.821,
+          "false_negatives": 42
+        },
+        "Siaga": {
+          "share": 0.065,
+          "precision": 0.406,
+          "recall": 0.349,
+          "false_negatives": 153
+        },
+        "Bahaya": {
+          "share": 0.032,
+          "precision": 0.53,
+          "recall": 0.226,
+          "false_negatives": 182
+        }
+      },
+      "ci": {
+        "Waspada": {
+          "recall": [
+            0.717,
+            0.666,
+            0.767
+          ],
+          "precision": [
+            0.429,
+            0.38,
+            0.481
+          ]
+        },
+        "Siaga": {
+          "recall": [
+            0.228,
+            0.183,
+            0.272
+          ],
+          "precision": [
+            0.772,
+            0.687,
+            0.853
+          ]
+        },
+        "Bahaya": {
+          "recall": [
+            0.122,
+            0.091,
+            0.156
+          ],
+          "precision": [
+            0.83,
+            0.734,
+            0.916
+          ]
+        }
+      }
+    },
+    "TMA rules": {
+      "any flood": {
+        "Waspada": {
+          "share": 0.201,
+          "precision": 0.489,
+          "recall": 0.444,
+          "false_negatives": 380
+        },
+        "Siaga": {
+          "share": 0.039,
+          "precision": 0.727,
+          "recall": 0.129,
+          "false_negatives": 595
+        },
+        "Bahaya": {
+          "share": 0.015,
+          "precision": 0.761,
+          "recall": 0.051,
+          "false_negatives": 648
+        }
+      },
+      "large flood": {
+        "Waspada": {
+          "share": 0.201,
+          "precision": 0.218,
+          "recall": 0.574,
+          "false_negatives": 100
+        },
+        "Siaga": {
+          "share": 0.039,
+          "precision": 0.397,
+          "recall": 0.204,
+          "false_negatives": 187
+        },
+        "Bahaya": {
+          "share": 0.015,
+          "precision": 0.435,
+          "recall": 0.085,
+          "false_negatives": 215
+        }
+      },
+      "ci": {
+        "Waspada": {
+          "recall": [
+            0.444,
+            0.397,
+            0.491
+          ],
+          "precision": [
+            0.489,
+            0.426,
+            0.544
+          ]
+        },
+        "Siaga": {
+          "recall": [
+            0.129,
+            0.099,
+            0.165
+          ],
+          "precision": [
+            0.727,
+            0.624,
+            0.814
+          ]
+        },
+        "Bahaya": {
+          "recall": [
+            0.051,
+            0.033,
+            0.073
+          ],
+          "precision": [
+            0.761,
+            0.594,
+            0.898
+          ]
+        }
+      }
+    },
+    "persistence": {
+      "any flood": {
+        "Waspada": {
+          "share": 0.21,
+          "precision": 0.494,
+          "recall": 0.469,
+          "false_negatives": 363
+        },
+        "Siaga": {
+          "share": 0.21,
+          "precision": 0.494,
+          "recall": 0.469,
+          "false_negatives": 363
+        },
+        "Bahaya": {
+          "share": 0.073,
+          "precision": 0.665,
+          "recall": 0.221,
+          "false_negatives": 532
+        }
+      },
+      "large flood": {
+        "Waspada": {
+          "share": 0.21,
+          "precision": 0.227,
+          "recall": 0.626,
+          "false_negatives": 88
+        },
+        "Siaga": {
+          "share": 0.21,
+          "precision": 0.227,
+          "recall": 0.626,
+          "false_negatives": 88
+        },
+        "Bahaya": {
+          "share": 0.073,
+          "precision": 0.405,
+          "recall": 0.391,
+          "false_negatives": 143
+        }
+      },
+      "ci": {
+        "Waspada": {
+          "recall": [
+            0.469,
+            0.41,
+            0.538
+          ],
+          "precision": [
+            0.494,
+            0.425,
+            0.564
+          ]
+        },
+        "Siaga": {
+          "recall": [
+            0.469,
+            0.41,
+            0.538
+          ],
+          "precision": [
+            0.494,
+            0.425,
+            0.564
+          ]
+        },
+        "Bahaya": {
+          "recall": [
+            0.221,
+            0.167,
+            0.274
+          ],
+          "precision": [
+            0.665,
+            0.536,
+            0.789
+          ]
+        }
+      }
+    }
+  },
+  "probabilities": {
+    "served (as on the site, uncalibrated)": {
+      "roc_auc": [
+        0.789,
+        0.759,
+        0.82
+      ],
+      "brier": [
+        0.145,
+        0.128,
+        0.163
+      ],
+      "ece": [
+        0.08,
+        0.061,
+        0.105
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 1900,
+          "mean_p": 0.036,
+          "observed": 0.101
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 448,
+          "mean_p": 0.143,
+          "observed": 0.29
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 247,
+          "mean_p": 0.248,
+          "observed": 0.352
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 182,
+          "mean_p": 0.348,
+          "observed": 0.423
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 98,
+          "mean_p": 0.447,
+          "observed": 0.52
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 85,
+          "mean_p": 0.551,
+          "observed": 0.518
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 64,
+          "mean_p": 0.652,
+          "observed": 0.656
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 42,
+          "mean_p": 0.748,
+          "observed": 0.881
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 15,
+          "mean_p": 0.838,
+          "observed": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 9,
+          "mean_p": 0.935,
+          "observed": 0.889
+        }
+      ]
+    },
+    "raw (model without the calibration year)": {
+      "roc_auc": [
+        0.724,
+        0.687,
+        0.761
+      ],
+      "brier": [
+        0.159,
+        0.139,
+        0.179
+      ],
+      "ece": [
+        0.099,
+        0.075,
+        0.125
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 2219,
+          "mean_p": 0.057,
+          "observed": 0.133
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 353,
+          "mean_p": 0.14,
+          "observed": 0.329
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 193,
+          "mean_p": 0.242,
+          "observed": 0.44
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 117,
+          "mean_p": 0.347,
+          "observed": 0.487
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 66,
+          "mean_p": 0.442,
+          "observed": 0.53
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 65,
+          "mean_p": 0.548,
+          "observed": 0.569
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 40,
+          "mean_p": 0.65,
+          "observed": 0.6
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 20,
+          "mean_p": 0.748,
+          "observed": 0.85
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 11,
+          "mean_p": 0.83,
+          "observed": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 6,
+          "mean_p": 0.944,
+          "observed": 0.833
+        }
+      ]
+    },
+    "calibrated (isotonic on the calibration year)": {
+      "roc_auc": [
+        0.689,
+        0.646,
+        0.729
+      ],
+      "brier": [
+        0.154,
+        0.138,
+        0.171
+      ],
+      "ece": [
+        0.049,
+        0.044,
+        0.074
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 818,
+          "mean_p": 0.032,
+          "observed": 0.169
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 1385,
+          "mean_p": 0.14,
+          "observed": 0.14
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 314,
+          "mean_p": 0.238,
+          "observed": 0.213
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 155,
+          "mean_p": 0.37,
+          "observed": 0.368
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 174,
+          "mean_p": 0.416,
+          "observed": 0.437
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 34,
+          "mean_p": 0.524,
+          "observed": 0.412
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 86,
+          "mean_p": 0.657,
+          "observed": 0.535
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 62,
+          "mean_p": 0.746,
+          "observed": 0.565
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 28,
+          "mean_p": 0.899,
+          "observed": 0.821
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 34,
+          "mean_p": 0.994,
+          "observed": 0.971
+        }
+      ]
+    },
+    "persistence (flood yesterday 0/1)": {
+      "roc_auc": [
+        0.666,
+        0.633,
+        0.701
+      ],
+      "brier": [
+        0.224,
+        0.196,
+        0.251
+      ],
+      "ece": [
+        0.224,
+        0.196,
+        0.251
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 2442,
+          "mean_p": 0.0,
+          "observed": 0.149
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 648,
+          "mean_p": 1.0,
+          "observed": 0.494
+        }
+      ]
+    }
+  },
+  "per_year": {
+    "2019": {
+      "snapshots": 1055,
+      "flood_share": 0.088,
+      "learned layer (served)": {
+        "Waspada": {
+          "share": 0.236,
+          "precision": 0.317,
+          "recall": 0.849,
+          "false_negatives": 14
+        },
+        "Siaga": {
+          "share": 0.034,
+          "precision": 0.694,
+          "recall": 0.269,
+          "false_negatives": 68
+        },
+        "Bahaya": {
+          "share": 0.014,
+          "precision": 0.733,
+          "recall": 0.118,
+          "false_negatives": 82
+        }
+      },
+      "TMA rules": {
+        "Waspada": {
+          "share": 0.124,
+          "precision": 0.313,
+          "recall": 0.441,
+          "false_negatives": 52
+        },
+        "Siaga": {
+          "share": 0.014,
+          "precision": 0.733,
+          "recall": 0.118,
+          "false_negatives": 82
+        },
+        "Bahaya": {
+          "share": 0.005,
+          "precision": 0.6,
+          "recall": 0.032,
+          "false_negatives": 90
+        }
+      },
+      "persistence": {
+        "Waspada": {
+          "share": 0.082,
+          "precision": 0.209,
+          "recall": 0.194,
+          "false_negatives": 75
+        },
+        "Siaga": {
+          "share": 0.082,
+          "precision": 0.209,
+          "recall": 0.194,
+          "false_negatives": 75
+        },
+        "Bahaya": {
+          "share": 0.023,
+          "precision": 0.333,
+          "recall": 0.086,
+          "false_negatives": 85
+        }
+      },
+      "ece": {
+        "served (as on the site, uncalibrated)": 0.027,
+        "raw (model without the calibration year)": 0.014,
+        "calibrated (isotonic on the calibration year)": 0.049
+      }
+    },
+    "2020": {
+      "snapshots": 1166,
+      "flood_share": 0.303,
+      "learned layer (served)": {
+        "Waspada": {
+          "share": 0.386,
+          "precision": 0.524,
+          "recall": 0.669,
+          "false_negatives": 117
+        },
+        "Siaga": {
+          "share": 0.064,
+          "precision": 0.827,
+          "recall": 0.176,
+          "false_negatives": 291
+        },
+        "Bahaya": {
+          "share": 0.036,
+          "precision": 0.857,
+          "recall": 0.102,
+          "false_negatives": 317
+        }
+      },
+      "TMA rules": {
+        "Waspada": {
+          "share": 0.21,
+          "precision": 0.563,
+          "recall": 0.391,
+          "false_negatives": 215
+        },
+        "Siaga": {
+          "share": 0.038,
+          "precision": 0.659,
+          "recall": 0.082,
+          "false_negatives": 324
+        },
+        "Bahaya": {
+          "share": 0.012,
+          "precision": 0.714,
+          "recall": 0.028,
+          "false_negatives": 343
+        }
+      },
+      "persistence": {
+        "Waspada": {
+          "share": 0.284,
+          "precision": 0.505,
+          "recall": 0.473,
+          "false_negatives": 186
+        },
+        "Siaga": {
+          "share": 0.284,
+          "precision": 0.505,
+          "recall": 0.473,
+          "false_negatives": 186
+        },
+        "Bahaya": {
+          "share": 0.142,
+          "precision": 0.675,
+          "recall": 0.317,
+          "false_negatives": 241
+        }
+      },
+      "ece": {
+        "served (as on the site, uncalibrated)": 0.18,
+        "raw (model without the calibration year)": 0.198,
+        "calibrated (isotonic on the calibration year)": 0.148
+      }
+    },
+    "2021": {
+      "snapshots": 528,
+      "flood_share": 0.193,
+      "learned layer (served)": {
+        "Waspada": {
+          "share": 0.468,
+          "precision": 0.34,
+          "recall": 0.824,
+          "false_negatives": 18
+        },
+        "Siaga": {
+          "share": 0.053,
+          "precision": 0.821,
+          "recall": 0.225,
+          "false_negatives": 79
+        },
+        "Bahaya": {
+          "share": 0.015,
+          "precision": 0.875,
+          "recall": 0.069,
+          "false_negatives": 95
+        }
+      },
+      "TMA rules": {
+        "Waspada": {
+          "share": 0.15,
+          "precision": 0.519,
+          "recall": 0.402,
+          "false_negatives": 61
+        },
+        "Siaga": {
+          "share": 0.006,
+          "precision": 0.667,
+          "recall": 0.02,
+          "false_negatives": 100
+        },
+        "Bahaya": {
+          "share": 0.002,
+          "precision": 1.0,
+          "recall": 0.01,
+          "false_negatives": 101
+        }
+      },
+      "persistence": {
+        "Waspada": {
+          "share": 0.193,
+          "precision": 0.451,
+          "recall": 0.451,
+          "false_negatives": 56
+        },
+        "Siaga": {
+          "share": 0.193,
+          "precision": 0.451,
+          "recall": 0.451,
+          "false_negatives": 56
+        },
+        "Bahaya": {
+          "share": 0.03,
+          "precision": 0.75,
+          "recall": 0.118,
+          "false_negatives": 90
+        }
+      },
+      "ece": {
+        "served (as on the site, uncalibrated)": 0.045,
+        "raw (model without the calibration year)": 0.063,
+        "calibrated (isotonic on the calibration year)": 0.132
+      }
+    },
+    "2025": {
+      "snapshots": 341,
+      "flood_share": 0.396,
+      "learned layer (served)": {
+        "Waspada": {
+          "share": 0.578,
+          "precision": 0.462,
+          "recall": 0.674,
+          "false_negatives": 44
+        },
+        "Siaga": {
+          "share": 0.185,
+          "precision": 0.73,
+          "recall": 0.341,
+          "false_negatives": 89
+        },
+        "Bahaya": {
+          "share": 0.103,
+          "precision": 0.829,
+          "recall": 0.215,
+          "false_negatives": 106
+        }
+      },
+      "TMA rules": {
+        "Waspada": {
+          "share": 0.484,
+          "precision": 0.503,
+          "recall": 0.615,
+          "false_negatives": 52
+        },
+        "Siaga": {
+          "share": 0.173,
+          "precision": 0.78,
+          "recall": 0.341,
+          "false_negatives": 89
+        },
+        "Bahaya": {
+          "share": 0.076,
+          "precision": 0.808,
+          "recall": 0.156,
+          "false_negatives": 114
+        }
+      },
+      "persistence": {
+        "Waspada": {
+          "share": 0.378,
+          "precision": 0.69,
+          "recall": 0.659,
+          "false_negatives": 46
+        },
+        "Siaga": {
+          "share": 0.378,
+          "precision": 0.69,
+          "recall": 0.659,
+          "false_negatives": 46
+        },
+        "Bahaya": {
+          "share": 0.062,
+          "precision": 0.905,
+          "recall": 0.141,
+          "false_negatives": 116
+        }
+      },
+      "ece": {
+        "served (as on the site, uncalibrated)": 0.153,
+        "raw (model without the calibration year)": 0.156,
+        "calibrated (isotonic on the calibration year)": 0.162
+      }
+    }
+  },
+  "leak_check_raw_daily_p": {
+    "note": "same layer with the daily model's chance before the served isotonic map (fitted on every year, test years included)",
+    "roc_auc_isotonic_p": [
+      0.789,
+      0.759,
+      0.82
+    ],
+    "roc_auc_raw_p": 0.79,
+    "levels_raw_p": {
+      "Waspada": {
+        "share": 0.389,
+        "precision": 0.42,
+        "recall": 0.739,
+        "false_negatives": 178
+      },
+      "Siaga": {
+        "share": 0.063,
+        "precision": 0.764,
+        "recall": 0.218,
+        "false_negatives": 534
+      },
+      "Bahaya": {
+        "share": 0.03,
+        "precision": 0.817,
+        "recall": 0.111,
+        "false_negatives": 607
+      }
+    }
+  }
+}
