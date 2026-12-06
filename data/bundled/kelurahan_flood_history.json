@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schema_version": "2",
-    "generated_at": "2026-11-05T01:52:29.566980+00:00",
+    "generated_at": "2026-12-06T06:33:34.133179+00:00",
     "sources": [
       "data-kejadian-bencana-banjir-komponen-data.xls",
       "data-kejadian-bencana-banjir-tahun-2023-komponen-data.xls",
@@ -2918,7 +2918,7 @@
         "2023": 1
       },
       "max_ketinggian_cm": 100.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "CILANDAK"
     },
     "CIGANJUR": {
@@ -2942,7 +2942,7 @@
         "2025": 3
       },
       "max_ketinggian_cm": 120.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "JAGAKARSA"
     },
     "SRENGSENG SAWAH": {
@@ -2968,7 +2968,7 @@
         "2025": 4
       },
       "max_ketinggian_cm": 100.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "JAGAKARSA"
     },
     "LENTENG AGUNG": {
@@ -2994,7 +2994,7 @@
         "2025": 6
       },
       "max_ketinggian_cm": 145.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "JAGAKARSA"
     },
     "CIPEDAK": {
@@ -3014,7 +3014,7 @@
         "2023": 1
       },
       "max_ketinggian_cm": 70.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "JAGAKARSA"
     },
     "GUNUNG": {
@@ -3036,7 +3036,7 @@
         "2023": 3
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN BARU"
     },
     "KRAMAT PELA": {
@@ -3060,7 +3060,7 @@
         "2024": 10
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN BARU"
     },
     "PULO": {
@@ -3082,7 +3082,7 @@
         "2024": 1
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN BARU"
     },
     "RAWA BARAT": {
@@ -3100,7 +3100,7 @@
         "2022": 3
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN BARU"
     },
     "GROGOL SELATAN": {
@@ -3122,7 +3122,7 @@
         "2025": 2
       },
       "max_ketinggian_cm": 70.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN LAMA"
     },
     "GROGOL UTARA": {
@@ -3140,7 +3140,7 @@
         "2021": 1
       },
       "max_ketinggian_cm": 60.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN LAMA"
     },
     "KEBAYORAN LAMA SELATAN": {
@@ -3162,7 +3162,7 @@
         "2023": 1
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "KEBAYORAN LAMA"
     },
     "BANGKA": {
@@ -3188,7 +3188,7 @@
         "2025": 8
       },
       "max_ketinggian_cm": 300.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "MAMPANG PRAPATAN"
     },
     "MAMPANG PRAPATAN": {
@@ -3208,7 +3208,7 @@
         "2022": 2
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "MAMPANG PRAPATAN"
     },
     "TEGAL PARANG": {
@@ -3234,7 +3234,7 @@
         "2025": 3
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "MAMPANG PRAPATAN"
     },
     "CIKOKO": {
@@ -3252,7 +3252,7 @@
         "2025": 1
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PANCORAN"
     },
     "KALIBATA": {
@@ -3278,7 +3278,7 @@
         "2025": 4
       },
       "max_ketinggian_cm": 200.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PANCORAN"
     },
     "PANCORAN": {
@@ -3304,7 +3304,7 @@
         "2025": 2
       },
       "max_ketinggian_cm": 110.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PANCORAN"
     },
     "JATI PADANG": {
@@ -3330,7 +3330,7 @@
         "2025": 9
       },
       "max_ketinggian_cm": 100.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PASAR MINGGU"
     },
     "KEBAGUSAN": {
@@ -3352,7 +3352,7 @@
         "2025": 1
       },
       "max_ketinggian_cm": 160.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PASAR MINGGU"
     },
     "PETUKANGAN SELATAN": {
@@ -3372,7 +3372,7 @@
         "2022": 9
       },
       "max_ketinggian_cm": 80.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PESANGGRAHAN"
     },
     "GUNTUR": {
@@ -3388,7 +3388,7 @@
         "2020": 2
       },
       "max_ketinggian_cm": 70.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "SETIABUDI"
     },
     "KARET SEMANGGI": {
@@ -3408,7 +3408,7 @@
         "2022": 2
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "SETIABUDI"
     },
     "KUNINGAN TIMUR": {
@@ -3426,7 +3426,7 @@
         "2021": 2
       },
       "max_ketinggian_cm": 70.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "SETIABUDI"
     },
     "MANGGARAI SELATAN": {
@@ -3442,7 +3442,7 @@
         "2020": 2
       },
       "max_ketinggian_cm": 150.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "TEBET"
     },
     "BUKIT DURI": {
@@ -3466,7 +3466,7 @@
         "2025": 1
       },
       "max_ketinggian_cm": 200.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "TEBET"
     },
     "CAKUNG TIMUR": {
@@ -4384,7 +4384,7 @@
         "2024": 1
       },
       "max_ketinggian_cm": 55.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PASAR MINGGU"
     },
     "PASAR MINGGU": {
@@ -4402,7 +4402,7 @@
         "2022": 1
       },
       "max_ketinggian_cm": 20.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "PASAR MINGGU"
     },
     "PASAR MANGGIS": {
@@ -4418,7 +4418,7 @@
         "2020": 1
       },
       "max_ketinggian_cm": 40.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "SETIABUDI"
     },
     "KARET": {
@@ -4434,7 +4434,7 @@
         "2020": 1
       },
       "max_ketinggian_cm": 30.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "SETIABUDI"
     },
     "MENTENG ATAS": {
@@ -4452,7 +4452,7 @@
         "2021": 1
       },
       "max_ketinggian_cm": 160.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "SETIABUDI"
     },
     "MENTENG DALAM": {
@@ -4468,7 +4468,7 @@
         "2020": 2
       },
       "max_ketinggian_cm": 200.0,
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kecamatan": "TEBET"
     },
     "DUREN SAWIT": {
@@ -5108,18 +5108,18 @@
   },
   "by_kota": {
     "Jakarta Barat": {
-      "kelurahan_count": 76,
-      "total_events": 1402,
+      "kelurahan_count": 44,
+      "total_events": 1003,
       "total_jiwa_terdampak": 4276,
-      "total_meninggal": 20,
+      "total_meninggal": 15,
       "worst_kelurahan": "TEGAL ALUR",
       "worst_kelurahan_events": 119
     },
     "Jakarta Selatan": {
-      "kelurahan_count": 34,
-      "total_events": 1220,
+      "kelurahan_count": 66,
+      "total_events": 1619,
       "total_jiwa_terdampak": 7606,
-      "total_meninggal": 6,
+      "total_meninggal": 11,
       "worst_kelurahan": "KUNINGAN BARAT",
       "worst_kelurahan_events": 122
     },
@@ -6017,7 +6017,7 @@
     },
     "setiabudi": {
       "kecamatan": "Setiabudi",
-      "kota": "Jakarta Barat",
+      "kota": "Jakarta Selatan",
       "kelurahan_count": 6,
       "event_count": 16,
       "years_covered": [

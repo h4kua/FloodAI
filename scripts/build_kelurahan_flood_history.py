@@ -37,7 +37,12 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys
+
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from services.bnpb_context import kota_of_kecamatan  # noqa: E402
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
 _HTML_SOURCES = [
@@ -208,6 +213,14 @@ def build() -> dict:
     per_kel: dict[str, dict] = defaultdict(_agg_factory)
     _load_html_sources(per_kel)
     _load_rekap_csv(per_kel)
+
+    # A kelurahan's kota is its kecamatan's kota from the official kecamatan table (services/bnpb_context.py).
+    # The first row seen used to decide, and BPBD misfiles rows, whole kecamatan at a time (Tebet, Pancoran and
+    # Kebayoran Lama under Jakarta Barat; Menteng Atas in Setiabudi likewise).
+    for a in per_kel.values():
+        kota = kota_of_kecamatan(a["kecamatan"])
+        if kota:
+            a["kota"] = kota
 
     kelurahan: dict[str, dict] = {}
     by_kota: dict[str, dict] = defaultdict(

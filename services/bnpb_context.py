@@ -342,10 +342,18 @@ def _hazard_2023_for(district: str) -> dict:
 
 
 _KELURAHAN_HISTORY_PATH = Path(__file__).resolve().parents[1] / "data" / "bundled" / "kelurahan_flood_history.json"
+_KELURAHAN_KOTA_PATH = _KELURAHAN_HISTORY_PATH.with_name("kelurahan_kota.json")
 
 
 # Kelurahan names that are also ordinary words: exact matches only, never found inside a longer string.
 _ORDINARY_WORD_KELURAHAN = frozenset({"tengah", "gunung", "karet", "dukuh", "gedong", "duri"})
+
+
+def kota_of_kecamatan(name: str | None) -> str | None:
+    """Kota of a Jakarta kecamatan ("Kebayoran Lama", "KEC. TEBET", "kramatjati"), or None."""
+    kec = re.sub(r"^(kec\.?|kecamatan)\s+", "", re.sub(r"\s+", " ", str(name or "").lower()).strip())
+    by_compact = {alias.replace(" ", ""): kota for alias, kota in _EXACT_ALIASES.items()}
+    return _EXACT_ALIASES.get(kec) or by_compact.get(kec.replace(" ", ""))
 
 
 @lru_cache(maxsize=1)
@@ -358,14 +366,21 @@ def _kelurahan_aliases() -> dict[str, str]:
     file's own kota column, which repeats BPBD's misfiled rows (Menteng Atas under Jakarta Barat). A name the
     hand-written table already holds keeps its entry.
     """
-    by_compact = {alias.replace(" ", ""): kota for alias, kota in _EXACT_ALIASES.items()}
     out: dict[str, str] = {}
     for name, rec in (_load_kelurahan_flood_history().get("kelurahan") or {}).items():
-        kec = re.sub(r"\s+", " ", str(rec.get("kecamatan") or "").lower()).strip()
-        kota = _EXACT_ALIASES.get(kec) or by_compact.get(kec.replace(" ", ""))
+        kota = kota_of_kecamatan(rec.get("kecamatan"))
         key = re.sub(r"\s+", " ", str(name).lower()).strip()
         if kota and key and key not in _EXACT_ALIASES:
             out[key] = kota
+    # Kelurahan of the BPBD events 2013-2025 the history file lacks, spelling variants included
+    # (scripts/build_kelurahan_kota.py).
+    try:
+        extra = json.loads(_KELURAHAN_KOTA_PATH.read_text(encoding="utf-8")).get("kelurahan") or {}
+    except (OSError, ValueError):
+        extra = {}
+    for key, kota in extra.items():
+        if key not in _EXACT_ALIASES:
+            out.setdefault(key, kota)
     return out
 
 
