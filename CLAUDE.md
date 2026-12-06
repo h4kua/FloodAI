@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (735, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (43: flood roads, shelter ranking,
+- Tests: `tests/` (746, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (43: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
   track record against news reports)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
@@ -100,9 +100,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   quoted by news (1–25 May 2026 only); bpbd.jakarta.go.id posted no genangan updates 24 Apr–5 Nov 2026.
 - AUC 0.9452 belongs to the legacy Jakarta model (`flood_model_jakarta.pkl`, random 80:20 split).
   Its endpoint `/predict/realtime` was retired 2026-10-24 (410 Gone); the UI uses `/predict/realtime-native`.
-- BNPB district mapping: kelurahan now map through their kecamatan (449 -> 50 unmapped names); the 50 left are not
-  in the 244-kelurahan history file. `kelurahan_flood_history.json` `by_kota` repeats BPBD misfilings (Menteng Atas
-  under Jakarta Barat): rebuilding it changes a model input (retrain). InaRISK falls back to bundled static JSON.
+- BNPB district mapping: kelurahan map through their kecamatan's official kota (`bnpb_context.kota_of_kecamatan`), plus
+  `data/bundled/kelurahan_kota.json` (`scripts/build_kelurahan_kota.py`, 281 names from BPBD events 2013-2025, spelling
+  variants included); only the placeholder "0" is left. InaRISK falls back to bundled static JSON.
 - Model experiment 2026-10-27 (by year, test 2024): 609 variants; logistic regression without the proxy
   features ranked floods better (PR-AUC 0.27 vs 0.10) but no variant beat the served model's precision at
   ~86 % recall. The XGBoost candidate without proxies + Platt on the latest year (`scripts/train_candidate.py`,
@@ -218,7 +218,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
-- 2026-12-06 (branch `fix/audit-hardening`, local commits, not pushed or deployed): audit. (1) Security: CORS allow-list
+- 2026-12-06 (branch `fix/audit-hardening`, pushed and deployed up to 6cff344): audit. (1) Security: CORS allow-list
   (`RawCORSMiddleware`, `CORS_ORIGINS`), no `/docs` or `/metrics` on Fly without `API_DOCS_ENABLED` / `INTERNAL_SECRET`,
   constant-time key checks, CSP and other headers in `frontend/vercel.json` (the root `vercel.json` is ignored by Vercel).
   (2) BNPB kelurahan mapping (above). (3) `scripts/evaluate_status_levels.py` -> `artifacts/reports/status_evaluation.md`:
@@ -229,6 +229,17 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   `STALE_STATUS_MIN` 60). The scheduler no longer stores an all-empty snapshot; a failed Supabase save or Telegram
   state read no longer stops the decision and its alert; a non-numeric level is set aside instead of crashing.
   Live 6 Nov-6 Dec: 19 of 2,918 snapshots had an empty post feed, 17 an empty weather block.
+  Follow-ups the same day (local commits, not deployed): (5) a failed BMKG fetch is `bmkg_alerts: null` (missing, lowers
+  completeness), an empty list stays "no alert". (6) `kelurahan_flood_history.json` files each kelurahan under its
+  kecamatan's kota (`scripts/build_kelurahan_flood_history.py`; BPBD filed whole South Jakarta kecamatan such as Tebet
+  under Barat; 32 kelurahan moved; event counts and kecamatan frequencies unchanged, so no retrain). (7) Learned layer:
+  Manggarai / upstream posts missing now take yesterday's value instead of 0 (`decision_layer.city_features`), and a kota
+  with no post reporting takes `local_d1`; the wilayah Siaga 1 rule reads only posts reporting now. Live 6 Nov-6 Dec this
+  only happened in the 19 empty-feed snapshots (Kaliduri missing in 2,696, Karet 1,214; w_max/w_frac use the posts
+  present). (8) Calibration retried on the leave-one-year-out scores of all earlier years (the thresholds' data): Platt
+  ROC-AUC 0.652 (2019's map came from 2016-2018 scores with AUC 0.47, slope -0.11), isotonic ECE 0.085; served Brier 0.145
+  is still the best, so the layer stays uncalibrated. (9) INA219 does not occur in the repo. pip-audit not run (uvx blocked
+  here; `uvx pip-audit -r requirements.txt`).
 - 2026-12-06 (v1.0.2): a Tinggi flash after WIB midnight (00:07 on 4 and 5 Dec, layer L3_ML; 5 Dec 00:22 held at Tinggi).
   `daily_model.current()` serves only a state dated today, so from 00:00 WIB until the next 30-minute refresh the
   status came from the monthly fallback. `_scheduled_refresh` now runs `daily_model.refresh` first when

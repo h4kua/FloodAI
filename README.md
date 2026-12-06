@@ -76,6 +76,8 @@ Setiap tingkat berarti "pada tingkat ini atau lebih tinggi". FN = snapshot banji
 | Dipakai situs (tanpa kalibrasi) | 0,789 [0,759–0,820] | 0,145 | 0,080 [0,061–0,105] |
 | Mentah (model tanpa tahun kalibrasi) | 0,724 [0,687–0,761] | 0,159 | 0,099 [0,075–0,125] |
 | Sesudah kalibrasi (isotonic, tahun sebelum uji) | 0,689 [0,646–0,729] | 0,154 | 0,049 [0,044–0,074] |
+| Platt pada skor leave-one-year-out tahun-tahun sebelumnya | 0,652 [0,609–0,698] | 0,159 | 0,062 [0,042–0,090] |
+| Isotonic pada skor leave-one-year-out tahun-tahun sebelumnya | 0,765 [0,735–0,795] | 0,156 | 0,085 [0,063–0,108] |
 | Persistence (banjir kemarin 0/1) | 0,666 [0,633–0,701] | 0,224 | 0,224 |
 
 Diagram reliabilitas: `artifacts/reports/figures/status_reliability.png`.
@@ -91,6 +93,11 @@ Yang perlu dibaca dari tabel ini:
   campur: pada 2021 ECE naik dari 0,063 menjadi 0,132. Data kalibrasinya hanya satu tahun (± 1.000 snapshot) per
   tahun uji, jadi **datanya tidak cukup** untuk kalibrasi yang stabil. Situs tetap memakai peluang tanpa kalibrasi;
   ECE-nya 0,08, dengan 0,15–0,18 pada 2020 dan 2025.
+- Percobaan kedua memakai data yang lebih banyak: peta dipasang pada skor leave-one-year-out semua tahun sebelum tahun
+  uji, data yang juga dipakai ambang situs. Hasilnya tidak lebih baik. Platt menurunkan ROC-AUC gabungan ke 0,652:
+  skor 2016–2018 (data pos 2016–2017 bolong) punya ROC-AUC 0,47, sehingga kemiringan Platt untuk 2019 negatif dan
+  urutan 2019 terbalik. Isotonic tidak menurunkan ECE (0,085). Brier terbaik tetap milik peluang tanpa kalibrasi
+  (0,145). Bagian banjir per tahun berubah dari 9 % sampai 40 %, lebih besar dari yang bisa diikuti peta tetap mana pun.
 - Cek kebocoran: tanggal latih dan tanggal kalibrasi selalu sebelum tahun uji, dan label bukan fitur. Peta isotonic
   model harian dipasang pada prediksi out-of-sample semua tahun, termasuk tahun uji. Tanpa peta itu ROC-AUC sama
   (0,790 vs 0,789), jadi pengaruhnya tidak terukur.
@@ -114,7 +121,7 @@ Laporan lengkap ada di `artifacts/reports/` (`status_evaluation.md`, `decision_l
 ## Kasus gagal
 
 Prinsipnya: data yang hilang tidak pernah dibaca sebagai Rendah. Tingkat yang sudah naik tidak diturunkan oleh data
-yang hilang. Tes: `tests/test_live_failsafe.py` (23 tes).
+yang hilang. Tes: `tests/test_live_failsafe.py` (24 tes).
 
 | Kasus | Yang terjadi |
 |---|---|
@@ -126,6 +133,8 @@ yang hilang. Tes: `tests/test_live_failsafe.py` (23 tes).
 | Database (Supabase) mati | Keputusan dan peringatan Telegram tetap jalan. Tingkat terakhir yang dikirim disimpan di memori. Yang hilang hanya baris riwayat. |
 | LLM lambat atau mati | Status tidak terpengaruh. Penjelasan dan analisis 3 agen memakai templat; Telegram selalu memakai teks templat. Chat: model cadangan, lalu 429 `ai_busy`. |
 | Model harian tanpa data IMERG | Model bulanan dan aturan lama yang memutuskan. |
+| BMKG gagal diambil | Dicatat sebagai data hilang (`null`), bukan "tidak ada peringatan". Kelengkapan turun, jadi status tidak bisa Rendah. Daftar kosong dari BMKG yang berhasil diambil tetap berarti tidak ada peringatan. |
+| Manggarai atau kedua pos hulu tidak melapor | Lapisan terlatih memakai tingkat pos itu kemarin, bukan "normal". Status per wilayah juga. Aturan Siaga 1 hanya membaca pos yang melapor sekarang. |
 
 ---
 
@@ -135,12 +144,14 @@ yang hilang. Tes: `tests/test_live_failsafe.py` (23 tes).
   (kiriman dari hulu, pasang laut) sering terlewat.
 - Label uji adalah catatan BPBD per kecamatan per hari, bukan pengamatan per jam. Waktu mulai banjir jarang tercatat,
   jadi waktu tunggu (lead time) hanya kasar.
-- Lapisan terlatih membaca 14 pos sungai. Satu bacaan yang hilang dihitung normal, seperti saat pelatihan. Jika kurang
-  dari 8 pos tersedia, aturan lama yang memutuskan. Pos baru hanya bekerja lewat aturan pengaman.
-- Peringatan BMKG yang kosong tidak bisa dibedakan dari BMKG yang gagal diambil, jadi BMKG tidak ikut cek kelengkapan.
-- Kalibrasi peluang belum bisa dibuktikan stabil (lihat di atas). Angka peluang adalah urutan risiko, bukan frekuensi pasti.
+- Lapisan terlatih membaca 14 pos sungai. Tingkat tertinggi dan bagian pos di Siaga dihitung dari pos yang melapor;
+  Manggarai dan pos hulu yang hilang memakai tingkat kemarin. Jika kurang dari 8 pos tersedia, aturan lama yang
+  memutuskan. Pos baru hanya bekerja lewat aturan pengaman. 6 Nov–6 Des 2026: Kaliduri hilang di 92 % snapshot,
+  Karet 42 %; Manggarai dan pos hulu hanya hilang saat seluruh feed kosong (19 dari 2.919 snapshot).
+- Kalibrasi peluang belum bisa dibuktikan stabil, juga dengan data leave-one-year-out (lihat di atas). Angka peluang
+  adalah urutan risiko, bukan frekuensi pasti.
 - Data riwayat langsung (live) baru ada sejak 5 November 2026. Validasi di musim hujan masih berjalan tiap bulan.
-- Pemetaan BNPB per kota: 50 kelurahan belum ada di daftar 244 kelurahan riwayat, jadi tetap tidak terpetakan.
+- `pip-audit` belum dijalankan pada `requirements.txt` di sesi audit ini: jalankan `uvx pip-audit -r requirements.txt`.
 
 ---
 
@@ -213,7 +224,7 @@ Hanya nama; nilainya ada di `.env` / secret Fly / Vercel dan tidak pernah di-com
 ## Tes & CI
 
 ```bash
-python -m pytest tests -q        # 735 tes backend
+python -m pytest tests -q        # 746 tes backend
 cd frontend && npm test          # 43 tes frontend (node --test)
 ```
 

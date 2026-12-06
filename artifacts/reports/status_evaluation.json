@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-05T20:18:50+00:00",
+  "generated_utc": "2026-12-06T06:39:03+00:00",
   "lag": 1,
   "test_years": [
     2019,
@@ -18,7 +18,9 @@
       "train_last_date": "2018-12-31",
       "calibration_year": 2018,
       "model_for_calibration_years": "2016-2017",
-      "test_first_date": "2019-03-01"
+      "test_first_date": "2019-03-01",
+      "oof_roc_auc": 0.471,
+      "platt_slope": -0.108
     },
     {
       "test_year": 2020,
@@ -26,7 +28,9 @@
       "train_last_date": "2019-12-31",
       "calibration_year": 2019,
       "model_for_calibration_years": "2016-2018",
-      "test_first_date": "2020-01-07"
+      "test_first_date": "2020-01-07",
+      "oof_roc_auc": 0.73,
+      "platt_slope": 0.471
     },
     {
       "test_year": 2021,
@@ -34,7 +38,9 @@
       "train_last_date": "2020-12-31",
       "calibration_year": 2020,
       "model_for_calibration_years": "2016-2019",
-      "test_first_date": "2021-08-01"
+      "test_first_date": "2021-08-01",
+      "oof_roc_auc": 0.738,
+      "platt_slope": 0.544
     },
     {
       "test_year": 2025,
@@ -42,7 +48,9 @@
       "train_last_date": "2021-12-31",
       "calibration_year": 2021,
       "model_for_calibration_years": "2016-2020",
-      "test_first_date": "2025-01-02"
+      "test_first_date": "2025-01-02",
+      "oof_roc_auc": 0.76,
+      "platt_slope": 0.623
     }
   ],
   "levels": {
@@ -525,6 +533,134 @@
         }
       ]
     },
+    "Platt (on leave-one-year-out scores of earlier years)": {
+      "roc_auc": [
+        0.652,
+        0.609,
+        0.698
+      ],
+      "brier": [
+        0.159,
+        0.14,
+        0.178
+      ],
+      "ece": [
+        0.062,
+        0.042,
+        0.09
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 716,
+          "mean_p": 0.064,
+          "observed": 0.17
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 1694,
+          "mean_p": 0.133,
+          "observed": 0.145
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 363,
+          "mean_p": 0.241,
+          "observed": 0.399
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 171,
+          "mean_p": 0.343,
+          "observed": 0.462
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 81,
+          "mean_p": 0.446,
+          "observed": 0.481
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 46,
+          "mean_p": 0.546,
+          "observed": 0.739
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 10,
+          "mean_p": 0.642,
+          "observed": 1.0
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 8,
+          "mean_p": 0.76,
+          "observed": 0.875
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 1,
+          "mean_p": 0.897,
+          "observed": 1.0
+        }
+      ]
+    },
+    "isotonic (on leave-one-year-out scores of earlier years)": {
+      "roc_auc": [
+        0.765,
+        0.735,
+        0.795
+      ],
+      "brier": [
+        0.156,
+        0.138,
+        0.175
+      ],
+      "ece": [
+        0.085,
+        0.063,
+        0.108
+      ],
+      "reliability": [
+        {
+          "bin": "0.0-0.1",
+          "n": 1200,
+          "mean_p": 0.039,
+          "observed": 0.05
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 1118,
+          "mean_p": 0.132,
+          "observed": 0.235
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 479,
+          "mean_p": 0.241,
+          "observed": 0.47
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 159,
+          "mean_p": 0.364,
+          "observed": 0.314
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 84,
+          "mean_p": 0.473,
+          "observed": 0.56
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 50,
+          "mean_p": 0.55,
+          "observed": 0.76
+        }
+      ]
+    },
     "persistence (flood yesterday 0/1)": {
       "roc_auc": [
         0.666,
@@ -624,7 +760,9 @@
       "ece": {
         "served (as on the site, uncalibrated)": 0.027,
         "raw (model without the calibration year)": 0.014,
-        "calibrated (isotonic on the calibration year)": 0.049
+        "calibrated (isotonic on the calibration year)": 0.049,
+        "Platt (on leave-one-year-out scores of earlier years)": 0.085,
+        "isotonic (on leave-one-year-out scores of earlier years)": 0.06
       }
     },
     "2020": {
@@ -693,7 +831,9 @@
       "ece": {
         "served (as on the site, uncalibrated)": 0.18,
         "raw (model without the calibration year)": 0.198,
-        "calibrated (isotonic on the calibration year)": 0.148
+        "calibrated (isotonic on the calibration year)": 0.148,
+        "Platt (on leave-one-year-out scores of earlier years)": 0.185,
+        "isotonic (on leave-one-year-out scores of earlier years)": 0.179
       }
     },
     "2021": {
@@ -762,7 +902,9 @@
       "ece": {
         "served (as on the site, uncalibrated)": 0.045,
         "raw (model without the calibration year)": 0.063,
-        "calibrated (isotonic on the calibration year)": 0.132
+        "calibrated (isotonic on the calibration year)": 0.132,
+        "Platt (on leave-one-year-out scores of earlier years)": 0.063,
+        "isotonic (on leave-one-year-out scores of earlier years)": 0.08
       }
     },
     "2025": {
@@ -831,7 +973,9 @@
       "ece": {
         "served (as on the site, uncalibrated)": 0.153,
         "raw (model without the calibration year)": 0.156,
-        "calibrated (isotonic on the calibration year)": 0.162
+        "calibrated (isotonic on the calibration year)": 0.162,
+        "Platt (on leave-one-year-out scores of earlier years)": 0.122,
+        "isotonic (on leave-one-year-out scores of earlier years)": 0.12
       }
     }
   },

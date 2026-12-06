@@ -1,6 +1,6 @@
 # City status: out-of-time evaluation (lag 1)
 
-Generated 2026-12-05T20:18:50+00:00 by `scripts/evaluate_status_levels.py`. Test years [2019, 2020, 2021, 2025]: 3090 snapshots on 1062 days; a flood on 22.1% of snapshots, a large flood (5+ kecamatan) on 7.6%. Intervals: 95 %, resampling days.
+Generated 2026-12-06T06:39:03+00:00 by `scripts/evaluate_status_levels.py`. Test years [2019, 2020, 2021, 2025]: 3090 snapshots on 1062 days; a flood on 22.1% of snapshots, a large flood (5+ kecamatan) on 7.6%. Intervals: 95 %, resampling days.
 
 ## Leakage check
 
@@ -50,7 +50,11 @@ The label is not a feature. The daily model's chance is out of sample per year, 
 | served (as on the site, uncalibrated) | 0.789 [0.759, 0.82] | 0.145 | 0.08 [0.061, 0.105] |
 | raw (model without the calibration year) | 0.724 [0.687, 0.761] | 0.159 | 0.099 [0.075, 0.125] |
 | calibrated (isotonic on the calibration year) | 0.689 [0.646, 0.729] | 0.154 | 0.049 [0.044, 0.074] |
+| Platt (on leave-one-year-out scores of earlier years) | 0.652 [0.609, 0.698] | 0.159 | 0.062 [0.042, 0.09] |
+| isotonic (on leave-one-year-out scores of earlier years) | 0.765 [0.735, 0.795] | 0.156 | 0.085 [0.063, 0.108] |
 | persistence (flood yesterday 0/1) | 0.666 [0.633, 0.701] | 0.224 | 0.224 [0.196, 0.251] |
+
+The two maps on leave-one-year-out scores use only earlier years (the data the served thresholds use). Per test year, the ROC-AUC of those scores and the Platt slope: 2019: 0.471, slope -0.108; 2020: 0.73, slope 0.471; 2021: 0.738, slope 0.544; 2025: 0.76, slope 0.623. A negative slope reverses that year's order (2019: its scores come from 2016-2018, patchy water data), and the observed flood share moves from year to year more than any fixed map can follow.
 
 ![reliability](figures/status_reliability.png)
 
@@ -71,5 +75,5 @@ The label is not a feature. The daily model's chance is out of sample per year, 
 | 2025 | 341 | 0.396 | TMA rules | 0.78 | 0.341 | 0.808 | 0.156 |
 | 2025 | 341 | 0.396 | persistence | 0.69 | 0.659 | 0.905 | 0.141 |
 
-ECE per year: 2019: served 0.027, raw 0.014, calibrated 0.049; 2020: served 0.18, raw 0.198, calibrated 0.148; 2021: served 0.045, raw 0.063, calibrated 0.132; 2025: served 0.153, raw 0.156, calibrated 0.162
+ECE per year: 2019: served 0.027, raw 0.014, calibrated 0.049, Platt 0.085, isotonic 0.06; 2020: served 0.18, raw 0.198, calibrated 0.148, Platt 0.185, isotonic 0.179; 2021: served 0.045, raw 0.063, calibrated 0.132, Platt 0.063, isotonic 0.08; 2025: served 0.153, raw 0.156, calibrated 0.162, Platt 0.122, isotonic 0.12
 

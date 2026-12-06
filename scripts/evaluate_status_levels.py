@@ -38,6 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.isotonic import IsotonicRegression
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,11 @@ TEST_YEARS = tdlayer.TEST_YEARS
 LEVELS = {1: "Waspada", 2: "Siaga", 3: "Bahaya"}
 SCORER = "xgb_monotone"
 RAIN_CUTOFF = 5.5  # as served (decision_layer.json rain_cutoff_h)
+
+
+def _logit(p: np.ndarray) -> np.ndarray:
+    p = np.clip(np.asarray(p, dtype=float), 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p))
 
 
 def ece(y: np.ndarray, p: np.ndarray, bins: int = 10) -> float:
@@ -144,7 +150,7 @@ def load_rows(args, raw_p: bool) -> pd.DataFrame:
 def run_folds(rows: pd.DataFrame) -> dict[str, np.ndarray]:
     fit, score = tdlayer.make_scorer(SCORER)
     n = len(rows)
-    out = {k: np.full(n, np.nan) for k in ("served_p", "raw_p", "cal_p")}
+    out = {k: np.full(n, np.nan) for k in ("served_p", "raw_p", "cal_p", "platt_p", "iso_oof_p")}
     out["served_level"] = np.full(n, -1)
     out["leak_check"] = []
     current = tdlayer.current_levels(rows, float(rows["waspada"].iloc[0]))
@@ -160,9 +166,16 @@ def run_folds(rows: pd.DataFrame) -> dict[str, np.ndarray]:
         assert rows.loc[calib, "date"].max() < rows.loc[test, "date"].min()
         assert "flood" not in tdlayer.FEATURES and "n_flooded" not in tdlayer.FEATURES
         # served: all earlier years, volume-matched thresholds from leave-one-year-out scores (as the site)
-        thr = tdlayer.volume_matched(tdlayer.oof_scores(tr, SCORER), current[before])
+        oof = tdlayer.oof_scores(tr, SCORER)
+        thr = tdlayer.volume_matched(oof, current[before])
         model = fit(tr, tr["flood"])
         out["served_p"][test] = score(model, rows[test])
+        # served model + a map fitted on the same leave-one-year-out scores the thresholds use (earlier years only).
+        # Platt is monotone (ROC-AUC unchanged); isotonic on all earlier years, not one, for comparison.
+        platt = LogisticRegression(C=1e6).fit(_logit(oof)[:, None], tr["flood"])
+        out["platt_p"][test] = platt.predict_proba(_logit(out["served_p"][test])[:, None])[:, 1]
+        iso_oof = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1).fit(oof, tr["flood"])
+        out["iso_oof_p"][test] = iso_oof.predict(out["served_p"][test])
         out["served_level"][test] = tdlayer.learned_levels(out["served_p"][test], thr, rows.loc[test, "w_max_now"].to_numpy())
         # raw + calibrated: model on years < C, isotonic on year C only
         f = rows[fit_rows].reset_index(drop=True)
@@ -173,7 +186,9 @@ def run_folds(rows: pd.DataFrame) -> dict[str, np.ndarray]:
         out["leak_check"].append({"test_year": int(year), "train_years": f"{years[0]}-{year - 1 if year != 2025 else 2021}",
                                   "train_last_date": str(rows.loc[before, "date"].max().date()),
                                   "calibration_year": int(calib_year), "model_for_calibration_years": f"{years[0]}-{calib_year - 1}",
-                                  "test_first_date": str(rows.loc[test, "date"].min().date())})
+                                  "test_first_date": str(rows.loc[test, "date"].min().date()),
+                                  "oof_roc_auc": round(float(roc_auc_score(tr["flood"], oof)), 3),
+                                  "platt_slope": round(float(platt.coef_[0][0]), 3)})
     return out
 
 
@@ -208,6 +223,8 @@ def main() -> int:
     probs = {"served (as on the site, uncalibrated)": folds["served_p"][test],
              "raw (model without the calibration year)": folds["raw_p"][test],
              "calibrated (isotonic on the calibration year)": folds["cal_p"][test],
+             "Platt (on leave-one-year-out scores of earlier years)": folds["platt_p"][test],
+             "isotonic (on leave-one-year-out scores of earlier years)": folds["iso_oof_p"][test],
              "persistence (flood yesterday 0/1)": pers_p}
     levels = {"learned layer (served)": served, "TMA rules": tma, "persistence": pers_level}
 
@@ -258,7 +275,8 @@ def _plot(report: dict, path: Path) -> None:
     ax.plot([0, 1], [0, 1], color="#999", lw=1, ls="--", label="perfect")
     for name, colour in [("served (as on the site, uncalibrated)", "#2a6fdb"),
                          ("raw (model without the calibration year)", "#d9822b"),
-                         ("calibrated (isotonic on the calibration year)", "#1b9e5a")]:
+                         ("calibrated (isotonic on the calibration year)", "#1b9e5a"),
+                         ("Platt (on leave-one-year-out scores of earlier years)", "#9b3fb5")]:
         rel = report["probabilities"][name]["reliability"]
         ax.plot([b["mean_p"] for b in rel], [b["observed"] for b in rel], marker="o", color=colour,
                 label=f"{name.split(' (')[0]} (ECE {report['probabilities'][name]['ece'][0]})")
@@ -298,7 +316,12 @@ def markdown(r: dict) -> str:
     for name, e in r["probabilities"].items():
         L.append(f"| {name} | {e['roc_auc'][0]} [{e['roc_auc'][1]}, {e['roc_auc'][2]}] | {e['brier'][0]} | "
                  f"{e['ece'][0]} [{e['ece'][1]}, {e['ece'][2]}] |")
-    L += ["", "![reliability](figures/status_reliability.png)", "", "## Per test year (any flood)", "",
+    L += ["", "The two maps on leave-one-year-out scores use only earlier years (the data the served thresholds use). "
+          "Per test year, the ROC-AUC of those scores and the Platt slope: "
+          + "; ".join(f"{f['test_year']}: {f['oof_roc_auc']}, slope {f['platt_slope']}" for f in r["leak_check"])
+          + ". A negative slope reverses that year's order (2019: its scores come from 2016-2018, patchy water data), "
+          "and the observed flood share moves from year to year more than any fixed map can follow.",
+          "", "![reliability](figures/status_reliability.png)", "", "## Per test year (any flood)", "",
           "| year | snapshots | flood share | method | Siaga precision | Siaga recall | Bahaya precision | Bahaya recall |",
           "|---|---|---|---|---|---|---|---|"]
     for year, e in r["per_year"].items():
