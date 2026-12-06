@@ -151,9 +151,9 @@ yang hilang. Tes: `tests/test_live_failsafe.py` (24 tes).
 - Kalibrasi peluang belum bisa dibuktikan stabil, juga dengan data leave-one-year-out (lihat di atas). Angka peluang
   adalah urutan risiko, bukan frekuensi pasti.
 - Data riwayat langsung (live) baru ada sejak 5 November 2026. Validasi di musim hujan masih berjalan tiap bulan.
-- 18 dari 142 paket di `requirements.txt` punya advisory OSV (6 Des 2026, `artifacts/reports/dependency_audit.md`). Yang
-  terpakai di jalur live: starlette, certifi, urllib3, anyio, cryptography. Belum di-upgrade: starlette 1.x butuh
-  FastAPI 0.136 → 0.165.
+- pip-audit (6 Des 2026, `artifacts/reports/dependency_audit.md`): 175 kerentanan di 13 paket. certifi, urllib3, requests,
+  anyio dan cryptography sudah di-upgrade. Starlette (jalur live) belum: versi perbaikannya butuh FastAPI 0.136 → 0.165.
+  Pillow dan python-multipart hanya dipakai API komunitas, yang mati di Fly.
 
 ---
 

@@ -241,7 +241,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   is still the best, so the layer stays uncalibrated. (9) INA219 does not occur in the repo. (10) Dependencies vs OSV.dev
   (pip-audit's database; uvx was blocked here): 18 of 142 packages have advisories, `artifacts/reports/dependency_audit.md`.
   Live path: starlette 0.52.1 (fix 1.3.1, needs FastAPI 0.165), certifi, urllib3, anyio, cryptography; Pillow and
-  python-multipart only in the community API (off on Fly). Nothing upgraded yet.
+  python-multipart only in the community API (off on Fly). Then upgraded anyio 4.16.0, certifi 2026.11.20, cryptography
+  51.0.1, requests 2.34.2, urllib3 2.8.0 (+ typing_extensions 4.16.0 for anyio); `uvx pip-audit -r requirements.txt`:
+  191 vulnerabilities in 18 packages -> 175 in 13. Starlette still open (needs FastAPI 0.165).
 - 2026-12-06 (v1.0.2): a Tinggi flash after WIB midnight (00:07 on 4 and 5 Dec, layer L3_ML; 5 Dec 00:22 held at Tinggi).
   `daily_model.current()` serves only a state dated today, so from 00:00 WIB until the next 30-minute refresh the
   status came from the monthly fallback. `_scheduled_refresh` now runs `daily_model.refresh` first when
