@@ -248,7 +248,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   prometheus-fastapi-instrumentator 8.1.0; included routers are `_IncludedRouter`, so tests read `app.openapi()["paths"]`),
   Pillow 13.0.0, python-multipart 0.0.34, PyJWT 2.15.0, filelock 4.3.0, multidict 6.9.1, h2 4.4.1, hpack 4.2.0, fsspec
   2026.6.0; dev: tornado 6.6.1, soupsieve 4.0.0, setuptools 84.1.0, dnspython 2.9.2. `uvx pip-audit -r requirements.txt`:
-  "No known vulnerabilities found". CI runs it plus `npm audit --omit=dev`. `refresh-snapshot.yml` adds a watchdog step
+  "No known vulnerabilities found" (requirements-dev.txt too). CI runs it plus `npm audit --omit=dev`. `refresh-snapshot.yml` adds a watchdog step
   (fails when `snapshot_fetched_at` > 60 min or `daily_model_last_refresh.at` > 90 min old; the workflow is still disabled
   in GitHub until re-enabled). `INTERNAL_SECRET` generated into `.env`, staged on Fly (applies at the next deploy); GitHub
   repo secrets `INTERNAL_SECRET` + `REFRESH_URL` still to set (gh not logged in here). Thesis rev 423: persistence baseline,

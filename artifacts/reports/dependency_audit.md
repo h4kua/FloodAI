@@ -10,7 +10,7 @@ Checked 2026-12-06. First against OSV.dev (`api.osv.dev/v1/querybatch`, the data
 | start: one `requirements.txt` with everything (142 packages) | requirements.txt | 191 in 18 packages |
 | certifi, urllib3, requests, anyio, cryptography upgraded | requirements.txt | 175 in 13 packages |
 | runtime split, FastAPI/Starlette jump, the rest upgraded | requirements.txt (85 runtime packages) | **0** ("No known vulnerabilities found") |
-| tornado, soupsieve, setuptools upgraded | requirements-dev.txt | see below |
+| tornado, soupsieve, setuptools, dnspython upgraded | requirements-dev.txt (everything) | **0** ("No known vulnerabilities found") |
 
 `requirements.txt` now holds only what the Dockerfile installs: the closure of the packages the API, the scheduler and
 the snapshot subprocess import. Scripts, tests and notebooks install `requirements-dev.txt` (`-r requirements.txt` plus
