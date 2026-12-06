@@ -151,9 +151,9 @@ yang hilang. Tes: `tests/test_live_failsafe.py` (24 tes).
 - Kalibrasi peluang belum bisa dibuktikan stabil, juga dengan data leave-one-year-out (lihat di atas). Angka peluang
   adalah urutan risiko, bukan frekuensi pasti.
 - Data riwayat langsung (live) baru ada sejak 5 November 2026. Validasi di musim hujan masih berjalan tiap bulan.
-- pip-audit (6 Des 2026, `artifacts/reports/dependency_audit.md`): 175 kerentanan di 13 paket. certifi, urllib3, requests,
-  anyio dan cryptography sudah di-upgrade. Starlette (jalur live) belum: versi perbaikannya butuh FastAPI 0.136 → 0.165.
-  Pillow dan python-multipart hanya dipakai API komunitas, yang mati di Fly.
+- pip-audit (6 Des 2026, `artifacts/reports/dependency_audit.md`): 191 kerentanan di 18 paket menjadi 0 ("No known vulnerabilities found")
+  setelah upgrade (FastAPI 0.165 + Starlette 1.10, Pillow 13, python-multipart, certifi, urllib3 dan lainnya). CI
+  menjalankan `pip-audit -r requirements.txt` dan `npm audit --omit=dev`.
 
 ---
 
@@ -163,7 +163,7 @@ yang hilang. Tes: `tests/test_live_failsafe.py` (24 tes).
 # Backend (Python 3.12)
 python -m venv .venv
 .venv\Scripts\activate            # Windows  (Linux/Mac: source .venv/bin/activate)
-pip install -r requirements.txt
+pip install -r requirements-dev.txt  # runtime (requirements.txt) + skrip dan tes
 copy .env.example .env            # isi kunci API di .env (jangan di-commit)
 uvicorn api.main:app --host 0.0.0.0 --port 8080 --reload
 

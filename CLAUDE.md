@@ -240,10 +240,19 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   ROC-AUC 0.652 (2019's map came from 2016-2018 scores with AUC 0.47, slope -0.11), isotonic ECE 0.085; served Brier 0.145
   is still the best, so the layer stays uncalibrated. (9) INA219 does not occur in the repo. (10) Dependencies vs OSV.dev
   (pip-audit's database; uvx was blocked here): 18 of 142 packages have advisories, `artifacts/reports/dependency_audit.md`.
-  Live path: starlette 0.52.1 (fix 1.3.1, needs FastAPI 0.165), certifi, urllib3, anyio, cryptography; Pillow and
-  python-multipart only in the community API (off on Fly). Then upgraded anyio 4.16.0, certifi 2026.11.20, cryptography
-  51.0.1, requests 2.34.2, urllib3 2.8.0 (+ typing_extensions 4.16.0 for anyio); `uvx pip-audit -r requirements.txt`:
-  191 vulnerabilities in 18 packages -> 175 in 13. Starlette still open (needs FastAPI 0.165).
+  Live path: starlette 0.52.1, certifi, urllib3, anyio, cryptography, and Pillow + python-multipart (`/reports` is on by
+  default; only SOS/family need `COMMUNITY_API_ENABLED`). Upgraded anyio 4.16.0, certifi 2026.11.20, cryptography 51.0.1,
+  requests 2.34.2, urllib3 2.8.0 (+ typing_extensions 4.16.0): 191 vulnerabilities in 18 packages -> 175 in 13.
+  (11, v1.0.3, local commit, not pushed) `requirements.txt` = the 85 runtime packages the Dockerfile installs;
+  `requirements-dev.txt` (`-r requirements.txt` + 62) for scripts/tests/CI. FastAPI 0.165.2 + Starlette 1.10.0 (+
+  prometheus-fastapi-instrumentator 8.1.0; included routers are `_IncludedRouter`, so tests read `app.openapi()["paths"]`),
+  Pillow 13.0.0, python-multipart 0.0.34, PyJWT 2.15.0, filelock 4.3.0, multidict 6.9.1, h2 4.4.1, hpack 4.2.0, fsspec
+  2026.6.0; dev: tornado 6.6.1, soupsieve 4.0.0, setuptools 84.1.0, dnspython 2.9.2. `uvx pip-audit -r requirements.txt`:
+  "No known vulnerabilities found". CI runs it plus `npm audit --omit=dev`. `refresh-snapshot.yml` adds a watchdog step
+  (fails when `snapshot_fetched_at` > 60 min or `daily_model_last_refresh.at` > 90 min old; the workflow is still disabled
+  in GitHub until re-enabled). `INTERNAL_SECRET` generated into `.env`, staged on Fly (applies at the next deploy); GitHub
+  repo secrets `INTERNAL_SECRET` + `REFRESH_URL` still to set (gh not logged in here). Thesis rev 423: persistence baseline,
+  calibration retry, five audit rows in the failures table.
 - 2026-12-06 (v1.0.2): a Tinggi flash after WIB midnight (00:07 on 4 and 5 Dec, layer L3_ML; 5 Dec 00:22 held at Tinggi).
   `daily_model.current()` serves only a state dated today, so from 00:00 WIB until the next 30-minute refresh the
   status came from the monthly fallback. `_scheduled_refresh` now runs `daily_model.refresh` first when

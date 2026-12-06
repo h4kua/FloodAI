@@ -29,9 +29,11 @@ jobs:
           python-version: "3.12"   # same as the Dockerfile
           cache: pip
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest tests -q
+      - name: Audit runtime dependencies (what the Dockerfile installs)
+        run: pip install pip-audit && pip-audit -r requirements.txt
 
   frontend:
     name: Frontend build
@@ -49,6 +51,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev
       - name: Unit tests
         run: npm test
       - name: Build

@@ -1,3 +1,33 @@
+# deFlood.ai v1.0.3 — 6 Desember 2026
+
+Audit dan pengerasan, tanpa fitur baru.
+
+- Gagal aman (fail-safe): sumber yang gagal dulu tiba sebagai `{}` atau `[]` dan dihitung ada.
+  - Feed pos kosong atau data lebih dari 60 menit memberi **Rendah**. Sekarang status itu menjadi **Tidak diketahui**.
+  - Scheduler tidak lagi menyimpan snapshot yang seluruhnya kosong.
+  - Gagal menyimpan ke Supabase atau membaca status Telegram tidak lagi menghentikan keputusan dan alarmnya.
+  - Pos dengan bacaan bukan angka disisihkan, tidak membuat server galat.
+  - 6 Nov–6 Des 2026: 19 dari 2.918 snapshot punya feed pos kosong, 17 punya data cuaca kosong.
+- BMKG yang gagal diambil dicatat sebagai hilang (menurunkan kelengkapan data), bukan "tidak ada peringatan".
+- Lapisan terlatih: Manggarai atau pos hulu yang hilang memakai tingkat kemarin, bukan normal. Wilayah tanpa pos
+  yang melapor memakai tingkat kemarin, tetapi tidak memicu aturan Siaga 1.
+- Pemetaan kelurahan: 32 kelurahan dipindah ke kota kecamatannya (BPBD mencatat mis. Tebet di Jakarta Barat).
+  Jumlah kejadian tidak berubah, jadi model tidak dilatih ulang.
+- Kalibrasi dicoba lagi (Platt dan isotonic pada skor leave-one-year-out tahun sebelumnya). Peluang yang dilayani
+  tetap terbaik (ROC-AUC 0,789, Brier 0,145), jadi tetap tanpa kalibrasi.
+- Keamanan:
+  - CORS dengan daftar asal yang diizinkan; `/docs` dan `/metrics` tertutup di Fly; pemeriksaan kunci waktu-konstan;
+    CSP dan header lain di `frontend/vercel.json`.
+  - `requirements.txt` kini hanya paket runtime (yang dipasang Dockerfile); alat skrip dan tes ada di
+    `requirements-dev.txt`.
+  - Upgrade: FastAPI 0.165.2 + Starlette 1.10.0, Pillow 13.0.0, python-multipart 0.0.34, certifi, urllib3, requests,
+    anyio, cryptography, PyJWT, filelock, multidict, h2/hpack, fsspec. pip-audit: 191 kerentanan di 18 paket menjadi
+    0 ("No known vulnerabilities found").
+  - CI menjalankan `pip-audit -r requirements.txt` dan `npm audit --omit=dev`.
+- Pengawas (watchdog): workflow `refresh-snapshot.yml` gagal (GitHub mengirim email) bila snapshot lebih dari 60 menit
+  atau refresh model harian lebih dari 90 menit.
+- Pemeriksaan: 746 tes backend dan 43 tes frontend lulus.
+
 # deFlood.ai v1.0.2 — 6 Desember 2026
 
 Perbaikan bug, tanpa fitur baru.

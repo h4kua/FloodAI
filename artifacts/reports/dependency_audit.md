@@ -1,33 +1,53 @@
-# Dependency audit (requirements.txt)
+# Dependency audit
 
-Checked 2026-12-06 against OSV.dev (`api.osv.dev/v1/querybatch`, the database pip-audit reads), 142 packages as pinned in
-`requirements.txt` (unpinned lines: the version installed in `.venv`), then with `uvx pip-audit -r requirements.txt`:
-191 known vulnerabilities in 18 packages.
+Checked 2026-12-06. First against OSV.dev (`api.osv.dev/v1/querybatch`, the database pip-audit reads), then with
+`uvx pip-audit -r requirements.txt`.
 
-Upgraded the same day (outgoing-fetch set): anyio 4.16.0, certifi 2026.11.20, cryptography 51.0.1, requests 2.34.2,
-urllib3 2.8.0, plus typing_extensions 4.16.0 (anyio 4.16 needs it). `pip check` clean, 746 backend tests pass, pip-audit
-after: 175 in 13 packages, none of the upgraded ones. The rows below marked *upgraded* are cleared.
+## Result
 
-The 18 packages before the upgrade: "Live path" says whether the API on Fly reaches the vulnerable code.
+| step | file audited | known vulnerabilities |
+|---|---|---|
+| start: one `requirements.txt` with everything (142 packages) | requirements.txt | 191 in 18 packages |
+| certifi, urllib3, requests, anyio, cryptography upgraded | requirements.txt | 175 in 13 packages |
+| runtime split, FastAPI/Starlette jump, the rest upgraded | requirements.txt (85 runtime packages) | **0** ("No known vulnerabilities found") |
+| tornado, soupsieve, setuptools upgraded | requirements-dev.txt | see below |
 
-| package | pinned | fixed in | advisories | worst | live path |
-|---|---|---|---|---|---|
-| starlette | 0.52.1 | 1.3.1 | 10 | HIGH | yes: every request (Host header, form limits). Needs FastAPI >= 0.16x (latest 0.165.2 needs starlette >= 1.6) |
-| certifi (*upgraded* 2026.11.20) | 2026.4.22 | 2026.10.18 | 2 | CRITICAL | yes: CA bundle for every outgoing HTTPS fetch (DSDA, BMKG, OpenWeather, GES DISC, Supabase) |
-| urllib3 (*upgraded* 2.8.0) | 2.7.0 | 2.8.0 | 6 | HIGH | yes: outgoing fetches through requests |
-| requests (*upgraded* 2.34.2) | 2.32.5 | 2.33.0 | 2 | MODERATE | yes, but the advisory is in `extract_zipped_paths` (not used) |
-| anyio (*upgraded* 4.16.0) | 4.13.0 | 4.14.2 | 4 | CRITICAL | partly: async runtime; the critical one is TLSStream host-name encoding |
-| cryptography (*upgraded* 51.0.1) | 48.0.0 | 50.0.0 | 7 | HIGH | indirect (TLS via bundled OpenSSL) |
-| PyJWT | 2.12.1 | 2.15.0 | 30 | CRITICAL | no: pulled in by supabase-auth; the API verifies no JWT |
-| python-multipart | 0.0.29 | 0.0.31 | 8 | HIGH | no on Fly: form/upload routes are the community API, off unless `COMMUNITY_API_ENABLED=true` |
-| pillow | 12.2.0 | 13.0.0 | 88 | CRITICAL | no on Fly: only `api/routes/community_reports.py` (off) |
-| multidict | 6.7.1 | 6.9.1 | 2 | MODERATE | indirect (aiohttp) |
-| dnspython | 2.8.0 | 2.9.2 | 2 | HIGH | indirect |
-| h2 / hpack | 4.3.0 / 4.1.0 | 4.4.1 / 4.2.0 | 2 / 2 | MODERATE | no: httpx runs without `http2=True` |
-| tornado | 6.5.5 | 6.6.1 | 18 | HIGH | no: notebook tooling, not imported by the app |
-| soupsieve | 2.8.3 | 4.0.0 | 12 | HIGH | no: bs4 only in offline scripts |
-| filelock | 3.29.0 | 4.3.0 | 36 | HIGH | local only (`realtime_native/feature_builder.py`, one process) |
-| fsspec | 2026.4.0 | 2026.6.0 | 2 | HIGH | no |
-| setuptools | 82.0.1 | 84.1.0 | 3 | MODERATE | build time only |
+`requirements.txt` now holds only what the Dockerfile installs: the closure of the packages the API, the scheduler and
+the snapshot subprocess import. Scripts, tests and notebooks install `requirements-dev.txt` (`-r requirements.txt` plus
+62 packages). `pip check` is clean; 746 backend tests pass in the full venv, and 724 in a fresh venv built from
+`requirements.txt` alone (the 5 script test files that need bs4 and other dev packages left out); `import api.main` works
+there, and uvicorn answers `/healthz`, `/readyz`, `/predict/realtime-native` and `/reports` with 200.
 
-Still open: starlette 1.x needs a FastAPI jump (0.136 -> 0.165), then python-multipart; the rest are not on the live path. Re-run: `uvx pip-audit -r requirements.txt`.
+CI (`.github/workflows/ci.yml`) installs `requirements-dev.txt`, then runs `pip-audit -r requirements.txt` and, for the
+frontend, `npm audit --omit=dev` (0 vulnerabilities on 6 Dec 2026). A new advisory fails the build.
+
+## The 18 packages
+
+"Live path" says whether the API on Fly reaches the vulnerable code. The community report API (`/reports`, Laporan) is
+on by default, so Pillow and python-multipart are on the live path; only SOS and family routes are off unless
+`COMMUNITY_API_ENABLED=true`.
+
+| package | was | now | worst | live path |
+|---|---|---|---|---|
+| starlette | 0.52.1 | 1.10.0 (with fastapi 0.136 -> 0.165.2, prometheus-fastapi-instrumentator 7.1.0 -> 8.1.0) | HIGH | yes: every request (Host header, form limits) |
+| certifi | 2026.4.22 | 2026.11.20 | CRITICAL | yes: CA bundle for every outgoing HTTPS fetch |
+| urllib3 | 2.7.0 | 2.8.0 | HIGH | yes: outgoing fetches through requests |
+| requests | 2.32.5 | 2.34.2 | MODERATE | yes, but the advisory is in `extract_zipped_paths` (not used) |
+| anyio | 4.13.0 | 4.16.0 (+ typing_extensions 4.16.0) | CRITICAL | partly: async runtime |
+| cryptography | 48.0.0 | 51.0.1 | HIGH | indirect (TLS) |
+| python-multipart | 0.0.29 | 0.0.34 | HIGH | yes: photo uploads to `/reports` |
+| pillow | 12.2.0 | 13.0.0 | CRITICAL | yes: photo checks in `api/routes/community_reports.py` |
+| PyJWT | 2.12.1 | 2.15.0 | CRITICAL | no: pulled in by supabase-auth; the API verifies no JWT |
+| multidict | 6.7.1 | 6.9.1 | MODERATE | indirect (aiohttp) |
+| dnspython | 2.8.0 | 2.9.2 (dev only) | HIGH | no |
+| h2 / hpack | 4.3.0 / 4.1.0 | 4.4.1 / 4.2.0 | MODERATE | no: httpx runs without `http2=True` |
+| filelock | 3.29.0 | 4.3.0 | HIGH | local only (`realtime_native/feature_builder.py`) |
+| fsspec | 2026.4.0 | 2026.6.0 | HIGH | no |
+| tornado | 6.5.5 | 6.6.1 (dev only) | HIGH | no: notebook tooling |
+| soupsieve | 2.8.3 | 4.0.0 (dev only) | HIGH | no: bs4 in offline scripts |
+| setuptools | 82.0.1 | 84.1.0 (dev only) | MODERATE | build time only |
+
+FastAPI 0.16x keeps included routers as one route object each, so `tests/test_community_api_disabled.py` reads the
+OpenAPI paths instead of `app.routes`.
+
+Re-run: `uvx pip-audit -r requirements.txt` (runtime) and `uvx pip-audit -r requirements-dev.txt` (everything).

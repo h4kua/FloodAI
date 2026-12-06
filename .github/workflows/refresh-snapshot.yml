@@ -9,6 +9,11 @@ name: Refresh flood snapshot
 # ping wakes it (auto_start_machines=true) and rebuilds the snapshot. When the
 # scheduler already refreshed recently the endpoint answers 429, which is fine.
 #
+# After the ping the job checks that the live site is fresh (watchdog): it fails
+# when the snapshot is older than 60 minutes or the daily model's last refresh is
+# older than 90 minutes (it refreshes every 30), so GitHub mails the repo owner
+# when the in-process scheduler stops.
+#
 # Without secrets the job only pings /readyz, which wakes a stopped machine.
 # For a forced refresh, set these repository secrets (Settings → Secrets and variables → Actions):
 #   REFRESH_URL      Full URL, e.g. https://<your-app>.fly.dev/internal/refresh-snapshot
@@ -78,3 +83,24 @@ jobs:
               exit 1
               ;;
           esac
+
+      - name: Check the live site is fresh
+        env:
+          BASE: https://floodai-8eclra.fly.dev
+        run: |
+          now="$(date -u +%s)"
+          snap="$(curl -sS -m 60 "$BASE/predict/realtime-native" | jq -r '.snapshot_fetched_at // empty')"
+          ready="$(curl -sS -m 60 "$BASE/readyz")"
+          daily="$(echo "$ready" | jq -r '.daily_model_last_refresh.at // empty')"
+          echo "snapshot_fetched_at=$snap daily_model=$(echo "$ready" | jq -r .daily_model) last_refresh=$daily"
+          [ -n "$snap" ] || { echo "::error::No snapshot_fetched_at in /predict/realtime-native."; exit 1; }
+          age=$(( (now - $(date -u -d "$snap" +%s)) / 60 ))
+          echo "Snapshot age: $age min"
+          [ "$age" -le 60 ] || { echo "::error::Snapshot is $age min old: the scheduler has stopped."; exit 1; }
+          if [ -n "$daily" ]; then
+            dage=$(( (now - $(date -u -d "$daily" +%s)) / 60 ))
+            echo "Daily model refresh age: $dage min"
+            [ "$dage" -le 90 ] || { echo "::error::Daily model last refreshed $dage min ago."; exit 1; }
+          else
+            echo "::warning::Daily model has not refreshed since the last restart."
+          fi
