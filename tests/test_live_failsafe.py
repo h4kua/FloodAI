@@ -263,3 +263,22 @@ def test_three_agent_analysis_falls_back_when_the_crew_times_out(monkeypatch):
     out = asyncio.run(crew_analysis._run_crew_on_snapshot(request, {"fetched_at_utc": "x"}))
     assert out["analisis_crew"]["_crew_fallback"] is True
     assert out["analisis_crew"]["penjelasan"]
+
+
+def test_failed_bmkg_fetch_is_missing_data_not_a_calm_day():
+    """poskobanjir/main.py used to keep bmkg_alerts = [] when the BMKG fetch failed: the same as no alerts."""
+    import subprocess
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    code = ("import json; from services.parser import build_realtime_snapshot as b; "
+            "print(json.dumps([b([], {}, [], None)['bmkg_alerts'], b([], {}, [], [])['bmkg_alerts']]))")
+    out = subprocess.run([sys.executable, "-c", code], cwd=root / "poskobanjir", capture_output=True, text=True,
+                         check=True).stdout.strip().splitlines()[-1]
+    assert json.loads(out) == [None, []]
+    assert "bmkg_alerts = None" in (root / "poskobanjir" / "main.py").read_text(encoding="utf-8")
+    snap = _snapshot(CALM)
+    snap["bmkg_alerts"] = None
+    assert _gap_level(snap) == "UNKNOWN"
+    snap["bmkg_alerts"] = []  # fetched, no alerts: a calm day may still read SAFE
+    assert _gap_level(snap) == "SAFE"

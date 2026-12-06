@@ -132,7 +132,9 @@ def run_pipeline():
         save_json(bmkg_alerts, RAW_DATA_DIR / "bmkg_nowcast_alerts.json")
         print(f"Total alert BMKG aktif: {len(bmkg_alerts)}")
     except Exception as exc:
-        print(f"[WARN] Gagal fetch BMKG: {exc} — tidak ada alert")
+        # A failed fetch is not "no alerts": None reaches the snapshot, so the status cannot read Rendah.
+        bmkg_alerts = None
+        print(f"[WARN] Gagal fetch BMKG: {exc} — alert tidak diketahui")
 
     print("\n[STEP 5] Fetch prakiraan cuaca BMKG (cuaca.json)...")
     bmkg_forecast = []

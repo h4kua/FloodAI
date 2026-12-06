@@ -264,7 +264,8 @@ def build_realtime_snapshot(
     poskobanjir_records, weather, bmkg_feed, bmkg_alerts,
     bmkg_forecast=None, bmkg_forecast_per_wilayah=None
 ):
-    jakarta_alerts = filter_jakarta_bmkg_alerts(bmkg_alerts)
+    # None = the BMKG fetch failed (not "no alerts"): kept as None so the decision engine sees missing data.
+    jakarta_alerts = None if bmkg_alerts is None else filter_jakarta_bmkg_alerts(bmkg_alerts)
     bmkg_daily = _get_bmkg_daily_rainfall_context()
 
     rain_data = weather.get("rain") or {}
@@ -281,7 +282,7 @@ def build_realtime_snapshot(
         },
         "summary": {
             "total_poskobanjir_records": len(poskobanjir_records),
-            "total_bmkg_alerts": len(jakarta_alerts),
+            "total_bmkg_alerts": len(jakarta_alerts or []),
             "openweather_location": weather.get("name"),
             "rain_1h_mm": ow_rain_1h,
             "rain_3h_mm": ow_rain_3h,
