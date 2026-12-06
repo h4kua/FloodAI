@@ -226,7 +226,7 @@ Hanya nama; nilainya ada di `.env` / secret Fly / Vercel dan tidak pernah di-com
 ## Tes & CI
 
 ```bash
-python -m pytest tests -q        # 746 tes backend
+python -m pytest tests -q        # 750 tes backend
 cd frontend && npm test          # 43 tes frontend (node --test)
 ```
 

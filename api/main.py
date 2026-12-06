@@ -665,6 +665,26 @@ def _docs_enabled() -> bool:
     return not os.getenv("FLY_APP_NAME")
 
 
+def _allowed_hosts() -> list[str]:
+    """Host headers the API answers. ``ALLOWED_HOSTS`` (comma list) wins; on Fly the default is the app's own
+    fly.dev name + localhost, so a request naming another host gets 400; locally any host."""
+    raw = os.getenv("ALLOWED_HOSTS", "").strip()
+    if raw:
+        return [h.strip() for h in raw.split(",") if h.strip()]
+    fly_app = os.getenv("FLY_APP_NAME")
+    return [f"{fly_app}.fly.dev", "localhost", "127.0.0.1"] if fly_app else ["*"]
+
+
+class _HealthExemptTrustedHost(TrustedHostMiddleware):
+    """Fly's health checker calls the machine by its private address, so liveness skips the Host check."""
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] == "http" and scope["path"] in ("/healthz", "/health"):
+            await self.app(scope, receive, send)
+            return
+        await super().__call__(scope, receive, send)
+
+
 _DOCS = _docs_enabled()
 app = FastAPI(
     title="Jakarta Flood Prediction API",
@@ -686,8 +706,8 @@ _register_middleware(app, RequestIdMiddleware)
 _register_middleware(app, SecurityHeadersMiddleware)
 _register_middleware(
     app,
-    TrustedHostMiddleware,
-    allowed_hosts=["*"],
+    _HealthExemptTrustedHost,
+    allowed_hosts=_allowed_hosts(),
 )
 _register_middleware(app, RawCORSMiddleware)
 

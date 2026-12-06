@@ -1,13 +1,16 @@
 name: CI
 
 # Runs the backend test suite and the frontend production build on every pull
-# request and on pushes to main. No secrets are needed: tests mock Supabase,
+# request, on pushes to main and weekly. No secrets are needed: tests mock Supabase,
 # Groq and the scrapers, and tests/conftest.py disables the snapshot scheduler.
 
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    # Mondays 01:00 UTC: the audits below also catch advisories published since the last push.
+    - cron: "0 1 * * 1"
   workflow_dispatch: {}
 
 concurrency:

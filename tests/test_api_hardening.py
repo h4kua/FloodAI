@@ -159,3 +159,38 @@ def test_api_docs_are_off_on_fly(monkeypatch):
     monkeypatch.delenv("API_DOCS_ENABLED")
     monkeypatch.delenv("FLY_APP_NAME")
     assert main._docs_enabled() is True
+
+
+def test_allowed_hosts_default_on_fly_is_the_app_name(monkeypatch):
+    from api.main import _allowed_hosts
+
+    monkeypatch.delenv("ALLOWED_HOSTS", raising=False)
+    monkeypatch.setenv("FLY_APP_NAME", "floodai-8eclra")
+    assert _allowed_hosts() == ["floodai-8eclra.fly.dev", "localhost", "127.0.0.1"]
+    monkeypatch.delenv("FLY_APP_NAME")
+    assert _allowed_hosts() == ["*"]
+    monkeypatch.setenv("ALLOWED_HOSTS", "a.example, b.example")
+    assert _allowed_hosts() == ["a.example", "b.example"]
+
+
+def test_foreign_host_rejected_but_liveness_always_answers():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from api.main import _HealthExemptTrustedHost
+
+    mini = FastAPI()
+    mini.add_middleware(_HealthExemptTrustedHost, allowed_hosts=["floodai-8eclra.fly.dev"])
+
+    @mini.get("/healthz")
+    def healthz():
+        return {"status": "ok"}
+
+    @mini.get("/readyz")
+    def readyz():
+        return {"status": "ready"}
+
+    client = TestClient(mini)
+    assert client.get("/readyz", headers={"host": "evil.example"}).status_code == 400
+    assert client.get("/readyz", headers={"host": "floodai-8eclra.fly.dev"}).status_code == 200
+    assert client.get("/healthz", headers={"host": "172.19.0.2:8080"}).status_code == 200

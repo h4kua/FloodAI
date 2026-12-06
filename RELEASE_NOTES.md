@@ -1,3 +1,14 @@
+# deFlood.ai v1.0.4 — 6 Desember 2026
+
+Pengerasan kecil, tanpa fitur baru.
+
+- Server hanya menjawab nama host-nya sendiri (`floodai-8eclra.fly.dev`, localhost). Host lain mendapat 400.
+  `/healthz` tetap menjawab apa pun host-nya, untuk health check Fly. `ALLOWED_HOSTS` bisa mengganti daftarnya.
+- CI juga berjalan tiap Senin, jadi pip-audit dan npm audit menangkap kerentanan baru walau tidak ada push.
+- Cadangan riwayat live: `scripts/backup_snapshot_store.py` menyimpan seluruh tabel `realtime_snapshot_store` ke
+  `data/raw/backup/` (per bulan, gzip). Tugas bulanan menjalankannya. 6 Des: 6.100 baris, 7,3 MB.
+- Pemeriksaan: 750 tes backend lulus.
+
 # deFlood.ai v1.0.3 — 6 Desember 2026
 
 Audit dan pengerasan, tanpa fitur baru.

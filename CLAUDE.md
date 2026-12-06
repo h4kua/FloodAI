@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (746, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (43: flood roads, shelter ranking,
+- Tests: `tests/` (750, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (43: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
   track record against news reports)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
@@ -218,6 +218,15 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-06 (v1.0.4, local commit, not pushed): (1) Host header: `TrustedHostMiddleware` had `allowed_hosts=["*"]` since
+  the May refactor (`ALLOWED_HOSTS` was read nowhere). `api/main._allowed_hosts`: `ALLOWED_HOSTS` (comma list) wins; on Fly
+  the default is `<FLY_APP_NAME>.fly.dev` + localhost + 127.0.0.1, so another Host gets 400; locally `*` (the local `.env`
+  sets `ALLOWED_HOSTS`, which load_dotenv fills in when the shell leaves it unset). `/healthz` and `/health` skip the check
+  (`_HealthExemptTrustedHost`: Fly's checker calls the machine by its private address). Rollback without a deploy:
+  `flyctl secrets set ALLOWED_HOSTS=*`. (2) CI also runs every Monday 01:00 UTC, so pip-audit / npm audit catch new
+  advisories without a push. (3) `scripts/backup_snapshot_store.py`: the whole `realtime_snapshot_store` (history, decision,
+  latest, daily_state) to `data/raw/backup/snapshot_store_YYYY-MM.jsonl.gz` (gitignored), finished months kept, the
+  current month fetched again; 6 Dec: 6,100 rows, 6.4 MB (Nov) + 0.9 MB (Dec). The monthly task runs it (step 6).
 - 2026-12-06 (branch `fix/audit-hardening`, pushed and deployed up to 6cff344): audit. (1) Security: CORS allow-list
   (`RawCORSMiddleware`, `CORS_ORIGINS`), no `/docs` or `/metrics` on Fly without `API_DOCS_ENABLED` / `INTERNAL_SECRET`,
   constant-time key checks, CSP and other headers in `frontend/vercel.json` (the root `vercel.json` is ignored by Vercel).
