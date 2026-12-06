@@ -229,7 +229,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   `STALE_STATUS_MIN` 60). The scheduler no longer stores an all-empty snapshot; a failed Supabase save or Telegram
   state read no longer stops the decision and its alert; a non-numeric level is set aside instead of crashing.
   Live 6 Nov-6 Dec: 19 of 2,918 snapshots had an empty post feed, 17 an empty weather block.
-  Follow-ups the same day (local commits, not deployed): (5) a failed BMKG fetch is `bmkg_alerts: null` (missing, lowers
+  Follow-ups the same day (pushed and deployed, d571161): (5) a failed BMKG fetch is `bmkg_alerts: null` (missing, lowers
   completeness), an empty list stays "no alert". (6) `kelurahan_flood_history.json` files each kelurahan under its
   kecamatan's kota (`scripts/build_kelurahan_flood_history.py`; BPBD filed whole South Jakarta kecamatan such as Tebet
   under Barat; 32 kelurahan moved; event counts and kecamatan frequencies unchanged, so no retrain). (7) Learned layer:
@@ -238,14 +238,17 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only happened in the 19 empty-feed snapshots (Kaliduri missing in 2,696, Karet 1,214; w_max/w_frac use the posts
   present). (8) Calibration retried on the leave-one-year-out scores of all earlier years (the thresholds' data): Platt
   ROC-AUC 0.652 (2019's map came from 2016-2018 scores with AUC 0.47, slope -0.11), isotonic ECE 0.085; served Brier 0.145
-  is still the best, so the layer stays uncalibrated. (9) INA219 does not occur in the repo. pip-audit not run (uvx blocked
-  here; `uvx pip-audit -r requirements.txt`).
+  is still the best, so the layer stays uncalibrated. (9) INA219 does not occur in the repo. (10) Dependencies vs OSV.dev
+  (pip-audit's database; uvx was blocked here): 18 of 142 packages have advisories, `artifacts/reports/dependency_audit.md`.
+  Live path: starlette 0.52.1 (fix 1.3.1, needs FastAPI 0.165), certifi, urllib3, anyio, cryptography; Pillow and
+  python-multipart only in the community API (off on Fly). Nothing upgraded yet.
 - 2026-12-06 (v1.0.2): a Tinggi flash after WIB midnight (00:07 on 4 and 5 Dec, layer L3_ML; 5 Dec 00:22 held at Tinggi).
   `daily_model.current()` serves only a state dated today, so from 00:00 WIB until the next 30-minute refresh the
   status came from the monthly fallback. `_scheduled_refresh` now runs `daily_model.refresh` first when
   `daily_model.day_changed(fetched_at)`, and a cron job refreshes the daily model at 17:00:10 UTC. Riwayat rows of 4-5 Dec
   keep what was shown. Also seen 5 Dec: Jembatan Kali Krukut 52 -> 106 cm 20:18-20:48 WIB, peak 134 cm at 22:03 (Siaga 1
-  107), slow fall: Sangat tinggi from 20:48 via L1_SIAGA; a smooth hydrograph like 1 Dec, news not checked yet.
+  107), slow fall: Sangat tinggi from 20:48 via L1_SIAGA; a smooth hydrograph like 1 Dec. News fetched 6 Dec 19:54 WIB
+  (`floodReports.json` through 5 Dec): no flood reported 3-5 Dec, so 5 Dec is a high day without a report.
   Same day: Riwayat marks 4 Dec as a known issue (its only Tinggi was the 00:07 L3_ML flash); a day whose top rows are all
   L3_ML gets the fallback sentence, not the safety-rule one (`summariseDay` `fallback`). `build_flood_reports.checked_through`:
   news fetched before 12:00 WIB counts only through two days before (the 6 Dec 02:35 fetch had nothing yet on 5 Dec evening).
