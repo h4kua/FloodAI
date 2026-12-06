@@ -54,8 +54,6 @@ def _classify(probability: float, thresholds: dict) -> str:
 
 
 # Same sections PerceptionAgent counts for snapshot completeness.
-_EXPECTED_SNAPSHOT_SECTIONS = ("fetched_at_utc", "openweather", "poskobanjir", "bmkg_alerts")
-
 
 def _snapshot_freshness_minutes(snapshot: dict, now=None) -> float:
     """Minutes since the snapshot was fetched; -1.0 when unknown (as PerceptionAgent)."""
@@ -133,7 +131,6 @@ def _live_decision(snapshot, engineered, probability, ood_detection, thresholds,
         is_outlier=ood_detection["is_outlier"],
         model_card=model_card,
     )
-    present = sum(1 for s in _EXPECTED_SNAPSHOT_SECTIONS if snapshot.get(s) is not None)
     # Scored posts only: pump and uncalibrated stations have no flood thresholds.
     # The rise rate comes from each post's own previous reading, as in
     # PerceptionAgent, not from the feature history (months old after downtime).
@@ -152,7 +149,7 @@ def _live_decision(snapshot, engineered, probability, ood_detection, thresholds,
         plausibility_score=plausibility_score,
         has_critical_violation=bool(plausibility.get("has_critical_violation", False)),
         adaptive_classification=adaptive.to_dict(),
-        perception_completeness=present / len(_EXPECTED_SNAPSHOT_SECTIONS),
+        perception_completeness=PerceptionAgent.compute_completeness(snapshot),
         data_freshness_minutes=_snapshot_freshness_minutes(snapshot, now),
         model_variant=str(thresholds.get("model_variant") or "realtime_native"),
         learned_decision=learned,

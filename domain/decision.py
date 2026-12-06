@@ -515,6 +515,22 @@ def _check_pre_alert_trend(
 # ---------------------------------------------------------------------------
 
 
+# Data older than this cannot back a SAFE level (the scheduler refreshes every 15 minutes).
+STALE_FOR_SAFE_MIN = 60.0
+
+
+def _data_gap(perception: PerceptionInputs) -> List[str]:
+    """Why the inputs cannot support a SAFE level: missing sections or old or untimed data."""
+    gaps = []
+    if perception.completeness < 1.0:
+        gaps.append("incomplete")
+    if perception.freshness_min < 0:
+        gaps.append("age_unknown")
+    elif perception.freshness_min > STALE_FOR_SAFE_MIN:
+        gaps.append("stale")
+    return gaps
+
+
 def decide(
     perception: PerceptionInputs,
     reasoning: ReasoningInputs,
@@ -525,6 +541,42 @@ def decide(
 ) -> Decision:
     """
     Compute the final flood Decision from typed inputs.
+
+    Missing data never reads as SAFE: a SAFE level from incomplete, untimed or stale inputs
+    becomes UNKNOWN (authority L0_PHYSICAL). A raised level stands, since a gap cannot lower it.
+    """
+    decision = _decide_layers(perception, reasoning, failures, trend, thresholds, physical)
+    gaps = _data_gap(perception)
+    if decision.risk_level is not RiskLevel.SAFE or not gaps:
+        return decision
+    trace = decision.decision_trace + (_trace(
+        DecisionAuthority.L0_PHYSICAL,
+        inputs={"completeness": perception.completeness, "freshness_min": perception.freshness_min, "gaps": gaps},
+        outputs={"risk_before": RiskLevel.SAFE.value, "risk": RiskLevel.UNKNOWN.value, "reason": "DATA_GAP"},
+    ),)
+    return decision.with_(
+        risk_level=RiskLevel.UNKNOWN,
+        system_status=resolve_status(decision.system_status, SystemStatus.DEGRADED),
+        reason=DecisionReason.INVALID_INPUT,
+        authority=DecisionAuthority.L0_PHYSICAL,
+        confidence=0.0,
+        driver=Driver.PIPELINE_ERROR,
+        ml_execution_mode="SHADOW_ONLY",
+        is_safe_for_automation=False,
+        decision_trace=trace,
+    )
+
+
+def _decide_layers(
+    perception: PerceptionInputs,
+    reasoning: ReasoningInputs,
+    failures: Optional[List[FailureMode]] = None,
+    trend: Optional[TrendSnapshot] = None,
+    thresholds: Optional[AdaptiveThresholds] = None,
+    physical: Optional[PhysicalSignals] = None,
+) -> Decision:
+    """
+    The layered decision (L0 to L4) before the data-gap check in ``decide``.
 
     Pure function: no I/O, no global state, no side effects. Returns a
     Decision whose ``authority`` field records which L-level fired.

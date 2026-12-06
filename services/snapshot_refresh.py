@@ -106,7 +106,7 @@ def _num(value) -> float | None:
 def _implausible(record: dict) -> bool:
     level, siaga1, before = _num(record.get("tinggi_air")), _num(record.get("siaga1")), _num(record.get("tinggi_air_sebelumnya"))
     if level is None:
-        return False
+        return record.get("tinggi_air") not in (None, "")  # a reading that is not a number
     if siaga1 and siaga1 > 0 and level > _MAX_SIAGA1_MULTIPLE * siaga1:
         return True
     return before is not None and abs(level - before) > _MAX_JUMP_CM

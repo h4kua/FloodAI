@@ -7,7 +7,8 @@ Configured on the server: TELEGRAM_BOT_TOKEN (from @BotFather, never logged) and
 (the channel, e.g. "@defloodjakarta", with the bot as an admin). TELEGRAM_MIN_LEVEL (default
 WARNING) sets the lowest level that is announced. Without the token and chat id nothing is sent.
 The last announced level lives in realtime_snapshot_store (id 'notify:telegram'), so a restart
-does not send the same alert twice.
+does not send the same alert twice. With the database down the alert still goes out; the level is then
+remembered in memory until the database answers again.
 """
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ logger = logging.getLogger("flood.telegram")
 STATE_ID = "notify:telegram"
 SITE_URL = "https://deflood.vercel.app"
 LEVEL_RANK = {"UNKNOWN": -1, "SAFE": 0, "PRE_ALERT": 1, "WARNING": 2, "DANGER": 3}
+# Last level sent, for when the database cannot be read.
+_memory_last: str | None = None
 LEVEL_ID = {"SAFE": "Rendah", "PRE_ALERT": "Sedang", "WARNING": "Tinggi", "DANGER": "Sangat tinggi", "UNKNOWN": "Tidak diketahui"}
 
 
@@ -87,12 +90,21 @@ def maybe_notify(result: dict) -> str | None:
     level = result.get("risk_level") or "UNKNOWN"
     if level == "UNKNOWN":
         return None
-    last = _load_last()
+    global _memory_last
+    try:
+        last = _load_last()
+    except Exception as exc:  # noqa: BLE001 - a database outage must not block the alert
+        logger.warning("telegram_last_level_unreadable error_type=%s", type(exc).__name__)
+        last = _memory_last
     text = decide_message(level, last, result.get("risk_interpretation") or "", _min_level())
     if text and not send(text):
         return None  # keep the old level: the next refresh tries again
+    _memory_last = level
     if level != last:
-        _save_last(level)
+        try:
+            _save_last(level)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("telegram_last_level_unsaved error_type=%s", type(exc).__name__)
     if text:
         logger.info("telegram_alert_sent level=%s previous=%s", level, last)
     return text

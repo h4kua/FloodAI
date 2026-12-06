@@ -102,7 +102,7 @@ def test_describe_names_the_chance_and_what_raised_it():
 
 
 def _perception(**kw):
-    base = dict(physically_plausible=True, completeness=0.95, freshness_min=2.0, max_water_level_ratio=0.0,
+    base = dict(physically_plausible=True, completeness=1.0, freshness_min=2.0, max_water_level_ratio=0.0,
                 rainfall_1h_mm=0.0, bmkg_max_severity=0.0)
     base.update(kw)
     return PerceptionInputs(**base)

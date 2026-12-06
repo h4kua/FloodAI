@@ -208,7 +208,10 @@ def score_plausibility(snapshot: dict) -> dict:
         if wl is None:
             continue
         n_lo, n_hi, p_lo, p_hi = _water_level_bounds(station)
-        score, severity = _field_plausibility(float(wl), n_lo, n_hi, p_lo, p_hi)
+        try:
+            score, severity = _field_plausibility(float(wl), n_lo, n_hi, p_lo, p_hi)
+        except (TypeError, ValueError):  # unreadable reading: a sensor fault, quarantined like an impossible one
+            score, severity = 0.0, "critical"
         entry = {
             "field": f"water_level_cm[{station.get('id', '?')}]",
             "value": wl,

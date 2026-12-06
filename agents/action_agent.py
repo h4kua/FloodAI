@@ -613,7 +613,8 @@ class ActionAgent:
         system_status = evaluation.system_status
 
         # ── data_validity (authoritative input integrity verdict) ──────────
-        if has_critical_violation or has_severe_implausible:
+        # The engine's L0 gate (implausible, missing or stale input) also judged the data unusable.
+        if has_critical_violation or has_severe_implausible or decision_source == DECISION_SOURCE_INVALID_INPUT_FALLBACK:
             data_validity = DATA_VALIDITY_INVALID
         else:
             data_validity = DATA_VALIDITY_VALID

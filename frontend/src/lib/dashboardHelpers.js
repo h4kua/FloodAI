@@ -28,9 +28,11 @@ export function formatWib(isoString) {
 
 /* ── Data freshness ─────────────────────────────────────────
    The scraper runs every 15 min. Past STALE_STATUS_MIN the status is no
-   longer "right now": the UI shows the date and greys the status out.
+   longer "right now": the UI shows the date and greys the status out. Same
+   limit as the backend (domain/decision.py STALE_FOR_SAFE_MIN): older data
+   never reads as Rendah.
 */
-export const STALE_STATUS_MIN = 180;
+export const STALE_STATUS_MIN = 60;
 
 export function dataAgeMinutes(isoString) {
   if (!isoString) return null;

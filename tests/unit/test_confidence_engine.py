@@ -29,8 +29,8 @@ def _decision_kwargs(**overrides):
         trust_breakdown=None,
         adaptive_classification={"effective_danger_threshold": 0.75},
         calibration_ece=None,
-        perception_completeness=0.92,
-        data_freshness_minutes=75.0,
+        perception_completeness=1.0,
+        data_freshness_minutes=45.0,  # complete and under an hour: SAFE stays possible
     )
     base.update(overrides)
     return base

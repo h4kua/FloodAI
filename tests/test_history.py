@@ -235,7 +235,8 @@ def test_first_snapshot_after_midnight_refreshes_the_daily_model_before_deciding
         return True
 
     monkeypatch.setattr(daily_model, "refresh", refresh)
-    monkeypatch.setitem(sys.modules, "services.snapshot_refresh", types.SimpleNamespace(build_fresh_snapshot=build))
+    monkeypatch.setitem(sys.modules, "services.snapshot_refresh", types.SimpleNamespace(build_fresh_snapshot=build,
+                                                                                 summarize_sources=lambda s: {"ok": ["poskobanjir"]}))
     monkeypatch.setattr("db.snapshot_repository.save_snapshot", save)
     monkeypatch.setattr("db.snapshot_repository.save_history", save)
     monkeypatch.setattr(history_service, "log_decision", lambda t: order.append("decision"))

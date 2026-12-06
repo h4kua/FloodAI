@@ -510,19 +510,26 @@ async def _scheduled_refresh() -> None:
     failure is logged so a bad run cannot kill the scheduler or the event loop.
     """
     from db.snapshot_repository import save_history, save_snapshot
-    from services.snapshot_refresh import build_fresh_snapshot
+    from services.snapshot_refresh import build_fresh_snapshot, summarize_sources
 
     started = time.perf_counter()
     _log.info("scheduled_refresh_start")
     try:
         snapshot = await build_fresh_snapshot()
+        if not summarize_sources(snapshot)["ok"]:
+            # Every source failed: the empty snapshot carries the current time, so storing it would replace the
+            # last real one with a fresh-looking one that holds no data. Keep the old one; it ages and the site says so.
+            _log.warning("scheduled_refresh_no_data: snapshot not saved")
+            return
         saved = await save_snapshot(snapshot)
         duration_ms = int((time.perf_counter() - started) * 1000)
-        if not saved:
-            _log.warning(f"snapshot built but save failed (duration_ms={duration_ms})")
-            return
-        # History is best-effort: a failed write is logged and never fails the refresh.
-        await save_history(snapshot)
+        if saved:
+            # History is best-effort: a failed write is logged and never fails the refresh.
+            await save_history(snapshot)
+        else:
+            # Database down: the site already reads the new snapshot from disk, so the decision and its
+            # Telegram alert still run; only the stored rows are lost.
+            _log.warning(f"snapshot built but save failed (duration_ms={duration_ms}); deciding anyway")
         # The decision the site shows for this snapshot goes to the decision log (Riwayat page),
         # and a level change may go to the Telegram channel. Never raises.
         from realtime_native import daily_model

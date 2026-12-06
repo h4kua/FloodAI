@@ -172,7 +172,7 @@ class PerceptionAgent:
             bmkg_alerts = _feed_items_to_alerts(snapshot.get("bmkg_feed") or [])
 
         freshness = self._compute_freshness(snapshot, warnings, now=now)
-        completeness = self._compute_completeness(snapshot)
+        completeness = self.compute_completeness(snapshot)
 
         # Surface absent hydrology early so operators correlate a downstream
         # STALE/DEGRADED TMA response with a snapshot that already carries no
@@ -470,9 +470,14 @@ class PerceptionAgent:
             warnings.append(f"Cannot parse fetched_at_utc: {fetched_at!r}")
             return -1.0
 
-    def _compute_completeness(self, snapshot: dict) -> float:
-        present = sum(1 for s in self._EXPECTED_SECTIONS if snapshot.get(s) is not None)
-        return round(present / len(self._EXPECTED_SECTIONS), 4)
+    @classmethod
+    def compute_completeness(cls, snapshot: dict) -> float:
+        """Share of the expected sections that hold data. A failed source arrives as {} or []
+        (snapshot_refresh._empty_snapshot), which is no data; bmkg_alerts is [] on a calm day too,
+        so only its absence counts."""
+        present = sum(1 for s in cls._EXPECTED_SECTIONS
+                      if snapshot.get(s) is not None and (s == "bmkg_alerts" or snapshot.get(s) not in ({}, [], "")))
+        return round(present / len(cls._EXPECTED_SECTIONS), 4)
 
     def _assess_signal_presence(self, ow: dict, posko: list, bmkg: list) -> dict:
         main = ow.get("main") or {}

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildStatusDesc, byPostSeverity, dailyTopKecamatan, distanceKm, formatChance, formatWibAt, groupStationsByWilayah, layerReasonText, layerTopReasons, modelLevelKey, postClass, postRiskLevel, riverFeedStaleSince, setAsideNote, setAsideTime } from "./dashboardHelpers.js";
+import { STALE_STATUS_MIN, buildStatusDesc, byPostSeverity, dataAgeMinutes, formatDataTime, dailyTopKecamatan, distanceKm, formatChance, formatWibAt, groupStationsByWilayah, layerReasonText, layerTopReasons, modelLevelKey, postClass, postRiskLevel, riverFeedStaleSince, setAsideNote, setAsideTime } from "./dashboardHelpers.js";
 
 test("a post's level follows the band DSDA reports, not its ratio", () => {
   // 76% of Siaga 1 used to read "Siaga 2"; DSDA puts this post in Siaga 3.
@@ -112,4 +112,12 @@ test("the river feed counts as stalled only when every post is feed_stale", () =
   assert.equal(riverFeedStaleSince([a, b]), b.tanggal);
   assert.equal(riverFeedStaleSince([a, { ...b, reason: "stale" }]), null);
   assert.equal(riverFeedStaleSince([]), null);
+});
+
+test("data older than an hour is shown as old, as the backend stops reading it as Rendah", () => {
+  const minutesAgo = (m) => new Date(Date.now() - m * 60000).toISOString();
+  assert.equal(STALE_STATUS_MIN, 60); // domain/decision.py STALE_FOR_SAFE_MIN
+  assert.equal(dataAgeMinutes(minutesAgo(90)), 90);
+  assert.match(formatDataTime(minutesAgo(30), true), /^\d{2}[.:]\d{2} WIB$/); // fresh: the time only
+  assert.match(formatDataTime(minutesAgo(90), true), /\d{4}, \d{2}[.:]\d{2} WIB$/); // old: with the date
 });

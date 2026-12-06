@@ -307,10 +307,11 @@ _SCENARIOS: List[Scenario] = [
         name="degraded_stale_data",
         perc=_perc(freshness_min=90.0),
         reason=_reason(prob=0.10),
-        expected_risk="SAFE",
+        # Data older than an hour cannot back SAFE: the model's SAFE becomes UNKNOWN.
+        expected_risk="UNKNOWN",
         expected_status="DEGRADED",
-        expected_authority="L3_ML",
-        expected_trace_layers=["L3_ML"],
+        expected_authority="L0_PHYSICAL",
+        expected_trace_layers=["L3_ML", "L0_PHYSICAL"],
         expected_safe=False,
     ),
     Scenario(
