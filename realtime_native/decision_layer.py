@@ -138,9 +138,15 @@ def city_features(daily: dict, posts: list[dict] | None, now=None, cutoff_h: flo
     today = today_features(daily, now, cutoff_h)
     if today is None:
         return None  # no rain half-hours for today
-    # A single missing post reading counts as normal (as in training): a data gap never raises the risk.
+    # Manggarai or both upstream posts missing now: their feature takes yesterday's value, never "normal" by default
+    # (training counted it normal; live 6 Nov-6 Dec 2026 it happened only when the whole feed was down).
+    # w_max / w_frac are over the posts present.
+    def current(c):
+        value = posts_now.get(c)
+        return value if value is not None else (_clean(d1.get(c)) or 0.0)
+
     return {"p": float(daily["city_probability"]),
-            **{f"{c}_now": posts_now.get(c) or 0.0 for c in dfe.WATER_DAY},
+            **{f"{c}_now": current(c) for c in dfe.WATER_DAY},
             **{f"{c}_d1": _clean(d1.get(c)) or 0.0 for c in dfe.WATER_DAY},
             **today}
 
@@ -196,13 +202,16 @@ def decide_wilayah(daily: dict | None, posts: list[dict] | None, now=None) -> di
         if not kecs:
             continue
         top = max(kecs, key=lambda k: kec[k]["probability"])
-        local_now = max((statuses[p] for p in local if p in statuses), default=0.0)
+        local_d1 = max((float(d1[p]) for p in local if p in d1), default=0.0)
+        # None of the kota's posts reporting now: yesterday's level, not "normal" (as in city_features).
+        local_now = max((statuses[p] for p in local if p in statuses), default=local_d1)
         features = {**base, "p_w": float(kec[top]["probability"]), "local_now": local_now,
-                    "local_d1": max((float(d1[p]) for p in local if p in d1), default=0.0),
+                    "local_d1": local_d1,
                     **{f"is_{w.split()[1]}": int(w == name) for w in layer["wilayah"]}}
         chance, push = score(spec, features, layer["features"])
         level = _level(chance, spec["thresholds"])
-        siaga1 = local_now >= 3 or upstream >= 3
+        # The Siaga 1 rule reads only posts reporting now: yesterday's Siaga 1 feeds the score, never the rule.
+        siaga1 = any(statuses[p] >= 3 for p in local if p in statuses) or upstream >= 3
         out[name.title()] = {
             "risk_level": "DANGER" if siaga1 else level, "score": round(chance, 4), "siaga1_rule": bool(siaga1),
             "top_kecamatan": {"name": kec[top]["name"], "probability": kec[top]["probability"]},

@@ -78,6 +78,18 @@ def test_served_layer_decides_and_is_monotone():
     assert decision_layer.decide(no_today, _posts(calm), now=NOON) is None
 
 
+def test_a_missing_manggarai_or_upstream_post_keeps_yesterdays_level():
+    """A gap in the feed is not a calm post: the feature takes yesterday's value instead of 0 (normal)."""
+    river = sorted(dfe.RIVER_POSTS)
+    present = {p: "Normal" for p in river if p not in ("MANGGARAI", "KATULAMPA", "DEPOK")}
+    daily = _daily()
+    daily["water_d1"].update({"w_manggarai": 2.0, "w_upstream": 1.0})
+    f = decision_layer.city_features(daily, _posts(present), now=NOON)
+    assert f["w_manggarai_now"] == 2.0 and f["w_upstream_now"] == 1.0
+    f = decision_layer.city_features(daily, _posts({**present, "MANGGARAI": "Normal"}), now=NOON)
+    assert f["w_manggarai_now"] == 0.0  # a reading now wins over yesterday
+
+
 def test_decide_needs_the_posts_and_a_layer_for_the_lag():
     river = sorted(dfe.RIVER_POSTS)
     assert decision_layer.decide(_daily(lag=9), _posts({p: "Normal" for p in river})) is None
@@ -185,3 +197,21 @@ def test_wilayah_status_per_kota():
     assert decision_layer.decide_wilayah({**daily, "kecamatan": {}}, _posts(calm), now=NOON) is None
     # A level means the same flood chance for a kota as for Jakarta.
     assert out["thresholds"] == decision_layer.load()["lags"]["1"]["thresholds"]
+
+
+def test_wilayah_with_no_post_reporting_keeps_yesterdays_level_but_not_the_siaga_1_rule():
+    from realtime_native import daily_model
+
+    if not decision_layer.WILAYAH_PATH.exists():
+        pytest.skip("wilayah_layer.json not built")
+    layer = decision_layer.load_wilayah()
+    kec = {k: {"name": v["name"], "probability": 0.01} for k, v in daily_model.load_bundle()["kecamatan"].items()}
+    south = [p for p, w in layer["post_wilayah"].items() if w == "jakarta selatan"]
+    assert south
+    calm = {p: "Normal" for p in sorted(dfe.RIVER_POSTS) if p not in south}
+    daily = {**_daily(), "kecamatan": kec}
+    quiet = decision_layer.decide_wilayah({**daily, "posts_d1": {}}, _posts(calm), now=NOON)["wilayah"]["Jakarta Selatan"]
+    gap = decision_layer.decide_wilayah({**daily, "posts_d1": {p: 3 for p in south}}, _posts(calm), now=NOON)
+    gap = gap["wilayah"]["Jakarta Selatan"]
+    assert gap["score"] >= quiet["score"]  # yesterday's Siaga 1 still counts in the score
+    assert not gap["siaga1_rule"]  # but only a post reporting Siaga 1 now triggers the rule
