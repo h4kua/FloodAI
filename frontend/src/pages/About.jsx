@@ -80,19 +80,20 @@ export default function About({ riskContext = {}, onNavigate }) {
   const { lang } = useApp();
   const id = lang === "id";
   const go = (page) => () => onNavigate?.(page);
+  const dec3 = (v) => (id ? v.toFixed(3).replace(".", ",") : v.toFixed(3));
 
   const start = [
     { page: "home", t: id ? "Cek status Jakarta" : "Check Jakarta's status", d: id ? "Peluang banjir hari ini, dan langkahnya." : "Today's flood chance, and what to do." },
-    { page: "alert", t: id ? "Cari rute aman" : "Find a safe route", d: id ? "Jalan yang menghindari area banjir." : "Roads that avoid flooded areas." },
+    { page: "alert", t: id ? "Cari rute aman" : "Find a safe route", d: id ? "Jalan yang menghindari area rawan banjir." : "Roads that avoid flood-prone areas." },
     { page: "history", t: id ? "Lihat riwayat" : "See the history", d: id ? "Status dan hujan hari-hari lalu." : "Status and rain on past days." },
     { page: "reports", t: id ? "Kirim laporan" : "Send a report", d: id ? "Kabarkan air di sekitar Anda." : "Tell others about the water near you." },
   ];
 
   const levels = [
     { key: "AMAN", d: id ? "Tidak ada tanda banjir. Beraktivitas seperti biasa." : "No sign of flooding. Go about your day." },
-    { key: "WASPADA", d: id ? "Mungkin ada genangan kalau hujan. Belum perlu bersiap; cukup dipantau." : "Some waterlogging is possible if it rains. No need to get ready yet; just keep watch." },
-    { key: "SIAGA", d: id ? "Air sungai tinggi atau genangan cukup mungkin. Mulai bersiap." : "Rivers are high or waterlogging is likely. Start getting ready." },
-    { key: "BAHAYA", d: id ? "Risiko tinggi. Ikuti arahan BPBD. Darurat: 112." : "High risk. Follow BPBD. Emergency: 112." },
+    { key: "WASPADA", d: id ? "Mungkin ada genangan kalau hujan. Belum perlu bersiap; cukup dipantau." : "Some streets may flood if it rains. No need to get ready yet; just keep watch." },
+    { key: "SIAGA", d: id ? "Air sungai tinggi atau genangan cukup mungkin. Mulai bersiap." : "Rivers are high or street flooding is likely. Start getting ready." },
+    { key: "BAHAYA", d: id ? "Peluang banjir sangat tinggi. Ikuti arahan BPBD. Darurat: 112." : "Very high chance of flooding. Follow BPBD. Emergency: 112." },
   ];
 
   return (
@@ -103,7 +104,7 @@ export default function About({ riskContext = {}, onNavigate }) {
           <p className="page-sub">
             {id
               ? "Memperkirakan banjir di Jakarta dan menunjukkan jalan yang menghindari genangan."
-              : "Estimating flooding in Jakarta and showing roads that avoid waterlogging."}
+              : "Estimating flooding in Jakarta and showing roads that avoid flooded areas."}
           </p>
         </div>
       </div>
@@ -138,12 +139,12 @@ export default function About({ riskContext = {}, onNavigate }) {
                   : "Every 15 minutes we read river-post water levels, weather and BMKG warnings."}
             </li>
             <li>
-              {id ? "Model menghitung peluang genangan tiap kecamatan dari hujan satelit beberapa hari terakhir, dilatih dengan catatan BPBD 2013–2025."
-                  : "A model estimates each kecamatan's waterlogging chance from recent satellite rain, trained on BPBD records from 2013–2025."}
+              {id ? "Model menghitung peluang genangan di tiap kecamatan dari hujan satelit beberapa hari terakhir. Model ini belajar dari catatan banjir BPBD 2013 sampai 2025."
+                  : "A model estimates the chance of flooding in each district (kecamatan) from the last few days of satellite rain. It learned from BPBD flood records from 2013 to 2025."}
             </li>
             <li>
-              {id ? "Hasilnya digabung dengan status pos sungai menjadi satu status untuk Jakarta. Pos sungai di Siaga 1 selalu berarti peluang Sangat tinggi."
-                  : "That is combined with the river posts into one status for Jakarta. A river post at Siaga 1 always means Very high."}
+              {id ? "Hasilnya digabung dengan status pos sungai menjadi satu status untuk Jakarta. Kalau ada pos sungai di Siaga 1, statusnya selalu Sangat tinggi."
+                  : "That is combined with the river posts into one status for Jakarta. If a river post is at Siaga 1, the status is always Very high."}
             </li>
           </ol>
           <p className="doc-aside">
@@ -163,7 +164,7 @@ export default function About({ riskContext = {}, onNavigate }) {
             ] : [
               "We tested it on past years. When one flood day is set beside one day without a flood, the flood day gets the higher chance about 8 times in 10.",
               "From January to May 2026 it caught 6 in 10 flood days. That is as good as the simple rule of thumb \"rain over the last 7 days\". The two largest floods (29 Jan and 8 Mar) were missed.",
-              "The chance is usually small, around 10 to 40%. It is the chance of waterlogging in one kecamatan, not of a big flood.",
+              "The chance is usually small, around 10 to 40%. It is the chance of some flooding in one district, not of a big flood.",
               "In the rainy season, Medium shows almost every day. Think of it as a gentle reminder.",
               "Want to see how it did? The track record on the History page checks the site's status each day against flood news.",
             ]).map((text) => <li key={text}>{text}</li>)}
@@ -173,12 +174,12 @@ export default function About({ riskContext = {}, onNavigate }) {
         <Doc id="about-know" title={id ? "Penting diketahui" : "Good to know"}>
           <ul className="doc-list">
             {(id ? [
-              "Alat bantu, bukan pengganti info resmi BPBD, BMKG, atau BNPB.",
+              "Situs ini membantu, tapi tidak menggantikan info resmi BPBD, BMKG, atau BNPB.",
               "Rute Aman adalah perkiraan dari titik rawan BPBD, bukan kondisi jalan langsung. Cek sendiri sebelum berangkat.",
               "Laporan warga belum diverifikasi dan tidak mengubah status resmi.",
             ] : [
-              "An aid, not a replacement for official BPBD, BMKG or BNPB information.",
-              "Safe Route is an estimate from BPBD flood-prone points, not live road conditions. Check it yourself before you go.",
+              "It helps, but it does not replace official BPBD, BMKG or BNPB information.",
+              "Safe route is an estimate from BPBD flood-prone points, not live road conditions. Check the road yourself before you go.",
               "Community reports are unverified and never change the official status.",
             ]).map((text) => <li key={text}>{text}</li>)}
           </ul>
@@ -186,10 +187,10 @@ export default function About({ riskContext = {}, onNavigate }) {
 
         <Doc id="about-team" title={id ? "Tim pengembang" : "The team"}>
           <div className="team-grid">
-            <TeamCard role={id ? "Ketua Project" : "Project Lead"} roleType="lead" name="Juan Javier SZ" linkedin="https://www.linkedin.com/in/juanjaviersz/" />
-            <TeamCard role={id ? "Anggota Tim" : "Team Member"} roleType="member" name="Jessen Wijaya Agussalim" linkedin="https://www.linkedin.com/in/jessen-wijaya-agussalim" />
-            <TeamCard role={id ? "Anggota Tim" : "Team Member"} roleType="member" name="Chahniyan Regina Kasih" linkedin="https://www.linkedin.com/in/chahniyan-regina-kasih-227808280" />
-            <TeamCard role={id ? "Anggota Tim" : "Team Member"} roleType="member" name="Christopher Patrick" linkedin="https://www.linkedin.com/in/christopherpatrick-gunawan" />
+            <TeamCard role={id ? "Ketua proyek" : "Project lead"} roleType="lead" name="Juan Javier SZ" linkedin="https://www.linkedin.com/in/juanjaviersz/" />
+            <TeamCard role={id ? "Anggota tim" : "Team member"} roleType="member" name="Jessen Wijaya Agussalim" linkedin="https://www.linkedin.com/in/jessen-wijaya-agussalim" />
+            <TeamCard role={id ? "Anggota tim" : "Team member"} roleType="member" name="Chahniyan Regina Kasih" linkedin="https://www.linkedin.com/in/chahniyan-regina-kasih-227808280" />
+            <TeamCard role={id ? "Anggota tim" : "Team member"} roleType="member" name="Christopher Patrick" linkedin="https://www.linkedin.com/in/christopherpatrick-gunawan" />
           </div>
         </Doc>
       </div>
@@ -211,12 +212,12 @@ export default function About({ riskContext = {}, onNavigate }) {
                 : "Year-by-year test: for 2019, 2020, 2021 and 2025 the model was trained only on earlier years and then checked on that year against the flood days BPBD recorded. Figures are for the Jakarta decision model, compared with the old rules (river-post status + daily model)."}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-              <MetricBar label="AUC-ROC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.789} color="var(--safe)" format={(v) => v.toFixed(3)} />
+              <MetricBar label="AUC-ROC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.789} color="var(--safe)" format={dec3} />
               <MetricBar label={id ? "Presisi status Tinggi" : "High precision"} hint={id ? "(aturan lama 73%)" : "(old rules 73%)"} value={0.772} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
               <MetricBar label={id ? "Banjir tertangkap di Tinggi" : "Floods caught at High"} hint={id ? "(aturan lama 13%)" : "(old rules 13%)"} value={0.228} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
               <MetricBar label={id ? "Presisi status Sangat tinggi" : "Very high precision"} hint={id ? "(aturan lama 76%)" : "(old rules 76%)"} value={0.83} color="var(--s1)" format={(v) => `${(v * 100).toFixed(0)}%`} />
-              <MetricBar label={id ? "Model harian per kecamatan" : "Daily kecamatan model"} hint="(2023–2025)" value={0.836} color="var(--cyan)" format={(v) => v.toFixed(3)} />
-              <MetricBar label={id ? "Model harian, uji 2026 (berita)" : "Daily model, 2026 test (news)"} hint={id ? "(hujan 7 hari saja 0,821)" : "(7-day rain alone 0.821)"} value={0.844} color="var(--cyan)" format={(v) => v.toFixed(3)} />
+              <MetricBar label={id ? "Model harian per kecamatan" : "Daily kecamatan model"} hint="(2023–2025)" value={0.836} color="var(--cyan)" format={dec3} />
+              <MetricBar label={id ? "Model harian, uji 2026 (berita)" : "Daily model, 2026 test (news)"} hint={id ? "(hujan 7 hari saja 0,821)" : "(7-day rain alone 0.821)"} value={0.844} color="var(--cyan)" format={dec3} />
             </div>
             <ul className="doc-list" style={{ marginTop: "1rem" }}>
               <li>
@@ -246,7 +247,7 @@ export default function About({ riskContext = {}, onNavigate }) {
               desc={id ? "Suhu, kelembapan, dan curah hujan saat ini." : "Current temperature, humidity and rainfall."} />
             <Row tag="BPBD" title={id ? "Data historis banjir" : "Historical flood data"}
               desc={id ? "Tanggal genangan per kelurahan 2013–2025 untuk melatih dan menguji model, dan titik rawan banjir untuk peta dan Cek daerahku. Berita detik.com yang mengutip BPBD dipakai untuk menguji 2026."
-                       : "Waterlogging dates per kelurahan 2013–2025 to train and test the models, and flood-prone points for the maps and Check my area. detik.com news quoting BPBD tests 2026."} />
+                       : "Flood dates per kelurahan 2013–2025 to train and test the models, and flood-prone points for the maps and Check my area. detik.com news quoting BPBD is used to test 2026."} />
             <Row tag="OSM" title={id ? "Peta, rute, dan tempat aman" : "Maps, routes and safe places"}
               desc={id ? "OpenStreetMap dan OSRM untuk rute; calon tempat aman dari survei OSM/InAWARE, bukan daftar resmi. Navigasi diteruskan ke Google Maps."
                        : "OpenStreetMap and OSRM for routes; candidate safe places from the OSM/InAWARE survey, not an official list. Navigation is handed to Google Maps."} />
@@ -257,15 +258,15 @@ export default function About({ riskContext = {}, onNavigate }) {
 
           <Doc id="tech-model" title={id ? "Model & AI" : "Model & AI"}>
             <Row tag={id ? "Harian" : "Daily"} title={id ? "Model harian per kecamatan (XGBoost)" : "Daily kecamatan model (XGBoost)"}
-              desc={id ? "Hujan satelit beberapa hari terakhir, hujan di hulu, musim, riwayat banjir dan ketinggian tanah → peluang genangan tiap kecamatan hari ini. Diperbarui tiap 30 menit."
-                       : "Satellite rain of the last few days, upstream rain, season, flood history and elevation → today's chance of waterlogging in each kecamatan. Updated every 30 minutes."} />
+              desc={id ? "Memakai hujan satelit beberapa hari terakhir, hujan di hulu, musim, riwayat banjir dan ketinggian tanah untuk menghitung peluang genangan tiap kecamatan hari ini. Diperbarui tiap 30 menit."
+                       : "Uses satellite rain of the last few days, upstream rain, the season, flood history and elevation to give today's chance of flooding in each kecamatan. Updated every 30 minutes."} />
             <Row tag={id ? "Keputusan" : "Decision"} title={id ? "Model keputusan (XGBoost monoton)" : "Decision model (monotone XGBoost)"}
               desc={id ? "Menggabungkan peluang model harian, status pos sungai sekarang dan kemarin, dan hujan hari ini menjadi peluang untuk Jakarta. Ambang Sedang (20%), Tinggi (65%) dan Sangat tinggi (79%) dipelajari dari data. Status pos yang lebih tinggi atau hujan yang lebih deras tidak pernah menurunkan risiko."
                        : "Combines the daily model's chance, the river posts now and yesterday and today's rain into a chance for Jakarta. The Medium (20%), High (65%) and Very high (79%) thresholds are learned from data. A higher post status or heavier rain can never lower the risk."} />
             <Row tag={id ? "Aturan" : "Rules"} title={id ? "Aturan pengaman" : "Safety rules"}
-              desc={id ? "Data rusak → Tidak diketahui; pos di Siaga 1 → Sangat tinggi; pos yang sudah di Siaga 2 atau lebih dan naik lebih dari 10% batas Siaga 1 di antara dua bacaan → Sangat tinggi; peringatan BMKG parah → minimal Tinggi. Kenaikan di pos yang masih rendah dan di pos pintu air (Jembatan Merah, Istiqlal, Hek) tidak dihitung (kesalahan 24–25 dan 27–30 Nov 2026 sudah diperbaiki). Jika data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
-                       : "Broken data → Unknown; a post at Siaga 1 → Very high; a post already at Siaga 2 or higher that rises by more than 10% of its Siaga 1 limit between two readings → Very high; a severe BMKG warning → at least High. A rise at a post that is still low or at a gate post (Jembatan Merah, Istiqlal, Hek) does not count (the 24–25 and 27–30 Nov 2026 errors were fixed). When the model's data is incomplete, the old 10-layer rules decide."} />
-            <Row tag="LLM" title="Groq — Qwen3 (qwen3.8-27b)"
+              desc={id ? "Kalau data rusak, kosong atau lebih tua dari 60 menit, status menjadi Tidak diketahui, bukan Rendah. Pos di Siaga 1 membuat status Sangat tinggi, begitu juga pos di Siaga 2 atau lebih yang naik lebih dari 10% batas Siaga 1 di antara dua bacaan. Peringatan cuaca parah dari BMKG membuat status minimal Tinggi. Kenaikan di pos yang masih rendah dan di pos pintu air (Jembatan Merah, Istiqlal, Hek) tidak dihitung; kesalahan 24-25 dan 27-30 Nov 2026 karena hal ini sudah diperbaiki. Bacaan pos yang macet atau mustahil disisihkan dan tampil abu-abu di peta. Status boleh naik seketika, tapi baru turun setelah dua bacaan berturut-turut lebih rendah. Kalau data model belum lengkap, 10 lapisan aturan lama yang memutuskan."
+                       : "If the data is broken, empty or more than 60 minutes old, the status is Unknown, never Low. A post at Siaga 1 makes the status Very high, and so does a post at Siaga 2 or higher that rises by more than 10% of its Siaga 1 limit between two readings. A severe BMKG weather warning makes it at least High. A rise at a post that is still low, or at a gate post (Jembatan Merah, Istiqlal, Hek), does not count; the errors of 24-25 and 27-30 Nov 2026 that this caused are fixed. Frozen or impossible post readings are set aside and shown grey on the map. The status can rise at once but drops only after two lower readings in a row. When the model's data is incomplete, the old 10-layer rules decide."} />
+            <Row tag="LLM" title="Groq, Qwen3 (qwen3.8-27b)"
               desc={id ? "Menulis penjelasan dan menjawab chat. Tidak ikut menentukan status; jika gagal, dipakai template tetap." : "Writes explanations and answers chat. It does not decide the status; a fixed template is used if it fails."} />
           </Doc>
 

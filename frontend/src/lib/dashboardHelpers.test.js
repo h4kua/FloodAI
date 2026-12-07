@@ -41,6 +41,18 @@ test("an Aman status explains a chronic post at Siaga 3 instead of calling it a 
   assert.match(other, /Air di 1 dari 2 pos pantau mulai tinggi/);
 });
 
+test("a chronic post at Siaga 2 does not read as a warning on a Rendah status", () => {
+  const stations = [
+    { nama: "P.A. Cengkareng Drain", ratio: 0.8, status_siaga: "Status : Siaga 2", chronic: true },
+    { nama: "P.A. Manggarai 2", ratio: 0.3, status_siaga: "Status : Normal" },
+  ];
+  const id = buildStatusDesc({ level: "aman", stations }, true);
+  assert.match(id, /Cengkareng Drain memang sering di Siaga 2, jadi tidak menaikkan status Jakarta/);
+  assert.doesNotMatch(id, /mendekati batas siaga/);
+  const real = buildStatusDesc({ level: "aman", stations: [{ ...stations[0], chronic: false }, stations[1]] }, true);
+  assert.match(real, /1 pos pantau sudah mendekati batas siaga/);
+});
+
 test("the daily model card lists the highest chances first", () => {
   const daily = { kecamatan: {
     a: { name: "Cakung", probability: 0.02, risk_level: "SAFE" },

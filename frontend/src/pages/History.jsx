@@ -29,7 +29,7 @@ const BAND_COLOR = ["var(--safe)", "var(--wsp)", "var(--s2)", "var(--s1)"];
 const BAND_NAME = ["Normal", "Siaga 3", "Siaga 2", "Siaga 1"];
 const CHART_NOTE = {
   id: "Cara membaca grafik: garisnya adalah peluang ada genangan di setidaknya satu kecamatan Jakarta. Garis mendatar menandai batas tiap status. Bagian berwarna menandai jam saat aturan keselamatan menaikkan status, dan pita di bawah adalah status yang tampil di situs.",
-  en: "How to read the chart: the line is the chance of waterlogging in at least one Jakarta kecamatan. The flat lines mark where each status starts. Coloured blocks mark the hours a safety rule raised the status, and the band at the bottom is the status the site showed.",
+  en: "How to read the chart: the line is the chance of some flooding in at least one Jakarta district. The flat lines mark where each status starts. Coloured blocks mark the hours a safety rule raised the status, and the band at the bottom is the status the site showed.",
 };
 
 // Days whose recorded status is known to be wrong, with the reason: shown under the day instead of rewriting the log.
@@ -198,8 +198,8 @@ export default function History() {
   const summary = !logged
     ? (isId ? "Belum ada data untuk rentang ini." : "No data for this range yet.")
     : isId
-      ? `Dalam ${logged} hari terakhir, peluang banjir Rendah sepanjang hari pada ${dayCounts.SAFE} hari.${hot ? ` Ada ${hot} hari yang sempat Tinggi atau Sangat tinggi${hotErr ? `, tapi ${hotErr} di antaranya karena kesalahan sistem kami yang sudah diperbaiki` : ""}.` : ""}`
-      : `In the last ${logged} days, the flood chance stayed Low all day on ${dayCounts.SAFE}.${hot ? ` ${hot} days reached High or Very high${hotErr ? `, but ${hotErr} of those came from mistakes in our system, now fixed` : ""}.` : ""}`;
+      ? `Dalam ${logged} hari terakhir, ${dayCounts.SAFE ? `peluang banjir Rendah sepanjang hari pada ${dayCounts.SAFE} hari` : "tidak ada hari yang Rendah sepanjang hari"}.${hot ? ` Ada ${hot} hari yang sempat Tinggi atau Sangat tinggi${hotErr ? `, tapi ${hotErr} di antaranya karena kesalahan sistem kami yang sudah diperbaiki` : ""}.` : ""}`
+      : `In the last ${logged} days, ${dayCounts.SAFE ? `the flood chance stayed Low all day on ${dayCounts.SAFE}` : "no day stayed Low all day"}.${hot ? ` ${hot} days reached High or Very high${hotErr ? `, but ${hotErr} of those came from mistakes in our system, now fixed` : ""}.` : ""}`;
 
   // Rekam jejak: the days the news reported a flood, against what the site showed (scripts/build_flood_reports.py).
   const track = useMemo(() => trackRecord(keys, byDay, floodReports, KNOWN_ISSUES), [keys, byDay]);
@@ -405,7 +405,7 @@ export default function History() {
                         ? (isId
                           ? `Status ini naik karena ${siaga1Posts.length ? `air di pos ${listWords(siaga1Posts, true)} sudah mencapai Siaga 1, batas paling atas` : "air di salah satu pos sungai naik cepat, atau BMKG mengeluarkan peringatan cuaca"}. Dalam keadaan seperti itu situs langsung menaikkan status tanpa menunggu hitungan peluang, jadi garis di grafik bisa saja tetap rendah. Bagian berwarna di grafik menandai jam-jam itu.`
                           : `The status went up because ${siaga1Posts.length ? `the water at ${listWords(siaga1Posts, false)} reached Siaga 1, the top level` : "the water at a river post rose fast, or BMKG issued a weather warning"}. When that happens the site raises the status straight away without waiting for the chance, so the line in the chart can stay low. The coloured parts of the chart mark those hours.`)
-                        : (isId ? `Peluang paling tinggi hari itu ${formatChance(sel.peak)}, yaitu peluang ada genangan di setidaknya satu kecamatan Jakarta.` : `The highest chance that day was ${formatChance(sel.peak)}: the chance of waterlogging in at least one Jakarta kecamatan.`)}
+                        : (isId ? `Peluang paling tinggi hari itu ${formatChance(sel.peak)}, yaitu peluang ada genangan di setidaknya satu kecamatan Jakarta.` : `The highest chance that day was ${formatChance(sel.peak)}: the chance of some flooding in at least one Jakarta district.`)}
                     </p>
                   )}
                   {KNOWN_ISSUES[selected] && (

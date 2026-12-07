@@ -1530,7 +1530,7 @@ button, input, select, textarea { font-family: inherit; }
   .wx-key { max-width: none; }
   .wx-card { gap: 4px; padding: 2px 8px 2px 4px; border-radius: 12px; }
   .wx-ico svg { width: 26px; height: 22px; }
-  .wx-txt b { font-size: 11px; }
+  .wx-txt b { font-size: 12px; }
   /* On a phone the card is the kota and its temperature; the weather words are in the details */
   .wx-txt small { display: none; }
 }

@@ -37,9 +37,9 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (750, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (43: flood roads, shelter ranking,
+- Tests: `tests/` (750, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (44: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
-  track record against news reports)
+  track record against news reports, chronic Siaga 2 posts not read as a warning)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
   onboarding guide `components/OnboardingTour.jsx` (13 steps, reopened from the top-bar "?"); charts are plain SVG
   (`components/charts.jsx`, no chart library)
@@ -218,6 +218,12 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-07 (local commit, not pushed): frontend copy pass for residents. Plain words in both languages (no
+  "waterlogging", no "Alert 1/2/3": posts say Siaga 1/2/3 in English too; no dashes or arrows in UI text), unused
+  translation keys removed (`lib/translations.js`), the safety rules on Tentang written as sentences, the offline chat
+  (`lib/floodAgent.js`) describes the current pages. Bug: on a Rendah status the Beranda counted a chronic post at Siaga 2
+  as "mendekati batas siaga"; `buildStatusDesc` now says such posts are often high and do not raise the status (test
+  added). Phone weather cards on the map 11 -> 12 px. Backend texts (`risk_interpretation`, Telegram) not changed.
 - 2026-12-06 (v1.0.4, local commit, not pushed): (1) Host header: `TrustedHostMiddleware` had `allowed_hosts=["*"]` since
   the May refactor (`ALLOWED_HOSTS` was read nowhere). `api/main._allowed_hosts`: `ALLOWED_HOSTS` (comma list) wins; on Fly
   the default is `<FLY_APP_NAME>.fly.dev` + localhost + 127.0.0.1, so another Host gets 400; locally `*` (the local `.env`

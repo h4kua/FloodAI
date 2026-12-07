@@ -29,21 +29,21 @@ const STEPS = (id) => [
     title: id ? "Selamat datang di deFlood.ai" : "Welcome to deFlood.ai",
     desc: id
       ? "Panduan singkat ini menunjukkan cara membaca status banjir, mencari jalan yang menghindari banjir, dan mengirim laporan. Sekitar satu menit."
-      : "This short guide shows how to read the flood status, find an evacuation route and send a report. About a minute.",
+      : "This short guide shows how to read the flood status, find a route around flooding and send a report. About a minute.",
   },
   {
     key: "status", selector: ".status-hero", icon: Icons.gauge, accent: "var(--s2)",
     title: id ? "Status Jakarta saat ini" : "Jakarta's status now",
     desc: id
-      ? "Peluang banjir Jakarta: Rendah, Sedang, Tinggi, atau Sangat tinggi. Diperbarui tiap 15 menit dari pos pantau air DSDA, cuaca, dan peringatan BMKG. Kotak kecilnya menghitung pos pantau per status."
-      : "Jakarta's flood chance: Low, Medium, High or Very high. Updated every 15 minutes from DSDA water posts, the weather and BMKG warnings. The small panel counts the posts at each status.",
+      ? "Peluang banjir Jakarta: Rendah, Sedang, Tinggi, atau Sangat tinggi. Diperbarui tiap 15 menit dari pos pantau air Dinas SDA DKI, cuaca, dan peringatan BMKG. Kotak kecilnya menghitung pos pantau per status."
+      : "Jakarta's flood chance: Low, Medium, High or Very high. Updated every 15 minutes from the city's water posts, the weather and BMKG warnings. The small panel counts the posts at each status.",
   },
   {
     key: "area", selector: ".area-check-form", icon: Icons.map, accent: "var(--cyan)",
     title: id ? "Cek daerahku" : "Check my area",
     desc: id
       ? "Ketik kelurahan atau kecamatan Anda, atau tekan Pakai lokasi saya. Muncul peluang genangan hari ini, riwayat banjir di sana, pos air dan tempat aman terdekat."
-      : "Type your kelurahan or kecamatan, or tap Use my location. You get today's chance of waterlogging, its flood history, and the nearest water posts and safe places.",
+      : "Type your kelurahan or kecamatan, or tap Use my location. You get today's chance of flooding there, its flood history, and the nearest water posts and safe places.",
   },
   {
     key: "wilayah", selector: ".wilayah-status-list", icon: Icons.grid, accent: "var(--wsp)",

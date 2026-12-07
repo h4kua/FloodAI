@@ -306,7 +306,7 @@ export default function Reports({ riskLevel = "waspada", rainfall = 0, focusRepo
             <p>
               {isId
                 ? "Biasanya ini berarti tidak ada genangan yang dilaporkan. Kalau air mulai naik di sekitar Anda, kabari warga lain di sini."
-                : "Usually this means no waterlogging has been reported. If water starts rising near you, tell others here."}
+                : "Usually this means no flooding has been reported. If water starts rising near you, tell others here."}
             </p>
             <ul>
               {(isId

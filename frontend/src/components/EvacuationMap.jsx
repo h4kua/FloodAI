@@ -300,9 +300,9 @@ export default function EvacuationMap({ origin = null, dest = null, floodPoints 
                     : `${metersToKm(chosen.riskyM)} passes flood-prone areas`}
                   {riskyOnlyAtEnds(chosen.runs)
                     ? (isId
-                      ? " — hanya di dekat titik awal atau tujuan, yang sendiri berada di area rawan, jadi tidak bisa dihindari."
-                      : " — only near the start or the destination, which lie in a flood-prone area themselves, so it cannot be avoided.")
-                    : scored.length > 1 && (isId ? " — rute lain lebih rawan." : " — the other routes are riskier.")}
+                      ? ", tapi hanya di dekat titik awal atau tujuan, yang memang berada di area rawan, jadi tidak bisa dihindari."
+                      : ", but only near the start or the destination, which lie in a flood-prone area themselves, so it cannot be avoided.")
+                    : scored.length > 1 && (isId ? ". Rute lain lebih rawan." : ". The other routes are riskier.")}
                 </p>
               ) : (
                 <p className="route-summary-safe">

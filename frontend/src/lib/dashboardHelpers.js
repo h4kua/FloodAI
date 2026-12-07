@@ -218,7 +218,7 @@ export function buildStatusDesc(riskData, isId) {
   // 42 kecamatan has a recorded one today.
   const lNote = learned
     ? (isId ? ` Peluang ada genangan di salah satu kecamatan hari ini sekitar ${formatChance(learned.score)}.`
-            : ` The chance of waterlogging in at least one kecamatan today is about ${formatChance(learned.score)}.`)
+            : ` The chance of some flooding in at least one district today is about ${formatChance(learned.score)}.`)
     : "";
 
   if (level === "unknown") {
@@ -270,25 +270,26 @@ export function buildStatusDesc(riskData, isId) {
   // aman — only claim "all normal" when every post really is below Waspada,
   // so the sentence agrees with the per-wilayah badges right below it.
   const totalSt   = stations.length;
-  const alertSt   = s1.length + s2.length;
-  // Posts the backend marks `chronic` sit at Siaga 3 most of the time (Cengkareng Drain, two sea posts),
-  // so their Siaga 3 does not raise the city status; say so instead of listing them as a warning.
+  // Posts the backend marks `chronic` sit high most of the time (Cengkareng Drain, two sea posts), so their
+  // Siaga 2/3 does not raise the city status; say so instead of listing them as a warning.
+  const alertSt   = s1.length + s2.filter(s => !s.chronic).length;
   const waspadaPosts = stations.filter(s => postRiskLevel(s) === "WASPADA");
-  const usualPosts = waspadaPosts.filter(s => s.chronic);
-  const waspadaSt = waspadaPosts.length - usualPosts.length;
-  const usualNames = usualPosts.map(s => cleanStationName(s.nama)).join(", ");
-  const usualNote = usualPosts.length === 0
+  const waspadaSt = waspadaPosts.filter(s => !s.chronic).length;
+  const usualBands = [[2, s2.filter(s => s.chronic)], [3, waspadaPosts.filter(s => s.chronic)]].filter(([, p]) => p.length);
+  const usualCount = usualBands.reduce((n, [, p]) => n + p.length, 0);
+  const names = (posts) => posts.map(s => cleanStationName(s.nama)).join(", ");
+  const usualNote = usualCount === 0
     ? ""
     : (isId
-        ? ` ${usualNames} memang sering di Siaga 3, jadi tidak menaikkan status Jakarta.`
-        : ` ${usualNames} ${usualPosts.length > 1 ? "are" : "is"} often at Siaga 3, so ${usualPosts.length > 1 ? "they do" : "it does"} not raise Jakarta's status.`);
+        ? ` ${usualBands.map(([b, p]) => `${names(p)} memang sering di Siaga ${b}`).join(", dan ")}, jadi tidak menaikkan status Jakarta.`
+        : ` ${usualBands.map(([b, p]) => `${names(p)} ${p.length > 1 ? "are" : "is"} often at Siaga ${b}`).join(", and ")}, so ${usualCount > 1 ? "they do" : "it does"} not raise Jakarta's status.`);
   const sNote = totalSt === 0
     ? ""
     : alertSt > 0
-    ? (isId ? ` Tapi ${alertSt} pos pantau sudah mendekati batas siaga — pantau terus.` : ` But ${postsEn(alertSt)} close to the alert limit — keep watching.`)
+    ? (isId ? ` Tapi ${alertSt} pos pantau sudah mendekati batas siaga, jadi pantau terus.` : ` But ${postsEn(alertSt)} close to the alert limit, so keep watching.`) + usualNote
     : waspadaSt > 0
-    ? (isId ? ` Air di ${waspadaSt} dari ${totalSt} pos pantau mulai tinggi (Siaga 3), tapi belum mendekati batas siaga.` : ` Water is getting high at ${waspadaSt} of ${totalSt} posts (Alert 3), but not near the alert limit.`) + usualNote
-    : usualPosts.length > 0
+    ? (isId ? ` Air di ${waspadaSt} dari ${totalSt} pos pantau mulai tinggi (Siaga 3), tapi belum mendekati batas siaga.` : ` Water is getting high at ${waspadaSt} of ${totalSt} posts (Siaga 3), but not near the alert limit.`) + usualNote
+    : usualCount > 0
     ? usualNote
     : (isId ? ` Semua ${totalSt} pos pantau dalam batas normal.` : ` All ${totalSt} monitoring posts are normal.`);
   // When the model input is statistically unusual (isOutlier && WLR < 0.75),
@@ -298,8 +299,8 @@ export function buildStatusDesc(riskData, isId) {
     ? (isId ? " Ada data yang sedikit tidak biasa, jadi tetap pantau sesekali." : " Some data looks a little unusual, so check back now and then.")
     : "";
   return isId
-    ? `Jakarta saat ini aman dari banjir.${sNote}${closing}`
-    : `Jakarta is currently safe from flooding.${sNote}${closing}`;
+    ? `Peluang banjir di Jakarta saat ini rendah.${sNote}${closing}`
+    : `The chance of flooding in Jakarta is low right now.${sNote}${closing}`;
 }
 
 // Infer Jakarta wilayah from lat/lon when backend wilayah field is absent.

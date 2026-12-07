@@ -82,7 +82,7 @@ export default function Home({ setRiskContext, riskLevel }) {
   const realSiaga2  = useMemo(() => stations.filter(s => postRiskLevel(s) === "SIAGA_2" && !s.chronic).length, [stations]);
   const usualSiaga2 = useMemo(() => stations.filter(s => postRiskLevel(s) === "SIAGA_2" && s.chronic).length, [stations]);
 
-  if (loading) return <LoadingSpinner message="Mengambil data realtime..." />;
+  if (loading) return <LoadingSpinner message="Memuat data terbaru..." />;
 
   if (error) return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.75rem", padding: "3rem 1rem", textAlign: "center" }}>

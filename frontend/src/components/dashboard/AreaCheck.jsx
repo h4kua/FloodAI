@@ -225,8 +225,8 @@ export default function AreaCheck({ riskData }) {
       {chosen && (
         <p className="area-check-foot">
           {isId
-            ? "Riwayat = hari banjir menurut BPBD (2023–2025 belum lengkap)."
-            : "History = flood days per BPBD (2023–2025 incomplete)."}
+            ? "Riwayat dihitung dari hari banjir yang dicatat BPBD. Catatan 2023–2025 belum lengkap."
+            : "History counts the flood days BPBD recorded. The 2023–2025 records are incomplete."}
         </p>
       )}
     </section>

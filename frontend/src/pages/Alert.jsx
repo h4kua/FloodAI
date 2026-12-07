@@ -20,12 +20,12 @@ async function geocodeAddress(address) {
       headers: { "Accept-Language": "id", "User-Agent": "deFlood.ai/1.0" },
       signal: controller.signal,
     });
-    if (!res.ok) throw new Error("Geocoding gagal");
+    if (!res.ok) throw new Error("Alamat gagal dicari. Coba lagi.");
     const data = await res.json();
     if (!data.length) throw new Error("Alamat tidak ditemukan. Coba tambahkan kelurahan atau kecamatan.");
     return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
   } catch (err) {
-    if (err.name === "AbortError") throw new Error("Pencarian alamat timeout. Coba lagi.");
+    if (err.name === "AbortError") throw new Error("Pencarian alamat terlalu lama. Coba lagi.");
     throw err;
   } finally {
     clearTimeout(timer);
@@ -328,7 +328,7 @@ export default function Alert({ riskLevel = "waspada", rainfall = 0 }) {
 
   const handleLocateMe = () => {
     if (!navigator.geolocation) {
-      setLocateError(lang === "en" ? "Geolocation not supported by your browser." : "Browser tidak mendukung geolocation.");
+      setLocateError(lang === "en" ? "This browser cannot read your location." : "Browser ini tidak bisa membaca lokasi.");
       return;
     }
     setLocating(true);
@@ -428,7 +428,7 @@ export default function Alert({ riskLevel = "waspada", rainfall = 0 }) {
           className={`risk-badge badge-${{ aman: "ok", waspada: "wsp", siaga: "s2", bahaya: "s1", unknown: "unknown" }[riskLevel] ?? "wsp"}`}
           style={{ fontSize: "0.85rem", padding: "0.35rem 0.7rem" }}
         >
-          Status: {config.label}
+          {lang === "en" ? "Flood chance" : "Peluang banjir"}: {config.label}
         </span>
       </div>
 
@@ -507,7 +507,7 @@ export default function Alert({ riskLevel = "waspada", rainfall = 0 }) {
               <div className="route-field">
                 <select id="route-to" className="route-select" value={destValue} onChange={handleDestChange}>
                   <option value={HOME_OPTION}>
-                    {home ? `${lang === "en" ? "Home" : "Rumah"} — ${shortPlace(home.name)}` : (lang === "en" ? "Home…" : "Rumah…")}
+                    {home ? `${lang === "en" ? "Home" : "Rumah"}: ${shortPlace(home.name)}` : (lang === "en" ? "Home…" : "Rumah…")}
                   </option>
                   <option value={OTHER_OPTION}>
                     {other ? `${shortPlace(other.name)}` : (lang === "en" ? "Another place…" : "Tujuan lain…")}
@@ -619,7 +619,7 @@ export default function Alert({ riskLevel = "waspada", rainfall = 0 }) {
               </>
             )}
             <li><i className="dot" style={{ background: "#e0a400", boxShadow: "0 0 0 1.5px var(--text)" }} />
-              {lang === "en" ? "Water-level post (colour = its status, as on the home map)" : "Pos pantau (warna = statusnya, sama seperti peta beranda)"}</li>
+              {lang === "en" ? "Water-level post, coloured by its status as on the home map" : "Pos pantau, warnanya sesuai status seperti di peta Beranda"}</li>
             <li><i className="area" style={{ borderColor: EVAC_COLORS.risky }} />
               {lang === "en" ? "Active flood-prone area (red circle)" : "Area rawan banjir yang aktif (lingkaran merah)"}</li>
           </ul>

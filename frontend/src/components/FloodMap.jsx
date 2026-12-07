@@ -219,7 +219,7 @@ export default function FloodMap({ riskScore = 45, stations = [], setAside = [],
         <div className="legend-row">
           <span className="legend-dot" style={{ background: "rgba(200, 16, 46, 0.12)", border: `1.5px solid ${AREA_COLOR}` }} />
           {floodPoints.length > 0
-            ? (isId ? `Kemungkinan banjir: pos Siaga 2/1 (${floodPoints.length})` : `Flood likely: post at Alert 2/1 (${floodPoints.length})`)
+            ? (isId ? `Kemungkinan banjir: pos Siaga 2/1 (${floodPoints.length})` : `Flood likely: post at Siaga 2/1 (${floodPoints.length})`)
             : (isId ? "Tidak ada area kemungkinan banjir" : "No area where a flood is likely")}
         </div>
         {/* Flood-prone overlay toggle — single compact line, no second color key */}

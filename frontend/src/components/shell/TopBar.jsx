@@ -69,7 +69,8 @@ export default function TopBar({ page, onNavigate }) {
           className="topbar-toggle"
           data-tour="lang"
           onClick={() => setLang((l) => (l === "id" ? "en" : "id"))}
-          title="Switch language"
+          title={lang === "id" ? "Ganti ke bahasa Inggris" : "Switch to Indonesian"}
+          aria-label={lang === "id" ? "Ganti ke bahasa Inggris" : "Switch to Indonesian"}
         >
           {lang === "id" ? "EN" : "ID"}
         </button>
@@ -77,8 +78,8 @@ export default function TopBar({ page, onNavigate }) {
           className="topbar-toggle"
           data-tour="theme"
           onClick={() => setTheme((th) => (th === "dark" ? "light" : "dark"))}
-          title="Toggle theme"
-          aria-label="Toggle theme"
+          title={lang === "id" ? "Ganti terang/gelap" : "Switch light/dark"}
+          aria-label={lang === "id" ? "Ganti terang/gelap" : "Switch light/dark"}
         >
           {theme === "dark" ? (
             /* sun — click to go light */
