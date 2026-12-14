@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06T19:54+07:00",
+ "generated": "2026-12-14T08:02+07:00",
  "source": "detik.com (mengutip BPBD DKI)",
- "through": "2026-12-05",
+ "through": "2026-12-12",
  "days": {
   "2026-01-12": {
    "first": "09:43",
@@ -605,6 +605,34 @@
      "time": "12:43"
     }
    ]
+  },
+  "2026-12-13": {
+   "first": "16:40",
+   "articles": [
+    {
+     "title": "Sejumlah Wilayah di Jaksel Banjir, Tinggi Air di Pondok Labu Capai 80 Cm",
+     "url": "https://news.detik.com/berita/d-8796334/sejumlah-wilayah-di-jaksel-banjir-tinggi-air-di-pondok-labu-capai-80-cm",
+     "time": "16:40"
+    },
+    {
+     "title": "32 RT di Jaksel Banjir Imbas Hujan Deras, Ketinggian Air Capai 90 Cm",
+     "url": "https://news.detik.com/berita/d-8796477/32-rt-di-jaksel-banjir-imbas-hujan-deras-ketinggian-air-capai-90-cm",
+     "time": "18:46"
+    },
+    {
+     "title": "Hujan Reda, 28 RT di Jaksel Masih Terendam Banjir Malam Ini",
+     "url": "https://news.detik.com/berita/d-8796635/hujan-reda-28-rt-di-jaksel-masih-terendam-banjir-malam-ini",
+     "time": "21:20"
+    }
+   ],
+   "onset": {
+    "time": "13:50",
+    "what_id": "air mulai naik di Pondok Labu menurut BPBD",
+    "what_en": "the water started rising in Pondok Labu according to BPBD",
+    "id": "Genangan di Pondok Labu mulai pukul 13.50 WIB menurut BPBD, lalu meluas ke 32 RT di Jakarta Selatan.",
+    "en": "Flooding in Pondok Labu began at 13:50 WIB according to BPBD, then spread to 32 RT in South Jakarta.",
+    "url": "https://news.detik.com/berita/d-8796334/sejumlah-wilayah-di-jaksel-banjir-tinggi-air-di-pondok-labu-capai-80-cm"
+   }
   }
  }
 }

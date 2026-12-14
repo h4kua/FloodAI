@@ -288,7 +288,8 @@ export function buildStatusDesc(riskData, isId) {
     : alertSt > 0
     ? (isId ? ` Tapi ${alertSt} pos pantau sudah mendekati batas siaga, jadi pantau terus.` : ` But ${postsEn(alertSt)} close to the alert limit, so keep watching.`) + usualNote
     : waspadaSt > 0
-    ? (isId ? ` Air di ${waspadaSt} dari ${totalSt} pos pantau mulai tinggi (Siaga 3), tapi belum mendekati batas siaga.` : ` Water is getting high at ${waspadaSt} of ${totalSt} posts (Siaga 3), but not near the alert limit.`) + usualNote
+    // Count every post at Siaga 3 (chronic ones too), as the post card beside it does; usualNote then names the chronic ones.
+    ? (isId ? ` Air di ${waspadaPosts.length} dari ${totalSt} pos pantau mulai tinggi (Siaga 3), tapi belum mendekati batas siaga.` : ` Water is getting high at ${waspadaPosts.length} of ${totalSt} posts (Siaga 3), but not near the alert limit.`) + usualNote
     : usualCount > 0
     ? usualNote
     : (isId ? ` Semua ${totalSt} pos pantau dalam batas normal.` : ` All ${totalSt} monitoring posts are normal.`);

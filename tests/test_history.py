@@ -181,6 +181,16 @@ def test_after_a_restart_the_daily_model_loads_before_the_first_status(monkeypat
     assert order == ["saved_state", "daily_model", "refresh"]
 
 
+def test_decision_row_names_the_posts_at_siaga_1():
+    st = lambda n, band, chronic=False: {"nama": n, "status_siaga": f"Status : {band}", "chronic": chronic}  # noqa: E731
+    result = {"risk_level": "DANGER", "decision": {"layer": "L1_SIAGA"},
+              "stations": [st("Rumah Pompa Atma Jaya", "Siaga 1"), st("P.A. Cengkareng Drain", "Siaga 1", True),
+                           st("Jembatan Kali Krukut", "Siaga 2")]}
+    assert history_service.compact_decision(result, "t")["siaga1"] == ["Rumah Pompa Atma Jaya"]
+    calm = {**result, "stations": [st("Jembatan Kali Krukut", "Siaga 2")]}
+    assert "siaga1" not in history_service.compact_decision(calm, "t")
+
+
 def test_replay_applies_the_live_post_rules_to_every_post():
     """1 Dec 2026: Jembatan Kali Krukut (not one of the 14 archive posts) jumped 50 -> 85 cm at Siaga 2; the
     site showed Sangat tinggi, the replay read only the archive posts and said Sedang."""

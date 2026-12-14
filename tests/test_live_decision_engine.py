@@ -101,6 +101,17 @@ def test_pump_stations_do_not_set_the_level():
     assert decision.risk_level == "SAFE"
 
 
+def test_rumah_pompa_posts_on_rivers_still_count():
+    """Only names starting with "Pompa" are pump stations. "Rumah Pompa Atma Jaya" and "Rumah Pompa Kemang-2" stand on
+    Kali Krukut and reached Siaga 1 only on 13 Dec 2026, the day it flooded 32 RT; leaving them out would have
+    turned that day's Sangat tinggi into Sedang (replay 29 Nov - 13 Dec 2026). Keep them in."""
+    from realtime_native.feature_builder import _is_pump_station
+
+    assert _is_pump_station({"nama_pintu_air": "Pompa Pasar Ikan 1"})
+    assert not _is_pump_station({"nama_pintu_air": "Rumah Pompa Atma Jaya"})
+    assert not _is_pump_station({"nama_pintu_air": "Rumah Pompa Kemang-2"})
+
+
 def test_stale_history_delta_is_not_read_as_a_rapid_rise():
     # After downtime the feature history's last row can be months old, so the
     # model's water_level_delta is large. The feed's own previous reading says

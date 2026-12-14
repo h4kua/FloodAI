@@ -274,6 +274,8 @@ def _is_pump_station(record: dict) -> bool:
     be tidal backflow or normal pump activation. Canal/gate stations (P.A., P.S.)
     use flood-warning thresholds and are the correct basis for this feature.
     Pump station readings are still captured in diagnostics for visibility.
+    "Rumah Pompa ..." posts are deliberately NOT matched: those on Kali Krukut (Atma Jaya, Kemang-2) reached Siaga 1
+    only on the 13 Dec 2026 flood day (tests/test_live_decision_engine.py::test_rumah_pompa_posts_on_rivers_still_count).
     """
     name = str(
         record.get("nama_pintu_air") or record.get("wilayah") or ""

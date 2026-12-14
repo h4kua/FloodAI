@@ -37,7 +37,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
 - Agentic pipeline: `pipeline/flood_pipeline.py`
 - Decision engine: `services/decision_engine.py` (the former `app/` package was flattened)
 - Output contract / canonical enums: `core/output_contract.py`, `contracts/vocabulary.py`
-- Tests: `tests/` (750, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (44: flood roads, shelter ranking,
+- Tests: `tests/` (752, `python -m pytest tests -q`); frontend `npm test` in `frontend/` (45: flood roads, shelter ranking,
   post levels, weather per wilayah, daily model card, learned-layer status sentence, Siaga 2/1 map areas, layer reasons, set-aside posts,
   track record against news reports, chronic Siaga 2 posts not read as a warning)
 - Frontend: pages Beranda / Rute Aman (was Evakuasi; file `pages/Alert.jsx`) / Riwayat / Laporan / Tentang; API base in `frontend/src/lib/api.js`;
@@ -218,6 +218,16 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-14 (v1.0.5, branch `fix/v1.0.5-track-record`, local commit, not pushed): news through 13 Dec. Floods 1, 2 and
+  13 Dec (32 RT, Petogogan/Pondok Labu, Kali Krukut + Kali Anak Cideng). 13 Dec: Sangat tinggi from 14:28 WIB via the
+  Siaga-1 rule on "Rumah Pompa Atma Jaya" and "Rumah Pompa Kemang-2" (both on Kali Krukut, at Siaga 1 only that day in
+  29 Nov-13 Dec); BPBD: water rising in Pondok Labu from 13:50 (`ONSET`), first news 16:40. "Rumah Pompa" posts are NOT
+  pump stations for `_is_pump_station` (only names starting "Pompa"): filtering them turned 13 Dec into Sedang in the
+  replay, so they stay (test). Sangat tinggi on 5-11 Dec without a news report all came from Jembatan Kali Krukut at Siaga 1
+  (107 cm; peaks 121-144 cm; it read only 96 cm on 13 Dec): not changed (freeze, two weeks of data). `build_flood_reports.py`
+  drops "titik rawan"/"rawan banjir" titles (7 Dec article about flood-prone spots). Decision rows keep `siaga1` (non-chronic
+  posts at Siaga 1). Beranda Rendah sentence counts every Siaga 3 post (was "1 dari 20" beside a card saying 3).
+  `floodReports.json` rebuilt 14 Dec morning, so checked through 12 Dec: rebuild after 12:00 WIB to include 13 Dec.
 - 2026-12-07 (local commit, not pushed): frontend copy pass for residents. Plain words in both languages (no
   "waterlogging", no "Alert 1/2/3": posts say Siaga 1/2/3 in English too; no dashes or arrows in UI text), unused
   translation keys removed (`lib/translations.js`), the safety rules on Tentang written as sentences, the offline chat

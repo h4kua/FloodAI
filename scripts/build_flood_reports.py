@@ -58,16 +58,27 @@ ONSET = {
         "en": "Kali Krukut overflowed at 20:00 WIB according to BPBD. Pondok Labu residents say the water was already there in the afternoon.",
         "url": "https://news.detik.com/berita/d-8779397/sudah-surut-banjir-di-tb-simatupang-dipicu-luapan-kali-krukut",
     },
+    "2026-12-13": {
+        "time": "13:50",
+        "what_id": "air mulai naik di Pondok Labu menurut BPBD",
+        "what_en": "the water started rising in Pondok Labu according to BPBD",
+        "id": "Genangan di Pondok Labu mulai pukul 13.50 WIB menurut BPBD, lalu meluas ke 32 RT di Jakarta Selatan.",
+        "en": "Flooding in Pondok Labu began at 13:50 WIB according to BPBD, then spread to 32 RT in South Jakarta.",
+        "url": "https://news.detik.com/berita/d-8796334/sejumlah-wilayah-di-jaksel-banjir-tinggi-air-di-pondok-labu-capai-80-cm",
+    },
 }
 
 
 # Celebrity and lifestyle sections tell stories about floods, not reports of one (hot.detik.com, 20 Nov 2026: a singer's
 # house "floods every year").
 NOT_NEWS = re.compile(r"^https://(hot|wolipop|food|travel|health|oto|sport|inet)\.detik\.com/")
+# Articles about where floods could happen, not about one that did ("12 Titik Rawan Banjir di Kebayoran Baru", 7 Dec 2026).
+NOT_A_REPORT = re.compile(r"titik rawan|rawan banjir|potensi banjir|antisipasi banjir", re.I)
 
 
 def build(news: pd.DataFrame, places: re.Pattern) -> dict:
-    news = news[news["title"].map(lambda t: jakarta_title(str(t), places)) & ~news["url"].str.match(NOT_NEWS)]
+    news = news[news["title"].map(lambda t: jakarta_title(str(t), places)) & ~news["url"].str.match(NOT_NEWS)
+                & ~news["title"].str.contains(NOT_A_REPORT, na=False)]
     days = {}
     for date, g in news.sort_values(["date", "time"]).groupby("date"):
         arts = g.drop_duplicates("url")

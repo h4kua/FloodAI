@@ -68,7 +68,7 @@ def compact_decision(result: dict, fetched_at: str, source: str = "live") -> dic
     layer = result.get("decision_layer") or {}
     daily = result.get("daily_model") or {}
     decided = bool(layer.get("decided"))
-    return {
+    row = {
         "t": fetched_at,
         "level": result.get("risk_level"),
         "layer": (result.get("decision") or {}).get("layer"),
@@ -78,6 +78,13 @@ def compact_decision(result: dict, fetched_at: str, source: str = "live") -> dic
         "top": daily.get("top_kecamatan"),
         "source": source,
     }
+    # Posts at Siaga 1 that count for the city (chronic posts count one band lower), so a Sangat tinggi from the
+    # Siaga-1 rule names its cause (13 Dec 2026 took a replay of the history rows to find it). Omitted when none.
+    siaga1 = [s.get("nama") for s in result.get("stations") or []
+              if "siaga 1" in str(s.get("status_siaga") or "").lower() and not s.get("chronic")]
+    if siaga1:
+        row["siaga1"] = siaga1
+    return row
 
 
 def save_decisions_sync(rows: list[dict]) -> bool:

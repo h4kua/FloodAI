@@ -41,6 +41,20 @@ test("an Aman status explains a chronic post at Siaga 3 instead of calling it a 
   assert.match(other, /Air di 1 dari 2 pos pantau mulai tinggi/);
 });
 
+test("the Siaga 3 count in the sentence matches the post card when chronic posts are high too", () => {
+  // 14 Dec 2026: the card said Siaga 3: 3, the sentence "1 dari 20 pos" (it left out the two chronic posts).
+  const stations = [
+    { nama: "P.A. Cengkareng Drain", ratio: 0.62, status_siaga: "Status : Siaga 3", chronic: true },
+    { nama: "P.A. Marina Ancol 1 (Laut)", ratio: 0.6, status_siaga: "Status : Siaga 3", chronic: true },
+    { nama: "P.A. Karet 1", ratio: 0.6, status_siaga: "Status : Siaga 3" },
+    { nama: "P.A. Manggarai 2", ratio: 0.3, status_siaga: "Status : Normal" },
+  ];
+  const id = buildStatusDesc({ level: "aman", stations }, true);
+  assert.match(id, /Air di 3 dari 4 pos pantau mulai tinggi \(Siaga 3\)/);
+  assert.match(id, /Cengkareng Drain, Marina Ancol 1 \(Laut\) memang sering di Siaga 3/);
+  assert.match(buildStatusDesc({ level: "aman", stations }, false), /Water is getting high at 3 of 4 posts/);
+});
+
 test("a chronic post at Siaga 2 does not read as a warning on a Rendah status", () => {
   const stations = [
     { nama: "P.A. Cengkareng Drain", ratio: 0.8, status_siaga: "Status : Siaga 2", chronic: true },
