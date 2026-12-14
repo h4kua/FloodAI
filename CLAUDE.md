@@ -223,8 +223,8 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   Siaga-1 rule on "Rumah Pompa Atma Jaya" and "Rumah Pompa Kemang-2" (both on Kali Krukut, at Siaga 1 only that day in
   29 Nov-13 Dec); BPBD: water rising in Pondok Labu from 13:50 (`ONSET`), first news 16:40. "Rumah Pompa" posts are NOT
   pump stations for `_is_pump_station` (only names starting "Pompa"): filtering them turned 13 Dec into Sedang in the
-  replay, so they stay (test). Sangat tinggi on 5-11 Dec without a news report all came from Jembatan Kali Krukut at Siaga 1
-  (107 cm; peaks 121-144 cm; it read only 96 cm on 13 Dec): not changed (freeze, two weeks of data). `build_flood_reports.py`
+  replay, so they stay (test). Sangat tinggi on 5-11 Dec without a news report all came from Jembatan Kali Krukut: Siaga 1
+  (107 cm) on 5 days, the fast-rise rule on 7 and 9 Dec (daily peaks 103-144 cm; it read only 96 cm on 13 Dec): not changed (freeze, two weeks of data). `build_flood_reports.py`
   drops "titik rawan"/"rawan banjir" titles (7 Dec article about flood-prone spots). Decision rows keep `siaga1` (non-chronic
   posts at Siaga 1). Beranda Rendah sentence counts every Siaga 3 post (was "1 dari 20" beside a card saying 3).
   `floodReports.json` rebuilt 14 Dec morning, so checked through 12 Dec: rebuild after 12:00 WIB to include 13 Dec.
