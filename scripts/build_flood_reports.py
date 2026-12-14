@@ -8,7 +8,10 @@ mapped to the 42 model kecamatan, with each report's publication time in WIB). K
 Jakarta or a Jakarta place (the search also returns other cities: Kendari, Padang). The page shows the titles, not
 the kecamatan: an article names places that did not flood (posts, officials' offices). Writes
 frontend/src/data/floodReports.json:
-  {generated, source, through, days: {"YYYY-MM-DD": {first: "HH:MM", articles: [{title, url, time}], onset?: {time, id, en, url}}}}
+  {generated, source, through, days: {"YYYY-MM-DD": {first: "HH:MM", articles: [{title, url, time}], onset?: {time, id, en, url},
+                                                     areas?: {names: [...], from: "bpbd" | "titles"}}}}
+Areas: the kelurahan BPBD listed for that day where an article quotes them (AREAS, read by hand), else the places the
+titles themselves name (never the article text, which names posts and offices that did not flood).
 `through` is the last day the news was checked: the day before the CSV was written (two days before when written
 before 12:00 WIB, as an evening flood is often reported only the next morning). The page must not read a later
 day as "no flood reported".
@@ -33,7 +36,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from scripts.fetch_news_flood_days import JAKARTA, WIB, place_index  # noqa: E402
+from scripts.fetch_news_flood_days import INFRA, JAKARTA, WIB, place_index  # noqa: E402
 
 NEWS = _ROOT / "data" / "processed" / "news_flood_reports_2026.csv"
 OUT = _ROOT / "frontend" / "src" / "data" / "floodReports.json"
@@ -69,6 +72,43 @@ ONSET = {
 }
 
 
+# The kelurahan BPBD listed as flooded, where an article quotes the list (read by hand from the cached articles).
+AREAS = {
+    "2026-11-24": ["Cibubur", "Pekayon"],
+    "2026-12-01": ["Pondok Labu", "Jagakarsa"],
+    "2026-12-02": ["Pondok Labu"],
+    "2026-12-13": ["Petogogan", "Cipete Utara", "Cipete Selatan", "Cilandak Timur", "Pondok Labu"],
+}
+WILAYAH = re.compile(r"(?i)\b(jakarta (?:selatan|barat|timur|utara|pusat)|jaksel|jakbar|jaktim|jakut|jakpus)\b")
+# Neighbourhoods named in news that are not kelurahan; matched first so "Muara Angke" (in Pluit) is not read as the
+# kelurahan Angke (Tambora, 27 Nov 2026).
+NEIGHBOURHOODS = re.compile(r"(?i)\b(muara angke|muara baru|kampung pulo)\b")
+WILAYAH_NAME = {"jaksel": "Jakarta Selatan", "jakbar": "Jakarta Barat", "jaktim": "Jakarta Timur",
+                "jakut": "Jakarta Utara", "jakpus": "Jakarta Pusat"}
+
+
+def title_areas(titles, places: re.Pattern) -> list[str]:
+    """Places the titles name, kelurahan/kecamatan first, then the wilayah ("Jaksel" -> "Jakarta Selatan"). River and
+    post names are cut first: "Kali Krukut Meluap" names a river, not the kelurahan Krukut."""
+    found, wil = [], []
+    for title in titles:
+        clean = INFRA.sub(" ", str(title))
+        for m in NEIGHBOURHOODS.finditer(clean):
+            name = " ".join(w.capitalize() for w in m.group(0).split())
+            if name not in found:
+                found.append(name)
+        clean = NEIGHBOURHOODS.sub(" ", clean)
+        for m in places.finditer(clean):
+            name = " ".join(w.capitalize() for w in m.group(0).split())
+            if name.lower() not in (f.lower() for f in found):
+                found.append(name)
+        for m in WILAYAH.finditer(clean):
+            name = WILAYAH_NAME.get(m.group(0).lower(), " ".join(w.capitalize() for w in m.group(0).split()))
+            if name not in wil:
+                wil.append(name)
+    return found + [w for w in wil if w not in found]
+
+
 # Celebrity and lifestyle sections tell stories about floods, not reports of one (hot.detik.com, 20 Nov 2026: a singer's
 # house "floods every year").
 NOT_NEWS = re.compile(r"^https://(hot|wolipop|food|travel|health|oto|sport|inet)\.detik\.com/")
@@ -88,6 +128,10 @@ def build(news: pd.DataFrame, places: re.Pattern) -> dict:
         }
         if str(date) in ONSET:
             days[str(date)]["onset"] = ONSET[str(date)]
+        if str(date) in AREAS:
+            days[str(date)]["areas"] = {"names": AREAS[str(date)], "from": "bpbd"}
+        elif names := title_areas(arts["title"], places):
+            days[str(date)]["areas"] = {"names": names, "from": "titles"}
     return days
 
 

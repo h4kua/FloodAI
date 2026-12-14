@@ -217,12 +217,22 @@ export default function History() {
   const track = useMemo(() => trackRecord(keys, byDay, floodReports, KNOWN_ISSUES), [keys, byDay]);
   const clock = (hhmm) => (isId ? hhmm.replace(":", ".") : hhmm);
   const short = (k) => fmt(k, isId, { day: "numeric", month: "short" });
+  // "13 Des, banjir di Petogogan dan 4 daerah lain": where it flooded, from BPBD's list or the titles (build_flood_reports).
+  const label = (k) => {
+    const areas = floodReports.days[k]?.areas?.names ?? [];
+    if (!areas.length) return short(k);
+    const more = areas.length - 2;
+    const shown = more > 0
+      ? (isId ? `${areas.slice(0, 2).join(", ")} dan ${more} daerah lain` : `${areas.slice(0, 2).join(", ")} and ${more} more`)
+      : listWords(areas, isId);
+    return isId ? `${short(k)}, banjir di ${shown}` : `${short(k)}, flooding in ${shown}`;
+  };
   const floodLine = (k) => {
     const d = byDay[k];
     const rep = floodReports.days[k];
     const news = isId ? `Berita pertama muncul pukul ${clock(rep.first)} WIB` : `The first report came out at ${rep.first} WIB`;
-    if (KNOWN_ISSUES[k]) return isId ? `${short(k)}: kami lewati, karena sistem kami sedang bermasalah hari itu. ${news}.` : `${short(k)}: skipped, because our system had a problem that day. ${news}.`;
-    if (d.top === "SAFE") return isId ? `${short(k)}: situs tetap Rendah, jadi banjir ini terlewat. ${news}.` : `${short(k)}: the site stayed Low, so it missed this flood. ${news}.`;
+    if (KNOWN_ISSUES[k]) return isId ? `${label(k)}: kami lewati, karena sistem kami sedang bermasalah hari itu. ${news}.` : `${label(k)}: skipped, because our system had a problem that day. ${news}.`;
+    if (d.top === "SAFE") return isId ? `${label(k)}: situs tetap Rendah, jadi banjir ini terlewat. ${news}.` : `${label(k)}: the site stayed Low, so it missed this flood. ${news}.`;
     // A flood still reported from the day before began before this day's first report: no lead time.
     // Where an article quotes when the flooding began (rep.onset), the lead is measured against that instead.
     const goingOn = floodReports.days[wibKey(keyDate(k).getTime() - 86400000)];
@@ -232,8 +242,8 @@ export default function History() {
     const shown = isId ? `situs sudah ${names[d.top]} sejak pukul ${since} WIB` : `the site was at ${names[d.top]} from ${since} WIB`;
     if (goingOn || lead == null) {
       return isId
-        ? `${short(k)}: ${goingOn ? "banjir kemarin masih berlanjut, dan " : ""}${shown}. ${news}.`
-        : `${short(k)}: ${goingOn ? "the flood from the day before went on, and " : ""}${shown}. ${news}.`;
+        ? `${label(k)}: ${goingOn ? "banjir kemarin masih berlanjut, dan " : ""}${shown}. ${news}.`
+        : `${label(k)}: ${goingOn ? "the flood from the day before went on, and " : ""}${shown}. ${news}.`;
     }
     const h = (Math.abs(lead) / 60).toFixed(1);
     const hId = h.replace(".", ",");
@@ -244,7 +254,7 @@ export default function History() {
       : lead <= -30
         ? (isId ? `tapi baru sekitar ${hId} jam setelah ${what} (${first} WIB)` : `but only about ${h} h after ${what} (${first} WIB)`)
         : (isId ? `hampir bersamaan dengan saat ${what} (${first} WIB)` : `about when ${what} (${first} WIB)`);
-    return `${short(k)}: ${shown}, ${gap}.${onset ? ` ${news}.` : ""}`;
+    return `${label(k)}: ${shown}, ${gap}.${onset ? ` ${news}.` : ""}`;
   };
   const missed = track.floodJudged - track.floodWarned;
   const trackLead = !track.checked ? null : !track.floodDays.length
@@ -439,6 +449,15 @@ export default function History() {
                           ? `, yang pertama muncul pukul ${clock(selReport.first)} WIB.`
                           : `; the first report came out at ${selReport.first} WIB.`}
                       </p>
+                      {selReport.areas && (
+                        <p>
+                          {isId ? "Daerah yang terdampak: " : "Areas affected: "}
+                          <b>{listWords(selReport.areas.names, isId)}</b>
+                          {selReport.areas.from === "bpbd"
+                            ? (isId ? " (menurut BPBD)." : " (according to BPBD).")
+                            : (isId ? " (disebut di judul berita; bisa ada daerah lain)." : " (named in the news titles; other areas may have flooded too).")}
+                        </p>
+                      )}
                       {selReport.onset && <p><a href={selReport.onset.url} target="_blank" rel="noopener noreferrer">{selReport.onset[isId ? "id" : "en"]}</a></p>}
                       <ul>
                         {selReport.articles.map((a) => (

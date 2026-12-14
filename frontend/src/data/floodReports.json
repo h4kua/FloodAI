@@ -21,7 +21,24 @@
      "url": "https://news.detik.com/berita/d-8302868/jalanan-di-sunter-dan-kelapa-gading-terendam-banjir-kendaraan-mogok",
      "time": "10:39"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kelapa Gading",
+     "Pluit",
+     "Grogol",
+     "Pademangan",
+     "Cilandak Timur",
+     "Kalideres",
+     "Ancol",
+     "Kampung Melayu",
+     "Pejaten Timur",
+     "Cilincing",
+     "Jakarta Selatan",
+     "Jakarta Utara"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-13": {
    "first": "07:08",
@@ -41,7 +58,16 @@
      "url": "https://news.detik.com/berita/d-8305022/pegangsaan-dua-jakut-masih-banjir-jadi-wahana-bermain-dadakan-anak-anak",
      "time": "12:32"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Pegangsaan Dua",
+     "Warakas",
+     "Jakarta Utara",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-15": {
    "first": "12:07",
@@ -51,7 +77,13 @@
      "url": "https://news.detik.com/berita/d-8308499/ortu-tewas-kesetrum-saat-banjir-jakut-biaya-sekolah-maulida-ditanggung-pemkot",
      "time": "12:07"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Jakarta Utara"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-18": {
    "first": "07:28",
@@ -71,7 +103,20 @@
      "url": "https://news.detik.com/berita/d-8312351/bertambah-banjir-rendam-35-rt-23-ruas-jalan-di-jakarta-pagi-ini",
      "time": "10:41"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Petogogan",
+     "Pademangan",
+     "Kelapa Gading",
+     "Pegangsaan Dua",
+     "Jakarta Selatan",
+     "Jakarta Pusat",
+     "Jakarta Utara",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-19": {
    "first": "08:25",
@@ -91,7 +136,15 @@
      "url": "https://news.detik.com/berita/d-8313747/cerita-pengantin-di-jakbar-terjang-banjir-demi-resepsi-pernikahan",
      "time": "11:53"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Cakung",
+     "Jakarta Timur",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-22": {
    "first": "10:44",
@@ -111,7 +164,19 @@
      "url": "https://news.detik.com/berita/d-8319205/permukiman-di-kebon-jeruk-jakbar-tergenang-banjir-air-capai-30-cm",
      "time": "12:29"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Cipulir",
+     "Kebon Jeruk",
+     "Duri Kepa",
+     "Duren Tiga",
+     "Pondok Kelapa",
+     "Jakarta Barat",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-23": {
    "first": "00:54",
@@ -131,7 +196,17 @@
      "url": "https://news.detik.com/berita/d-8320857/jalan-daan-mogot-jakbar-tergenang-banjir-lalu-lintas-macet",
      "time": "10:17"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Pela Mampang",
+     "Mampang",
+     "Duri Kosambi",
+     "Jakarta Selatan",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-24": {
    "first": "10:16",
@@ -151,7 +226,14 @@
      "url": "https://news.detik.com/berita/d-8322993/nelangsa-lansia-di-pejaten-timur-kontrakan-langganan-banjir-setiap-tahun",
      "time": "14:48"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Pejaten Timur",
+     "Jakarta Selatan"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-25": {
    "first": "09:43",
@@ -171,7 +253,14 @@
      "url": "https://20.detik.com/detikupdate/20260125-260125016/video-kampung-melayu-jaktim-masih-banjir-siang-ini-ketinggian-air-capai-75-cm",
      "time": "13:35"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kampung Melayu",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-26": {
    "first": "08:01",
@@ -221,7 +310,18 @@
      "url": "https://news.detik.com/berita/d-8330571/banjir-di-jalan-di-pandjaitan-jaktim-surut-lalin-ke-arah-sunter-masih-macet",
      "time": "09:52"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kelapa Gading",
+     "Cipinang Melayu",
+     "Kebon Pala",
+     "Jakarta Timur",
+     "Jakarta Pusat",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-30": {
    "first": "02:02",
@@ -241,7 +341,20 @@
      "url": "https://news.detik.com/berita/d-8332194/39-rt-di-jakarta-masih-banjir-pagi-ini-tertinggi-capai-3-5-meter",
      "time": "07:50"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Rawajati",
+     "Pejaten Timur",
+     "Kampung Melayu",
+     "Cililitan",
+     "Bidara Cina",
+     "Kebon Pala",
+     "Jakarta Selatan",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-01-31": {
    "first": "04:33",
@@ -256,7 +369,13 @@
      "url": "https://news.detik.com/berita/d-8334638/5-rt-di-jakarta-utara-masih-terendam-banjir-malam-ini-265-warga-mengungsi",
      "time": "19:12"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Jakarta Utara"
+    ],
+    "from": "titles"
+   }
   },
   "2026-02-01": {
    "first": "06:29",
@@ -326,7 +445,17 @@
      "url": "https://news.detik.com/berita/d-8363885/kebon-pala-jaktim-terendam-banjir-tinggi-air-capai-1-meter",
      "time": "10:16"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kebon Pala",
+     "Rawa Terate",
+     "Cakung",
+     "Cipulir",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-03-08": {
    "first": "05:33",
@@ -346,7 +475,18 @@
      "url": "https://news.detik.com/berita/d-8389597/jalan-meruya-jakbar-terendam-banjir-kendaraan-tak-bisa-melintas",
      "time": "07:10"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Bintaro",
+     "Ragunan",
+     "Mampang",
+     "Pela Mampang",
+     "Jakarta Selatan",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-03-09": {
    "first": "03:05",
@@ -376,7 +516,14 @@
      "url": "https://news.detik.com/berita/d-8410630/ciracas-jaktim-dilanda-banjir-saat-lebaran-ketinggian-air-capai-1-meter",
      "time": "23:41"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Ciracas",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-03-22": {
    "first": "07:29",
@@ -396,7 +543,15 @@
      "url": "https://news.detik.com/berita/d-8410863/46-rt-di-jakarta-masih-terendam-banjir-pagi-ini-ketinggian-air-capai-80-cm",
      "time": "10:32"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Ciracas",
+     "Kampung Melayu",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-04-04": {
    "first": "08:34",
@@ -411,7 +566,13 @@
      "url": "https://news.detik.com/berita/d-8429481/jalan-ciledug-raya-jaksel-tergenang-usai-hujan-deras-tinggi-air-40-cm",
      "time": "21:58"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Jakarta Selatan"
+    ],
+    "from": "titles"
+   }
   },
   "2026-04-17": {
    "first": "07:29",
@@ -426,7 +587,14 @@
      "url": "https://news.detik.com/berita/d-8448166/hujan-deras-guyur-jakarta-semalam-21-rt-pagi-ini-banjir",
      "time": "08:55"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kebon Pala",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-04-20": {
    "first": "10:39",
@@ -446,7 +614,16 @@
      "url": "https://news.detik.com/berita/d-8452385/sempat-setinggi-180-cm-banjir-di-jaksel-mulai-surut",
      "time": "12:23"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kebon Pala",
+     "Bidara Cina",
+     "Jakarta Timur",
+     "Jakarta Selatan"
+    ],
+    "from": "titles"
+   }
   },
   "2026-05-01": {
    "first": "09:02",
@@ -466,7 +643,15 @@
      "url": "https://news.detik.com/berita/d-8470255/sempat-capai-1-meter-banjir-di-kebon-pala-jaktim-kini-sudah-surut",
      "time": "15:47"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kebon Pala",
+     "Jakarta Selatan",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-05-02": {
    "first": "19:18",
@@ -476,7 +661,13 @@
      "url": "https://news.detik.com/berita/d-8471660/bpbd-sebut-12-rt-di-jaksel-tergenang-akibat-hujan-deras-dan-luapan-kali-krukut",
      "time": "19:18"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Jakarta Selatan"
+    ],
+    "from": "titles"
+   }
   },
   "2026-05-04": {
    "first": "17:52",
@@ -496,7 +687,14 @@
      "url": "https://20.detik.com/detikupdate/20260504-260504104/video-hujan-deras-guyur-jakarta-sejumlah-ruas-jalan-terendam-banjir",
      "time": "19:44"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Jakarta Selatan",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-05-05": {
    "first": "07:54",
@@ -516,7 +714,14 @@
      "url": "https://news.detik.com/berita/d-8475157/pramono-soal-banjir-jakarta-3-4-jam-surut-semua-pompa-diaktifkan",
      "time": "13:30"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kembangan",
+     "Jakarta Barat"
+    ],
+    "from": "titles"
+   }
   },
   "2026-05-19": {
    "first": "11:10",
@@ -531,7 +736,15 @@
      "url": "https://news.detik.com/berita/d-8494796/pramono-resmikan-2-embung-di-jaksel-optimistis-mampu-kurangi-banjir",
      "time": "11:58"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Kebon Pala",
+     "Jakarta Timur",
+     "Jakarta Selatan"
+    ],
+    "from": "titles"
+   }
   },
   "2026-05-25": {
    "first": "09:15",
@@ -541,7 +754,13 @@
      "url": "https://news.detik.com/berita/d-8503438/26-rt-di-jakarta-timur-banjir-pagi-ini",
      "time": "09:15"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
   },
   "2026-11-24": {
    "first": "20:37",
@@ -556,7 +775,14 @@
      "url": "https://20.detik.com/detikupdate/20261124-261124085/video-kali-cipinang-meluap-banjir-setinggi-40-cm-rendam-3-rt-di-jaktim-",
      "time": "22:26"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Cibubur",
+     "Pekayon"
+    ],
+    "from": "bpbd"
+   }
   },
   "2026-11-27": {
    "first": "15:06",
@@ -566,7 +792,13 @@
      "url": "https://news.detik.com/berita/d-8772770/banjir-rob-di-muara-angke-polisi-siapkan-perahu-karet-bantu-anak-sekolah",
      "time": "15:06"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Muara Angke"
+    ],
+    "from": "titles"
+   }
   },
   "2026-12-01": {
    "first": "20:53",
@@ -584,6 +816,13 @@
     "id": "Kali Krukut meluap pukul 20.00 WIB menurut BPBD. Warga Pondok Labu menyebut genangan sudah ada sejak sore.",
     "en": "Kali Krukut overflowed at 20:00 WIB according to BPBD. Pondok Labu residents say the water was already there in the afternoon.",
     "url": "https://news.detik.com/berita/d-8779397/sudah-surut-banjir-di-tb-simatupang-dipicu-luapan-kali-krukut"
+   },
+   "areas": {
+    "names": [
+     "Pondok Labu",
+     "Jagakarsa"
+    ],
+    "from": "bpbd"
    }
   },
   "2026-12-02": {
@@ -604,7 +843,13 @@
      "url": "https://news.detik.com/berita/d-8779625/banjir-di-pondok-labu-dipicu-pembangunan-tanggul-dan-waduk-belum-rampung",
      "time": "12:43"
     }
-   ]
+   ],
+   "areas": {
+    "names": [
+     "Pondok Labu"
+    ],
+    "from": "bpbd"
+   }
   },
   "2026-12-13": {
    "first": "16:40",
@@ -632,6 +877,16 @@
     "id": "Genangan di Pondok Labu mulai pukul 13.50 WIB menurut BPBD, lalu meluas ke 32 RT di Jakarta Selatan.",
     "en": "Flooding in Pondok Labu began at 13:50 WIB according to BPBD, then spread to 32 RT in South Jakarta.",
     "url": "https://news.detik.com/berita/d-8796334/sejumlah-wilayah-di-jaksel-banjir-tinggi-air-di-pondok-labu-capai-80-cm"
+   },
+   "areas": {
+    "names": [
+     "Petogogan",
+     "Cipete Utara",
+     "Cipete Selatan",
+     "Cilandak Timur",
+     "Pondok Labu"
+    ],
+    "from": "bpbd"
    }
   }
  }

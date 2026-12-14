@@ -231,7 +231,10 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   Riwayat copy pass the same day (asked for: residents did not follow it): one count per kind of day in the summary,
   "Apakah situs ini benar?" for the track record, day detail as "Status tertinggi: X, mulai pukul ..., selama ...", a
   "Penyebabnya:" sentence, a plainer chart note, Bogor named as upstream. Phone day tiles: R/S/T/ST (Sedang and Sangat
-  tinggi were both "S").
+  tinggi were both "S"). Flood days now name their areas (`areas` in floodReports.json): BPBD's kelurahan list where an
+  article quotes it (`AREAS`, by hand: 24 Nov, 1, 2, 13 Dec), else places the titles name (river/post names cut first;
+  "Muara Angke" before kelurahan Angke). Riwayat: "13 Des, banjir di Petogogan, Cipete Utara dan 3 daerah lain: ..." and
+  "Daerah yang terdampak: ... (menurut BPBD)" / "(disebut di judul berita; bisa ada daerah lain)".
 - 2026-12-07 (local commit, not pushed): frontend copy pass for residents. Plain words in both languages (no
   "waterlogging", no "Alert 1/2/3": posts say Siaga 1/2/3 in English too; no dashes or arrows in UI text), unused
   translation keys removed (`lib/translations.js`), the safety rules on Tentang written as sentences, the offline chat
