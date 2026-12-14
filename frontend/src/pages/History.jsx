@@ -21,6 +21,11 @@ const NAMES = {
   id: { SAFE: "Rendah", PRE_ALERT: "Sedang", WARNING: "Tinggi", DANGER: "Sangat tinggi" },
   en: { SAFE: "Low", PRE_ALERT: "Medium", WARNING: "High", DANGER: "Very high" },
 };
+// Phone tiles show a short label: first letters alone made Sedang and Sangat tinggi both "S".
+const SHORT = {
+  id: { SAFE: "R", PRE_ALERT: "S", WARNING: "T", DANGER: "ST" },
+  en: { SAFE: "L", PRE_ALERT: "M", WARNING: "H", DANGER: "VH" },
+};
 // The learned layer's chance at which it raises each level; a level above what the chance reached was set by a
 // safety rule (a post at Siaga 1, water rising fast on a high post, or a BMKG warning). Lag-1 thresholds of
 // models/daily_bundle/decision_layer.json (retrained 3 Dec 2026, 5.5 h rain cutoff).
@@ -28,8 +33,8 @@ const LEVEL_FROM = { PRE_ALERT: 0.203, WARNING: 0.6475, DANGER: 0.788 };
 const BAND_COLOR = ["var(--safe)", "var(--wsp)", "var(--s2)", "var(--s1)"];
 const BAND_NAME = ["Normal", "Siaga 3", "Siaga 2", "Siaga 1"];
 const CHART_NOTE = {
-  id: "Cara membaca grafik: garisnya adalah peluang ada genangan di setidaknya satu kecamatan Jakarta. Garis mendatar menandai batas tiap status. Bagian berwarna menandai jam saat aturan keselamatan menaikkan status, dan pita di bawah adalah status yang tampil di situs.",
-  en: "How to read the chart: the line is the chance of some flooding in at least one Jakarta district. The flat lines mark where each status starts. Coloured blocks mark the hours a safety rule raised the status, and the band at the bottom is the status the site showed.",
+  id: "Cara membaca grafik: garis yang naik-turun adalah peluang banjir menurut hitungan kami dari hujan dan air sungai. Garis datar adalah batas untuk naik ke Sedang, Tinggi, dan Sangat tinggi. Bagian berwarna adalah jam ketika status naik karena pos sungai, bukan karena hitungan. Pita di bawah adalah status yang tampil di situs.",
+  en: "How to read the chart: the moving line is the flood chance we work out from rain and river water. The flat lines are where the status goes up to Medium, High and Very high. Coloured parts are hours when the status went up because of a river post, not the calculation. The band at the bottom is the status the site showed.",
 };
 
 // Days whose recorded status is known to be wrong, with the reason: shown under the day instead of rewriting the log.
@@ -115,20 +120,18 @@ function hoursText(h, isId) {
   return isId ? txt.replace(".", ",") : txt;
 }
 
-/** The rest of "Status sempat sampai <level>" for a day above Rendah, in words a resident reads at once. */
+/** The rest of "Status tertinggi: <level>" for a day above Rendah: when it started and how long, in short sentences. */
 function dayText(s, isId) {
   const at = (t) => formatWibAt(t, isId, { date: false });
   // Under an hour in minutes ("45 menit"), not "0,75 jam".
   const dur = (v) => (v < 1 ? `${Math.max(15, Math.round(v * 60))} ${isId ? "menit" : "min"}` : `${hoursText(v, isId)} ${isId ? "jam" : "h"}`);
-  const when = s.from === s.to
-    ? (isId ? `pukul ${at(s.from)} WIB` : `at ${at(s.from)} WIB`)
-    : s.steady
-      ? (isId ? `dari pukul ${at(s.from)} sampai ${at(s.to)} WIB` : `from ${at(s.from)} to ${at(s.to)} WIB`)
-      : (isId ? `naik-turun antara pukul ${at(s.from)} dan ${at(s.to)} WIB` : `on and off between ${at(s.from)} and ${at(s.to)} WIB`);
-  if (s.topHours >= s.aboveHours) return isId ? `, sekitar ${dur(s.topHours)}, ${when}.` : `, for about ${dur(s.topHours)}, ${when}.`;
+  const main = isId
+    ? `, mulai pukul ${at(s.topFrom)} WIB, selama sekitar ${dur(s.topHours)}.`
+    : `, from ${at(s.topFrom)} WIB, for about ${dur(s.topHours)}.`;
+  if (s.topHours >= s.aboveHours) return main;
   return isId
-    ? `, sekitar ${dur(s.topHours)} mulai pukul ${at(s.topFrom)} WIB. Hari itu status ${s.steady ? `bertahan di Sedang atau lebih dari pukul ${at(s.from)} sampai ${at(s.to)} WIB` : `naik-turun antara pukul ${at(s.from)} dan ${at(s.to)} WIB, totalnya sekitar ${dur(s.aboveHours)} di Sedang atau lebih`}.`
-    : `, for about ${dur(s.topHours)} from ${at(s.topFrom)} WIB. That day the status ${s.steady ? `stayed at Medium or higher from ${at(s.from)} to ${at(s.to)} WIB` : `went up and down between ${at(s.from)} and ${at(s.to)} WIB, about ${dur(s.aboveHours)} in all at Medium or higher`}.`;
+    ? `${main} Kalau dijumlah, hari itu situs berada di Sedang atau lebih selama sekitar ${dur(s.aboveHours)}.`
+    : `${main} Added up, the site was at Medium or higher for about ${dur(s.aboveHours)} that day.`;
 }
 
 function Details({ title, children }) {
@@ -195,11 +198,20 @@ export default function History() {
   const hot = dayCounts.WARNING + dayCounts.DANGER;
   // High days that were a known system error (KNOWN_ISSUES), so the summary does not read as a run of real alarms.
   const hotErr = keys.filter((k) => byDay[k] && RANK[byDay[k].top] >= RANK.WARNING && KNOWN_ISSUES[k]).length;
+  // One count per kind of day, highest first, so the sentence adds up to the days shown.
   const summary = !logged
     ? (isId ? "Belum ada data untuk rentang ini." : "No data for this range yet.")
     : isId
-      ? `Dalam ${logged} hari terakhir, ${dayCounts.SAFE ? `peluang banjir Rendah sepanjang hari pada ${dayCounts.SAFE} hari` : "tidak ada hari yang Rendah sepanjang hari"}.${hot ? ` Ada ${hot} hari yang sempat Tinggi atau Sangat tinggi${hotErr ? `, tapi ${hotErr} di antaranya karena kesalahan sistem kami yang sudah diperbaiki` : ""}.` : ""}`
-      : `In the last ${logged} days, ${dayCounts.SAFE ? `the flood chance stayed Low all day on ${dayCounts.SAFE}` : "no day stayed Low all day"}.${hot ? ` ${hot} days reached High or Very high${hotErr ? `, but ${hotErr} of those came from mistakes in our system, now fixed` : ""}.` : ""}`;
+      ? `Dalam ${logged} hari terakhir: ${[
+        hot && `${hot} hari sempat Tinggi atau Sangat tinggi${hotErr ? ` (${hotErr} di antaranya karena kesalahan kami, sudah diperbaiki)` : ""}`,
+        dayCounts.PRE_ALERT && `${dayCounts.PRE_ALERT} hari paling tinggi Sedang`,
+        dayCounts.SAFE && `${dayCounts.SAFE} hari Rendah seharian`,
+      ].filter(Boolean).join(", ")}.`
+      : `In the last ${logged} days: ${[
+        hot && `${hot} reached High or Very high${hotErr ? ` (${hotErr} of them from our own mistakes, now fixed)` : ""}`,
+        dayCounts.PRE_ALERT && `${dayCounts.PRE_ALERT} went no higher than Medium`,
+        dayCounts.SAFE && `${dayCounts.SAFE} stayed Low all day`,
+      ].filter(Boolean).join(", ")}.`;
 
   // Rekam jejak: the days the news reported a flood, against what the site showed (scripts/build_flood_reports.py).
   const track = useMemo(() => trackRecord(keys, byDay, floodReports, KNOWN_ISSUES), [keys, byDay]);
@@ -241,8 +253,8 @@ export default function History() {
       ? `Dalam ${track.checked} hari, berita melaporkan banjir di Jakarta pada ${track.floodDays.length} hari.${track.floodError ? ` ${track.floodError} hari kami lewati, karena saat itu sistem kami sedang bermasalah.` : ""}${!track.floodJudged ? "" : track.floodHigh === track.floodJudged ? ` Di ${track.floodJudged === 1 ? "hari" : "semua hari"} ${track.floodError ? "lainnya" : "itu"}, situs sudah menunjukkan Tinggi atau Sangat tinggi.` : ` Di ${track.floodJudged} hari ${track.floodError ? "lainnya" : "itu"}, situs menunjukkan Tinggi atau Sangat tinggi pada ${track.floodHigh} hari${track.floodWarned > track.floodHigh ? `, Sedang pada ${track.floodWarned - track.floodHigh} hari` : ""}${missed ? `, dan tetap Rendah pada ${missed} hari` : ""}.`}`
       : `In ${track.checked} days, the news reported a flood in Jakarta on ${track.floodDays.length}.${track.floodError ? ` We skip ${track.floodError} of them, because our system had a problem at the time.` : ""}${!track.floodJudged ? "" : track.floodHigh === track.floodJudged ? ` On ${track.floodJudged === 1 ? "the" : "every"} ${track.floodError ? "other " : ""}${track.floodJudged === 1 ? "day" : "one"}, the site was already at High or Very high.` : ` On the ${track.floodJudged} ${track.floodError ? "other " : ""}days, the site showed High or Very high on ${track.floodHigh}${track.floodWarned > track.floodHigh ? `, Medium on ${track.floodWarned - track.floodHigh}` : ""}${missed ? `, and stayed Low on ${missed}` : ""}.`}`;
   const trackHigh = !track.highDays ? null : isId
-    ? `Sebaliknya, situs menunjukkan Tinggi atau Sangat tinggi pada ${track.highDays} hari: ${[track.highReported && `${track.highReported} hari memang ada berita banjir`, track.highError && `${track.highError} hari karena kesalahan sistem yang sudah kami perbaiki`, track.highNone && `${track.highNone} hari tidak ada berita banjir`].filter(Boolean).join(", ")}.`
-    : `The other way round, the site showed High or Very high on ${track.highDays} days: ${[track.highReported && `${track.highReported} did have a flood in the news`, track.highError && `${track.highError} came from mistakes in our system, now fixed`, track.highNone && `${track.highNone} had no flood in the news`].filter(Boolean).join(", ")}.`;
+    ? `Sebaliknya, situs menunjukkan Tinggi atau Sangat tinggi pada ${track.highDays} hari: ${[track.highReported && `${track.highReported} hari memang ada berita banjir`, track.highError && `${track.highError} hari karena kesalahan kami yang sudah diperbaiki`, track.highNone && `${track.highNone} hari tanpa berita banjir`].filter(Boolean).join(", ")}.${track.highNone ? " Tanpa berita belum tentu tanpa banjir: genangan kecil sering tidak diberitakan." : ""}`
+    : `The other way round, the site showed High or Very high on ${track.highDays} days: ${[track.highReported && `${track.highReported} did have a flood in the news`, track.highError && `${track.highError} came from our own mistakes, now fixed`, track.highNone && `${track.highNone} had no flood in the news`].filter(Boolean).join(", ")}.${track.highNone ? " No news does not always mean no flood: small floods are often not reported." : ""}`;
   const selReport = floodReports.days[selected];
 
   // The daily model off for 2 h or more at the end of the log (it failed silently on 29-30 Nov 2026): say so.
@@ -291,7 +303,7 @@ export default function History() {
       <div className="page-header fade-in">
         <div>
           <h1 className="page-title">{isId ? "Riwayat" : "History"}</h1>
-          <p className="page-sub">{isId ? "Catatan peluang banjir dari hari ke hari. Ketuk tanggal untuk melihat apa yang terjadi hari itu." : "A day-by-day record of the flood chance. Tap a date to see what happened that day."}</p>
+          <p className="page-sub">{isId ? "Apa yang ditunjukkan situs ini setiap hari, dan apakah memang ada banjir. Ketuk tanggal untuk melihat rinciannya." : "What this site showed each day, and whether there really was a flood. Tap a date for the details."}</p>
         </div>
         <div className="history-range" role="group" aria-label={isId ? "Rentang waktu" : "Time range"}>
           {RANGES.map((r) => (
@@ -321,7 +333,7 @@ export default function History() {
                   : `Since ${formatWibAt(modelOffSince, false)} WIB the satellite rain data has not come in. Until it does, we work out the status from the river water levels alone.`}
               </p>
             )}
-            <p className="hist-muted">{isId ? "Kalau dihitung jamnya, status situs selama ini:" : "Counted in hours, the site's status so far:"}</p>
+            <p className="hist-muted">{isId ? "Dari semua jam dalam periode ini, berapa lama situs di tiap status:" : "Of all the hours in this period, how long the site was at each status:"}</p>
             <div className="hist-share" role="img"
                  aria-label={share.map((s) => `${names[s.level]} ${Math.round(s.share * 100)}%`).join(", ")}>
               {share.map((s) => (s.share > 0 ? <i key={s.level} style={{ flex: s.share, background: LEVEL_COLOR[s.level] }} /> : null))}
@@ -335,11 +347,11 @@ export default function History() {
 
           {trackLead && (
             <section className="hist-track" aria-label={isId ? "Rekam jejak" : "Track record"}>
-              <h2>{isId ? "Rekam jejak: dicocokkan dengan berita banjir" : "Track record: checked against flood news"}</h2>
+              <h2>{isId ? "Apakah situs ini benar? Dicocokkan dengan berita banjir" : "Was the site right? Checked against flood news"}</h2>
               <p className="hist-muted">
                 {isId
-                  ? "Kami menguji situs ini dengan cara sederhana: saat berita melaporkan banjir di Jakarta, apakah situs sudah memberi tanda?"
-                  : "We test the site in a simple way: when the news reported a flood in Jakarta, had the site already given a sign?"}
+                  ? "Setiap kali berita melaporkan banjir di Jakarta, kami lihat: apakah situs sudah memberi tanda lebih dulu?"
+                  : "Each time the news reported a flood in Jakarta, we check: had the site already given a sign?"}
               </p>
               <p>{trackLead}</p>
               {track.floodDays.length > 0 && (
@@ -354,8 +366,8 @@ export default function History() {
               {trackHigh && <p>{trackHigh}</p>}
               <p className="hist-note">
                 {isId
-                  ? `Beritanya kami ambil dari detik.com yang mengutip BPBD DKI, dicek sampai ${short(floodReports.through)}${track.unchecked ? ` (${track.unchecked} hari terakhir belum)` : ""}. Banjir kecil sering tidak masuk berita, jadi anggap ini gambaran kasar.`
-                  : `The news comes from detik.com reports quoting BPBD DKI, checked through ${short(floodReports.through)}${track.unchecked ? ` (${track.unchecked === 1 ? "not the last day yet" : `not the last ${track.unchecked} days yet`})` : ""}. Small floods often never make the news, so take this as a rough picture.`}
+                  ? `Sumber: berita detik.com yang mengutip BPBD DKI (badan penanggulangan bencana Jakarta), sudah dicek sampai ${short(floodReports.through)}${track.unchecked ? `; ${track.unchecked} hari terakhir belum` : ""}. Anggap ini gambaran kasar.`
+                  : `Source: detik.com reports quoting BPBD DKI (Jakarta's disaster agency), checked through ${short(floodReports.through)}${track.unchecked ? `; ${track.unchecked === 1 ? "not the last day yet" : `not the last ${track.unchecked} days yet`}` : ""}. Take this as a rough picture.`}
               </p>
             </section>
           )}
@@ -376,14 +388,14 @@ export default function History() {
                             onClick={() => setPicked(k)}>
                       <span className="hist-day-wd">{fmt(k, isId, { weekday: "short" })}</span>
                       <span className="hist-day-n">{fmt(k, isId, { day: "numeric" })}</span>
-                      <span className="hist-day-level"><span className="hist-lv-full">{level ? names[level] : "–"}</span><span className="hist-lv-init" aria-hidden="true">{level ? names[level][0] : "–"}</span></span>
+                      <span className="hist-day-level"><span className="hist-lv-full">{level ? names[level] : "–"}</span><span className="hist-lv-init" aria-hidden="true">{level ? SHORT[isId ? "id" : "en"][level] : "–"}</span></span>
                       <span className="hist-day-rain">{rain ? mm(rain.jakarta_mean) : "–"}</span>
                       {floodReports.days[k] && <span className="hist-day-news" aria-hidden="true" />}
                     </button>
                   );
                 })}
               </div>
-              <p className="hist-legend-note">{isId ? "Warna kotak menunjukkan status tertinggi hari itu, angkanya hujan rata-rata di Jakarta, dan titik biru berarti ada berita banjir." : "The colour of a box is that day's highest status, the number is the average rain in Jakarta, and a blue dot means a flood was in the news."}</p>
+              <p className="hist-legend-note">{isId ? "Warna kotak: status tertinggi hari itu. Angka di bawahnya: hujan di Jakarta. Titik biru: ada berita banjir." : "Box colour: that day's highest status. Number below: rain in Jakarta. Blue dot: a flood was in the news."}</p>
             </section>
 
             <section className="hist-detail" aria-live="polite">
@@ -391,7 +403,7 @@ export default function History() {
               {sel ? (
                 <>
                   <p className="hist-detail-main">
-                    {sel.top === "SAFE" ? (isId ? "Peluang banjir " : "The flood chance was ") : (isId ? "Status sempat sampai " : "The status reached ")}
+                    {sel.top === "SAFE" ? (isId ? "Peluang banjir " : "The flood chance was ") : (isId ? "Status tertinggi: " : "Highest status: ")}
                     <b style={{ color: LEVEL_COLOR[sel.top] }}>{names[sel.top]}</b>
                     {sel.top === "SAFE" ? (isId ? " sepanjang hari." : " all day.") : dayText(sel, isId)}
                   </p>
@@ -399,13 +411,13 @@ export default function History() {
                     <p className="hist-muted">
                       {sel.fallback
                         ? (isId
-                          ? "Status ini datang dari cara hitung cadangan yang lebih kasar, karena perkiraan harian sedang tidak tersedia."
-                          : "This status came from a rougher backup way of counting, because the daily forecast was not available.")
+                          ? "Penyebabnya: perkiraan harian kami sedang belum siap, jadi situs memakai cara hitung cadangan yang lebih kasar."
+                          : "Why: our daily forecast was not ready, so the site used a rougher backup way of counting.")
                         : sel.ruled
                         ? (isId
-                          ? `Status ini naik karena ${siaga1Posts.length ? `air di pos ${listWords(siaga1Posts, true)} sudah mencapai Siaga 1, batas paling atas` : "air di salah satu pos sungai naik cepat, atau BMKG mengeluarkan peringatan cuaca"}. Dalam keadaan seperti itu situs langsung menaikkan status tanpa menunggu hitungan peluang, jadi garis di grafik bisa saja tetap rendah. Bagian berwarna di grafik menandai jam-jam itu.`
-                          : `The status went up because ${siaga1Posts.length ? `the water at ${listWords(siaga1Posts, false)} reached Siaga 1, the top level` : "the water at a river post rose fast, or BMKG issued a weather warning"}. When that happens the site raises the status straight away without waiting for the chance, so the line in the chart can stay low. The coloured parts of the chart mark those hours.`)
-                        : (isId ? `Peluang paling tinggi hari itu ${formatChance(sel.peak)}, yaitu peluang ada genangan di setidaknya satu kecamatan Jakarta.` : `The highest chance that day was ${formatChance(sel.peak)}: the chance of some flooding in at least one Jakarta district.`)}
+                          ? `Penyebabnya: ${siaga1Posts.length ? `air di pos ${listWords(siaga1Posts, true)} mencapai Siaga 1, tingkat paling atas dari Dinas SDA. Kalau ini terjadi, situs langsung menaikkan status, tanpa menunggu hitungan dari hujan` : "air di salah satu pos sungai naik cepat, atau BMKG mengeluarkan peringatan cuaca buruk. Kalau ini terjadi, situs langsung menaikkan status, tanpa menunggu hitungan dari hujan"}.`
+                          : `Why: ${siaga1Posts.length ? `the water at ${listWords(siaga1Posts, false)} reached Siaga 1, the top level of the water agency. When that happens the site raises the status straight away, without waiting for the rain calculation` : "the water at a river post rose fast, or BMKG issued a severe weather warning. When that happens the site raises the status straight away, without waiting for the rain calculation"}.`)
+                        : (isId ? `Penyebabnya: hitungan dari hujan dan air sungai. Peluang tertinggi hari itu ${formatChance(sel.peak)}, peluang ada genangan di salah satu kecamatan Jakarta.` : `Why: the calculation from rain and river water. The highest chance that day was ${formatChance(sel.peak)}, the chance of flooding in some Jakarta district.`)}
                     </p>
                   )}
                   {KNOWN_ISSUES[selected] && (
@@ -444,8 +456,8 @@ export default function History() {
                   {selRain && (
                     <p className="hist-muted">
                       {isId
-                        ? `Hujan menurut satelit${selRain.partial ? ` (sampai ${selRain.partial})` : ""}: rata-rata ${mm(selRain.jakarta_mean)} di Jakarta dan ${mm(selRain.bogor)} di Bogor.`
-                        : `Rain from satellite${selRain.partial ? ` (up to ${selRain.partial})` : ""}: ${mm(selRain.jakarta_mean)} on average in Jakarta and ${mm(selRain.bogor)} in Bogor.`}
+                        ? `Hujan hari itu menurut satelit NASA${selRain.partial ? ` (sampai ${selRain.partial})` : ""}: rata-rata ${mm(selRain.jakarta_mean)} di Jakarta dan ${mm(selRain.bogor)} di Bogor, hulu sungai yang mengalir ke Jakarta.`
+                        : `Rain that day from NASA's satellite${selRain.partial ? ` (up to ${selRain.partial})` : ""}: ${mm(selRain.jakarta_mean)} on average in Jakarta and ${mm(selRain.bogor)} in Bogor, upstream of Jakarta's rivers.`}
                     </p>
                   )}
                 </>

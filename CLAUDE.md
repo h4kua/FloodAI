@@ -228,6 +228,10 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   drops "titik rawan"/"rawan banjir" titles (7 Dec article about flood-prone spots). Decision rows keep `siaga1` (non-chronic
   posts at Siaga 1). Beranda Rendah sentence counts every Siaga 3 post (was "1 dari 20" beside a card saying 3).
   `floodReports.json` rebuilt 14 Dec morning, so checked through 12 Dec: rebuild after 12:00 WIB to include 13 Dec.
+  Riwayat copy pass the same day (asked for: residents did not follow it): one count per kind of day in the summary,
+  "Apakah situs ini benar?" for the track record, day detail as "Status tertinggi: X, mulai pukul ..., selama ...", a
+  "Penyebabnya:" sentence, a plainer chart note, Bogor named as upstream. Phone day tiles: R/S/T/ST (Sedang and Sangat
+  tinggi were both "S").
 - 2026-12-07 (local commit, not pushed): frontend copy pass for residents. Plain words in both languages (no
   "waterlogging", no "Alert 1/2/3": posts say Siaga 1/2/3 in English too; no dashes or arrows in UI text), unused
   translation keys removed (`lib/translations.js`), the safety rules on Tentang written as sentences, the offline chat
