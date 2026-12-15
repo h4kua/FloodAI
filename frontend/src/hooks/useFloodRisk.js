@@ -8,6 +8,17 @@ const POLL_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 
 const RETRY_DELAY_MS = 30_000;
 
+// Demo replay: ?replay=<name> plays a stored response (frontend/public/replay/<name>.json, built by
+// scripts/build_demo_replay.py) instead of the live API, so a demo works with the API down. Live stays the default.
+export const REPLAY_NAME = (() => {
+  try {
+    const name = new URLSearchParams(window.location.search).get("replay");
+    return name && /^[\w-]+$/.test(name) ? name : null;
+  } catch {
+    return null;
+  }
+})();
+
 export function useFloodRisk() {
   const [riskData, setRiskData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -25,7 +36,7 @@ export function useFloodRisk() {
     }
     if (manual) setRefreshing(true);
     try {
-      const url = `${API_BASE}/predict/realtime-native`;
+      const url = REPLAY_NAME ? `/replay/${REPLAY_NAME}.json` : `${API_BASE}/predict/realtime-native`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Server membalas ${res.status}`);
       const json = await res.json();
@@ -96,6 +107,8 @@ export function useFloodRisk() {
         openweather: json.openweather_current ?? null,
         // OpenWeather per kota administrasi Jakarta (5 wilayah)
         openweatherWilayah: json.openweather_wilayah ?? {},
+        // Set only in a demo replay: { name, snapshot_fetched_at }. The page then says so and never reads it as stale.
+        replay: REPLAY_NAME ? (json.replay ?? { name: REPLAY_NAME }) : null,
       });
       setLastUpdated(new Date());
     } catch (err) {
@@ -118,7 +131,7 @@ export function useFloodRisk() {
 
   useEffect(() => {
     fetchRisk();
-    const interval = setInterval(() => fetchRisk(false), POLL_INTERVAL_MS);
+    const interval = REPLAY_NAME ? null : setInterval(() => fetchRisk(false), POLL_INTERVAL_MS);
     return () => {
       clearInterval(interval);
       if (retryTimer.current) clearTimeout(retryTimer.current);

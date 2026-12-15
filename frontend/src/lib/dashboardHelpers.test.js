@@ -95,7 +95,7 @@ test("a Waspada raised by the daily model stays short and calm", () => {
 test("a level set by the learned decision layer leads with today's flood chance", () => {
   const decisionLayer = { decided: true, score: 0.64, push: { p: -0.2, w_max_now: 0.9 } };
   const siaga = buildStatusDesc({ level: "siaga", waterLevelRatio: 0.3, decisionLayer }, true);
-  assert.match(siaga, /^Peluang ada genangan di salah satu kecamatan hari ini sekitar 64%\./);
+  assert.match(siaga, /^Peluang ada genangan di salah satu kecamatan hari ini sekitar 64% \(angka perkiraan\)\./);
   assert.doesNotMatch(siaga, /Air sudah 30%/);
   const dailyModel = { city_level: "PRE_ALERT", kecamatan: { a: { name: "Tebet", probability: 0.2, risk_level: "PRE_ALERT" } } };
   const waspada = buildStatusDesc({ level: "waspada", dailyModel, decisionLayer: { ...decisionLayer, score: 0.3 } }, true);

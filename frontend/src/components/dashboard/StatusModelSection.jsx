@@ -6,7 +6,7 @@
 */
 import { useState } from "react";
 import { useApp } from "../../lib/appContext";
-import { formatDataTime, dataAgeMinutes, riverFeedStaleSince, setAsideTime, trendDisplay, STALE_STATUS_MIN } from "../../lib/dashboardHelpers";
+import { formatDataTime, dataAgeMinutes, riverFeedStaleSince, setAsideTime, trendDisplay, STALE_STATUS_MIN, formatWibAt } from "../../lib/dashboardHelpers";
 
 /* Split the model's interpretation into a one-sentence lead + the remainder.
    Only the FIRST boundary matters; the rest is shown verbatim on demand. */
@@ -91,6 +91,25 @@ export function RiverFeedBanner({ setAside }) {
         {isId
           ? `Data pos sungai belum diperbarui sejak ${when}. Sementara itu status memakai data hujan dan cuaca.`
           : `River post data has not updated since ${when}. Until it does, the status uses rain and weather data.`}
+      </span>
+    </div>
+  );
+}
+
+/** Demo replay (?replay=<name>): says plainly that the page shows stored data, not live data, and links back to live. */
+export function ReplayBanner({ replay }) {
+  const { lang } = useApp();
+  const isId = lang === "id";
+  if (!replay) return null;
+  const when = replay.snapshot_fetched_at ? formatWibAt(replay.snapshot_fetched_at, isId) : replay.name;
+  return (
+    <div className="stale-banner replay-banner" role="status">
+      <span aria-hidden="true">▶</span>
+      <span>
+        {isId
+          ? <><b>Data replay, bukan data live.</b> Ini snapshot tersimpan dari {when} WIB, diputar ulang dengan kode yang sama.{" "}</>
+          : <><b>Replay data, not live data.</b> This is a stored snapshot from {when} WIB, played back through the same code.{" "}</>}
+        <a href={window.location.pathname}>{isId ? "Kembali ke data live" : "Back to live data"}</a>
       </span>
     </div>
   );

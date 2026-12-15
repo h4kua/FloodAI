@@ -86,6 +86,13 @@ export default function DecisionPathCard({ riskData }) {
                     <li key={k}>{names[k]} <b>{isId ? "mulai" : "from"} {Math.round(thr[k] * 100)}%</b></li>
                   ))}
                 </ul>
+                {/* The served chance is not calibrated (ECE 0.08 on 2019-2021 and 2025, artifacts/reports/status_evaluation.md;
+                    it runs low between 10 and 40 %, scripts/decision_layer_experiments.py): say so, do not hide it. */}
+                <p className="hist-muted">
+                  {isId
+                    ? "Angka peluang ini perkiraan, bukan kepastian, dan belum dikalibrasi. Pada tahun uji (2019 sampai 2021 dan 2025) selisihnya dengan kejadian nyata rata-rata sekitar 8 poin persen, dan di kisaran 10 sampai 40% angkanya cenderung terlalu rendah."
+                    : "This chance is an estimate, not a certainty, and it is not calibrated. On the test years (2019 to 2021 and 2025) it differed from what happened by about 8 percentage points on average, and between 10 and 40% it tends to be too low."}
+                </p>
                 {reasons.length > 0 && (
                   <>
                     <p>{isId ? "Yang paling banyak menaikkan peluang:" : "What pushed the chance up most:"}</p>

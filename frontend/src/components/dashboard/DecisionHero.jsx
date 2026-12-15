@@ -89,7 +89,8 @@ export default function DecisionHero({ riskData, siaga1Count = 0, siaga2Count = 
   const dynamicDesc = buildStatusDesc(riskData, isId);
 
   // Old data must not look like "right now": grey the status, show the date.
-  const isStale = (dataAgeMinutes(snapshotFetchedAt) ?? 0) >= STALE_STATUS_MIN;
+  // A demo replay is old on purpose and says so in its own banner.
+  const isStale = !riskData?.replay && (dataAgeMinutes(snapshotFetchedAt) ?? 0) >= STALE_STATUS_MIN;
   const cfg = cfgMap[level] ?? cfgMap.waspada;
   const snapTimeStr = formatDataTime(snapshotFetchedAt, isId);
 

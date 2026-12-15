@@ -217,8 +217,9 @@ export function buildStatusDesc(riskData, isId) {
   // BPBD calls what the model predicts "genangan" (waterlogging); it is the chance that at least one of the
   // 42 kecamatan has a recorded one today.
   const lNote = learned
-    ? (isId ? ` Peluang ada genangan di salah satu kecamatan hari ini sekitar ${formatChance(learned.score)}.`
-            : ` The chance of some flooding in at least one district today is about ${formatChance(learned.score)}.`)
+    // Uncalibrated (ECE 0.08 on the test years, artifacts/reports/status_evaluation.md), so it is said to be a rough estimate.
+    ? (isId ? ` Peluang ada genangan di salah satu kecamatan hari ini sekitar ${formatChance(learned.score)} (angka perkiraan).`
+            : ` The chance of some flooding in at least one district today is about ${formatChance(learned.score)} (a rough estimate).`)
     : "";
 
   if (level === "unknown") {

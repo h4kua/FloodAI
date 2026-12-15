@@ -9,7 +9,7 @@ import CollapsibleSection from "../components/shell/CollapsibleSection";
 import DecisionHero from "../components/dashboard/DecisionHero";
 import WilayahStatus from "../components/dashboard/WilayahStatus";
 import { StationPanel } from "../components/dashboard/StationSection";
-import { RiverFeedBanner, StaleDataBanner, ModelOutputCard } from "../components/dashboard/StatusModelSection";
+import { RiverFeedBanner, ReplayBanner, StaleDataBanner, ModelOutputCard } from "../components/dashboard/StatusModelSection";
 import { WilayahForecastGrid, ForecastPanel } from "../components/dashboard/ForecastSection";
 import { WeatherCurrentCard } from "../components/dashboard/WeatherSection";
 import { CrewAnalysisPanel } from "../components/dashboard/CrewAnalysisPanel";
@@ -89,6 +89,8 @@ export default function Home({ setRiskContext, riskLevel }) {
       <p style={{ fontWeight: 700, color: "var(--text)" }}>{t("error.load")}</p>
       <p style={{ fontSize: "0.82rem", color: "var(--muted)" }}>{error === "unreachable" ? t("error.unreachable") : error}</p>
       <button className="btn btn-ghost" aria-label={t("home.refresh")} onClick={refresh}>{t("error.retry")}</button>
+      {/* Demo fallback: a stored snapshot (13 Dec 2026, Kali Krukut flood), clearly labelled as replay on the page. */}
+      <a className="btn btn-ghost" href="?replay=2026-12-13">{t("error.replay")}</a>
     </div>
   );
 
@@ -108,7 +110,9 @@ export default function Home({ setRiskContext, riskLevel }) {
       </div>
 
       {/* Data-integrity warning stays on top — trust before anything else */}
-      <StaleDataBanner snapshotFetchedAt={riskData?.snapshotFetchedAt} />
+      {riskData?.replay
+        ? <ReplayBanner replay={riskData.replay} />
+        : <StaleDataBanner snapshotFetchedAt={riskData?.snapshotFetchedAt} />}
       <RiverFeedBanner setAside={riskData?.stationsSetAside} />
 
       {/* 1 — Is my area at risk right now? */}
