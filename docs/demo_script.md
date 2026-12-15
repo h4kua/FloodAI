@@ -27,7 +27,7 @@ years it was off by about 8 percentage points on average. We show that on purpos
 
 ## 1:15 to 2:15, a real flood, replayed (tab B)
 
-Click: switch to tab B. Point at the blue "Replay data, not live data" banner.
+Click: switch to tab B. Point at the "Replay data, not live data" banner at the top.
 
 Say: "This is the stored snapshot of 13 December, 15:58 WIB, played back through the same code. Two posts on
 Kali Krukut reached Siaga 1, so the safety rule set Very high on its own, from 14:28 WIB. BPBD later reported
