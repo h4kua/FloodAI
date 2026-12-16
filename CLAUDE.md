@@ -218,6 +218,12 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-16 (348d258, deployed Fly + Vercel): the home map showed only part of the posts. `stations_summary` was cut to
+  the 20 highest Siaga ratios (31 scored posts, so the 11 calmest never reached the map), `_valid_jakarta_lat` dropped
+  Katulampa/Cibalok (-6.63/-6.65, bound was -6.6, now -6.75), and the map sat at zoom 12 in the DKI box at 58vh (coast and
+  Depok cut off). `FloodMap` now fits Jakarta plus posts north of -6.45 (legend padding on wide maps), lets the view pan
+  to every post, and is `clamp(420px, min(74vh, 125vw), 860px)` tall. After a deploy the first minute serves the image's
+  bundled `data/clean/realtime_snapshot.json` (29 Oct, 18 posts) until the startup refresh runs.
 - 2026-12-14 (v1.0.5, branch `fix/v1.0.5-track-record`, local commit, not pushed): news through 13 Dec. Floods 1, 2 and
   13 Dec (32 RT, Petogogan/Pondok Labu, Kali Krukut + Kali Anak Cideng). 13 Dec: Sangat tinggi from 14:28 WIB via the
   Siaga-1 rule on "Rumah Pompa Atma Jaya" and "Rumah Pompa Kemang-2" (both on Kali Krukut, at Siaga 1 only that day in
