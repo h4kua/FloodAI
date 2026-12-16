@@ -62,17 +62,35 @@ function boundsOf(points) {
 function FitPosts({ stations }) {
   const map = useMap();
   const fitted = useRef(false);
+  const userMoved = useRef(false);
   useEffect(() => {
     const pts = stations.map((s) => [s.lat, s.lon]);
     const all = boundsOf(pts);
-    map.setMaxBounds([[all[0][0] - 0.04, all[0][1] - 0.04], [all[1][0] + 0.04, all[1][1] + 0.04]]);
-    if (fitted.current && pts.length) return;
-    // On a wide map the legend floats over the left edge: keep the posts out from under it.
-    const wide = map.getSize().x > 900;
-    map.fitBounds(boundsOf(pts.filter(([lat]) => lat >= FIT_SOUTH_LIMIT)), {
-      paddingTopLeft: wide ? [230, 14] : [14, 14], paddingBottomRight: [14, 14], animate: false,
-    });
-    if (pts.length) fitted.current = true;
+    // Room around the posts (0.15 deg, ~16 km) so the legend padding below is not undone by the bounds.
+    map.setMaxBounds([[all[0][0] - 0.15, all[0][1] - 0.15], [all[1][0] + 0.15, all[1][1] + 0.15]]);
+    let ours = false;
+    const fit = () => {
+      // Where the legend floats over the map's left edge (not on phones, where it sits under the map),
+      // keep the posts out from under it: measured, since its width follows the font and the weather key.
+      const legend = map.getContainer().parentElement?.querySelector(".map-legend");
+      const floating = legend && getComputedStyle(legend).position === "absolute";
+      const left = floating ? legend.offsetLeft + legend.offsetWidth + 16 : 14;
+      ours = true;
+      map.fitBounds(boundsOf(pts.filter(([lat]) => lat >= FIT_SOUTH_LIMIT)), {
+        paddingTopLeft: [left, 14], paddingBottomRight: [14, 14], animate: false,
+      });
+      ours = false;
+    };
+    const onMove = () => { if (!ours) userMoved.current = true; };
+    // The map settles its size after mount (InvalidateMapSize): fit again until the user moves it.
+    const onResize = () => { if (!userMoved.current) fit(); };
+    map.on("zoomstart dragstart", onMove);
+    map.on("resize", onResize);
+    if (!fitted.current || !pts.length) {
+      fit();
+      if (pts.length) fitted.current = true;
+    }
+    return () => { map.off("zoomstart dragstart", onMove); map.off("resize", onResize); };
   }, [map, stations]);
   return null;
 }

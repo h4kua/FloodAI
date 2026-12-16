@@ -111,9 +111,12 @@ export default function DecisionHero({ riskData, siaga1Count = 0, siaga2Count = 
         ? `${siaga1Count} pos air di Siaga 1 (tertinggi). Ikuti info BPBD. Bantuan: 117.`
         : `${siaga1Count === 1 ? "1 water-level post is" : `${siaga1Count} water-level posts are`} at Siaga 1, the highest level. Follow BPBD. Help: 117.`)
     : siaga2Count > 0
+    // Chronic Siaga 2 posts are named too, so the line adds up to the gauge's Siaga 2 count.
     ? (isId
         ? `${siaga2Count} pos air di Siaga 2: agak tinggi, belum tertinggi.`
-        : `${siaga2Count === 1 ? "1 water-level post is" : `${siaga2Count} water-level posts are`} at Siaga 2: fairly high, not the highest.`)
+          + (usualSiaga2Count > 0 ? ` ${usualSiaga2Count} pos lain di Siaga 2 memang sering tinggi (pasang laut, pintu air).` : "")
+        : `${siaga2Count === 1 ? "1 water-level post is" : `${siaga2Count} water-level posts are`} at Siaga 2: fairly high, not the highest.`
+          + (usualSiaga2Count > 0 ? ` ${usualSiaga2Count === 1 ? "1 other post is" : `${usualSiaga2Count} other posts are`} at Siaga 2 but often high (tide, gates).` : ""))
     : usualSiaga2Count > 0
     ? (isId
         ? `${usualSiaga2Count} pos air di Siaga 2, memang sering tinggi (pasang laut, pintu air), tidak menaikkan status.`
