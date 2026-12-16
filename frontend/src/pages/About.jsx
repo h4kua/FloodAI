@@ -237,8 +237,8 @@ export default function About({ riskContext = {}, onNavigate }) {
 
           <Doc id="tech-data" title={id ? "Sumber data" : "Data sources"}>
             <Row tag="DSDADKI" title={id ? "Pos pantau ketinggian air" : "Water-level monitoring posts"}
-              desc={id ? "38 titik dari Dinas Sumber Daya Air DKI, diperbarui tiap 15 menit. Sekitar 20 pos sungai dan pintu air dinilai; rumah pompa tidak punya batas banjir. Arsip 2,2 juta bacaan 2016–2021 melatih model keputusan."
-                       : "38 points from the DKI Water Resources Agency, updated every 15 minutes. About 20 river and gate posts are scored; pump houses have no flood limits. An archive of 2.2 million readings from 2016–2021 trained the decision model."} />
+              desc={id ? "39 titik dari Dinas Sumber Daya Air DKI, diperbarui tiap 15 menit. 31 pos sungai dan pintu air dinilai dan tampil di peta, termasuk pos hulu di Depok dan Bogor; rumah pompa tidak punya batas banjir. Arsip 2,2 juta bacaan 2016–2021 melatih model keputusan."
+                       : "39 points from the DKI Water Resources Agency, updated every 15 minutes. 31 river and gate posts are scored and shown on the map, including upstream posts in Depok and Bogor; pump houses have no flood limits. An archive of 2.2 million readings from 2016–2021 trained the decision model."} />
             <Row tag="NASA" title={id ? "Hujan satelit GPM IMERG" : "GPM IMERG satellite rain"}
               desc={id ? "Curah hujan setengah-jaman sejak 2013 untuk Jakarta, Bogor dan Depok, tiba sekitar 5 jam setelah hujan." : "Half-hourly rain since 2013 for Jakarta, Bogor and Depok, arriving about 5 hours after it falls."} />
             <Row tag="BMKG" title={id ? "Peringatan & prakiraan cuaca" : "Weather warnings & forecasts"}

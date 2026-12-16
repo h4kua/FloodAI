@@ -262,7 +262,41 @@ def _write_back(snapshot: dict, path=None) -> None:
     path = Path(path or DEFAULT_REALTIME_SNAPSHOT)
     tmp = path.with_name(path.name + ".tmp")
     try:
+        path.parent.mkdir(parents=True, exist_ok=True)
         tmp.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
         os.replace(tmp, path)
     except (OSError, TypeError, ValueError) as exc:
         logger.warning("snapshot_write_back_failed error_type=%s error=%s", type(exc).__name__, exc)
+
+
+def _fetched_at(snapshot) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(snapshot.get("fetched_at_utc")).replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+async def restore_latest(path=None) -> bool:
+    """At startup, before the first refresh: Supabase's last saved snapshot (id 'latest') replaces an older or
+    missing local file, so a restart never serves an old snapshot (the image once shipped a 29 Oct file and the
+    site showed it until the first refresh). Returns True when it wrote the file. Never raises."""
+    path = Path(path or DEFAULT_REALTIME_SNAPSHOT)
+    try:
+        from db.snapshot_repository import load_latest_snapshot
+
+        saved = await load_latest_snapshot()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("snapshot_restore_failed error_type=%s error=%s", type(exc).__name__, exc)
+        return False
+    saved_at = _fetched_at(saved) if isinstance(saved, dict) else None
+    if saved_at is None:
+        return False
+    try:
+        local_at = _fetched_at(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        local_at = None
+    if local_at is not None and local_at >= saved_at:
+        return False
+    _write_back(saved, path)
+    logger.info("snapshot_restored fetched_at=%s", saved.get("fetched_at_utc"))
+    return True

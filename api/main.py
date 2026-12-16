@@ -564,7 +564,10 @@ async def _scheduled_daily_model() -> None:
 
 async def _startup_jobs() -> None:
     from realtime_native import daily_model
+    from services.snapshot_refresh import restore_latest
 
+    # The last snapshot saved in Supabase, not whatever file the image carries, serves until the first refresh.
+    await restore_latest()
     # Today's saved state serves at once; the cold refresh below replaces it.
     await asyncio.to_thread(daily_model.restore)
     await _scheduled_daily_model()

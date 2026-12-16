@@ -26,6 +26,8 @@ frontend/dist/
 notebooks/
 data/raw/
 data/processed/
+# Local snapshot output: an old copy would be served after a deploy (startup restores Supabase's latest instead)
+poskobanjir/data/clean/
 
 # Dev tools
 .claude/
