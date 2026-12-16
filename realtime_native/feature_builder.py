@@ -248,10 +248,11 @@ def _is_calibrated_station(record: dict) -> bool:
 
 
 def _valid_jakarta_lat(raw) -> "float | None":
-    """Return lat only if it falls within Jakarta admin bounds, else None."""
+    """Return lat only if it falls within Jakarta or its upstream catchment (down to Katulampa -6.63 and
+    Cibalok -6.65 in Bogor), else None."""
     try:
         v = float(raw or 0)
-        return v if -6.6 <= v <= -5.8 else None
+        return v if -6.75 <= v <= -5.8 else None
     except (TypeError, ValueError):
         return None
 
@@ -825,7 +826,8 @@ def build_realtime_native_features_from_snapshot(snapshot, persist_history=True,
             )
         },
         # Real per-station DSDADKI readings — sorted by siaga ratio descending.
-        # Includes all calibrated, non-pump stations with positive siaga1 threshold.
+        # Includes all calibrated, non-pump stations with positive siaga1 threshold (all of them: the home
+        # map draws every post; a top-20 cut left the 11 calmest river posts off the map).
         # status_siaga is the raw string from DSDADKI ("Siaga 3", "Normal", etc.).
         "stations_summary": sorted(
             [
@@ -856,7 +858,7 @@ def build_realtime_native_features_from_snapshot(snapshot, persist_history=True,
             ],
             key=lambda x: x["ratio"],
             reverse=True,
-        )[:20],
+        ),
         # Transparent 18-vs-38 breakdown for the UI: total source stations,
         # how many are actually scored, and which were excluded and why.
         "station_quality": {

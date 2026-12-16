@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { MapContainer, CircleMarker, Popup, useMap } from "react-leaflet";
 import { useApp, useT } from "../lib/appContext";
 import InvalidateMapSize from "./InvalidateMapSize";
@@ -31,6 +31,8 @@ const WEATHER_KEY = "deflood.homeMapWeather";
 
 // Tight DKI Jakarta administrative boundary.
 const JAKARTA_BOUNDS = [[-6.375, 106.695], [-6.095, 107.005]];
+// Tall enough to show the whole city with its posts (was clamp(340px, 58vh, 600px), which cut off the coast).
+const MAP_HEIGHT = "clamp(420px, min(74vh, 125vw), 860px)"; // phones: about 470 px, so the page still scrolls past it
 
 // Geographic reference points for district labels — NOT data sources.
 // Shown as faint background shapes only when real station data is unavailable.
@@ -42,12 +44,36 @@ const DISTRICT_REFS = [
   { id: "pusat",   name: "Jakarta Pusat",   lat: -6.186, lng: 106.834 },
 ];
 
-// Fits the map to DKI Jakarta on mount.
-function FitJakarta() {
+// Posts further south than this (Pasir Jambu, Katulampa, Cibalok in Bogor) stay reachable by panning but
+// do not shrink the first view: fitting them too would make Jakarta half the map. Depok and Pesanggrahan
+// (about -6.40) are in.
+const FIT_SOUTH_LIMIT = -6.45;
+
+function boundsOf(points) {
+  let [[s, w], [n, e]] = JAKARTA_BOUNDS;
+  for (const [lat, lon] of points) {
+    s = Math.min(s, lat); n = Math.max(n, lat); w = Math.min(w, lon); e = Math.max(e, lon);
+  }
+  return [[s, w], [n, e]];
+}
+
+// Fits all of Jakarta and the nearby river posts (Depok, Pesanggrahan, Pasir Jambu) once posts arrive,
+// and lets the view pan as far as every post, upstream ones included.
+function FitPosts({ stations }) {
   const map = useMap();
+  const fitted = useRef(false);
   useEffect(() => {
-    map.fitBounds(JAKARTA_BOUNDS, { padding: [2, 2], animate: false });
-  }, [map]);
+    const pts = stations.map((s) => [s.lat, s.lon]);
+    const all = boundsOf(pts);
+    map.setMaxBounds([[all[0][0] - 0.04, all[0][1] - 0.04], [all[1][0] + 0.04, all[1][1] + 0.04]]);
+    if (fitted.current && pts.length) return;
+    // On a wide map the legend floats over the left edge: keep the posts out from under it.
+    const wide = map.getSize().x > 900;
+    map.fitBounds(boundsOf(pts.filter(([lat]) => lat >= FIT_SOUTH_LIMIT)), {
+      paddingTopLeft: wide ? [230, 14] : [14, 14], paddingBottomRight: [14, 14], animate: false,
+    });
+    if (pts.length) fitted.current = true;
+  }, [map, stations]);
   return null;
 }
 
@@ -91,22 +117,23 @@ export default function FloodMap({ riskScore = 45, stations = [], setAside = [],
   );
 
   return (
-    <div className="flood-map-wrap" style={{ position: "relative", flex: 1, minHeight: "clamp(340px, 58vh, 600px)" }}>
+    <div className="flood-map-wrap" style={{ position: "relative", flex: 1, minHeight: MAP_HEIGHT }}>
       {showWeather && <WeatherPatterns weather={weather} />}
       <MapContainer
         center={[-6.23, 106.85]}
-        zoom={12}
-        minZoom={12}
+        zoom={11}
+        minZoom={10}
         maxZoom={16}
+        zoomSnap={0.25}
         maxBounds={JAKARTA_BOUNDS}
         maxBoundsViscosity={1.0}
         zoomControl={true}
         scrollWheelZoom={true}
-        style={{ height: "100%", width: "100%", minHeight: "clamp(340px, 58vh, 600px)" }}
+        style={{ height: "100%", width: "100%", minHeight: MAP_HEIGHT }}
       >
         {/* Grey basemap only: the weather colours each kota, a street map underneath was too busy. */}
         <BaseTiles theme={theme} variant="canvas" />
-        <FitJakarta />
+        <FitPosts stations={mappedStations} />
         <InvalidateMapSize />
 
         {showWeather && <WeatherLayer weather={weather} lang={lang} theme={theme} onPick={onWeatherPick} picked={pickedWilayah} />}

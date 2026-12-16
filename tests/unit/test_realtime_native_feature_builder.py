@@ -178,3 +178,24 @@ def test_snapshot_feature_zero_when_no_mapped_stations():
     }
     engineered = build_realtime_native_features_from_snapshot(snapshot, persist_history=False)
     assert engineered.frame.iloc[0]["kecamatan_historical_flood_freq"] == 0.0
+
+
+def test_stations_summary_keeps_every_river_post_for_the_map():
+    """The home map draws every post: a top-20 cut once left the calmest 11 of 31 posts off it.
+    Upstream posts in Bogor (Katulampa -6.63) keep their coordinates."""
+    posts = [
+        {"nama_pintu_air": f"P.S. Test {i}", "tinggi_air": "1000", "siaga1": "9500", "siaga2": "8500",
+         "siaga3": "7500", "status_siaga": "Normal", "latitude": -6.2, "longitude": 106.85}
+        for i in range(30)
+    ]
+    posts.append({"nama_pintu_air": "Bendung Katulampa 2", "tinggi_air": "300", "siaga1": "2000",
+                  "siaga2": "1500", "siaga3": "800", "status_siaga": "Normal",
+                  "latitude": -6.633, "longitude": 106.837})
+    snapshot = {"fetched_at_utc": "2026-12-16T03:00:00+00:00", "openweather": {}, "bmkg_alerts": [],
+                "poskobanjir": posts}
+
+    stations = build_realtime_native_features_from_snapshot(snapshot, persist_history=False).diagnostics["stations_summary"]
+
+    assert len(stations) == 31
+    katulampa = next(s for s in stations if s["nama"] == "Bendung Katulampa 2")
+    assert katulampa["lat"] == -6.633
