@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T08:02+07:00",
+ "generated": "2026-12-16T09:17+07:00",
  "source": "detik.com (mengutip BPBD DKI)",
- "through": "2026-12-12",
+ "through": "2026-12-14",
  "days": {
   "2026-01-12": {
    "first": "09:43",
@@ -887,6 +887,33 @@
      "Pondok Labu"
     ],
     "from": "bpbd"
+   }
+  },
+  "2026-12-15": {
+   "first": "09:31",
+   "articles": [
+    {
+     "title": "Banjir Rendam 35 RT di Jakarta Pagi Ini, Ketinggian Air Capai 140 Cm",
+     "url": "https://news.detik.com/berita/d-8798562/banjir-rendam-35-rt-di-jakarta-pagi-ini-ketinggian-air-capai-140-cm",
+     "time": "09:31"
+    }
+   ]
+  },
+  "2026-12-16": {
+   "first": "08:46",
+   "articles": [
+    {
+     "title": "Kebon Pala Jaktim Masih Banjir, Polisi Angkut Warga Pakai Perahu Karet",
+     "url": "https://news.detik.com/berita/d-8800088/kebon-pala-jaktim-masih-banjir-polisi-angkut-warga-pakai-perahu-karet",
+     "time": "08:46"
+    }
+   ],
+   "areas": {
+    "names": [
+     "Kebon Pala",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
    }
   }
  }
