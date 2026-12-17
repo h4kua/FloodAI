@@ -6,6 +6,7 @@ import BottomNav from "./components/shell/BottomNav";
 import OnboardingTour from "./components/OnboardingTour";
 import { AppContext, useApp, useT } from "./lib/appContext";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { startZhOverlay } from "./lib/zhOverlay";
 
 // Beranda is the landing page and ships in the main bundle; the other pages
 // load on first visit.
@@ -63,8 +64,15 @@ export default function App() {
     document.documentElement.lang = lang;  // screen readers and translation tools
   }, [lang]);
 
+  // 中文 mode: the app runs in English and the overlay adds the Chinese.
+  const zh = lang === "zh";
+  useEffect(() => {
+    if (!zh) return undefined;
+    return startZhOverlay();
+  }, [zh]);
+
   return (
-    <AppContext.Provider value={{ lang, setLang, theme, setTheme }}>
+    <AppContext.Provider value={{ lang: zh ? "en" : lang, uiLang: lang, setLang, theme, setTheme }}>
       <AppShell />
     </AppContext.Provider>
   );

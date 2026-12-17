@@ -19,7 +19,11 @@ function DeFloodLogo({ size = 22 }) {
 
 export default function TopBar({ page, onNavigate }) {
   const t = useT();
-  const { lang, setLang, theme, setTheme } = useApp();
+  const { lang, uiLang, setLang, theme, setTheme } = useApp();
+  // Language button cycles Indonesian -> English -> 中文 + English.
+  const NEXT = { id: "en", en: "zh", zh: "id" };
+  const LANG_BUTTON = { id: ["EN", "Ganti ke bahasa Inggris"], en: ["中文", "Switch to Chinese + English"], zh: ["ID", "Switch to Indonesian"] };
+  const [langLabel, langTitle] = LANG_BUTTON[uiLang] ?? LANG_BUTTON.id;
 
   return (
     <header className="topbar">
@@ -68,11 +72,17 @@ export default function TopBar({ page, onNavigate }) {
         <button
           className="topbar-toggle"
           data-tour="lang"
-          onClick={() => setLang((l) => (l === "id" ? "en" : "id"))}
-          title={lang === "id" ? "Ganti ke bahasa Inggris" : "Switch to Indonesian"}
-          aria-label={lang === "id" ? "Ganti ke bahasa Inggris" : "Switch to Indonesian"}
+          onClick={() => {
+            if (uiLang !== "zh") return setLang(NEXT[uiLang] ?? "id");
+            // Leaving 中文 mode: reload so the added Chinese text is gone.
+            localStorage.setItem("deflood_lang", "id");
+            window.location.reload();
+          }}
+          title={langTitle}
+          aria-label={langTitle}
+          data-no-zh
         >
-          {lang === "id" ? "EN" : "ID"}
+          {langLabel}
         </button>
         <button
           className="topbar-toggle"
