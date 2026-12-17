@@ -205,14 +205,14 @@ export default function About({ riskContext = {}, onNavigate }) {
       >
         <div className="doc">
           <Doc id="tech-perf" title={id ? "Performa model" : "Model performance"}
-               note={id ? "Ukuran: AUC-ROC, peluang model memberi angka lebih tinggi pada hari banjir daripada hari tanpa banjir (0,5 = menebak, 1 = sempurna)." : "Measure: AUC-ROC, the chance the model scores a flood day above a day without a flood (0.5 = guessing, 1 = perfect)."}>
+               note={id ? "Ukuran: ROC-AUC, peluang model memberi angka lebih tinggi pada hari banjir daripada hari tanpa banjir (0,5 = menebak, 1 = sempurna)." : "Measure: ROC-AUC, the chance the model scores a flood day above a day without a flood (0.5 = guessing, 1 = perfect)."}>
             <p className="doc-aside" style={{ marginTop: 0 }}>
               {id
                 ? "Uji per tahun: untuk 2019, 2020, 2021 dan 2025, model hanya dilatih dengan tahun-tahun sebelumnya, lalu dicek pada tahun itu terhadap hari banjir yang dicatat BPBD. Angka untuk model keputusan Jakarta, dibandingkan dengan aturan lama (status pos sungai + model harian)."
                 : "Year-by-year test: for 2019, 2020, 2021 and 2025 the model was trained only on earlier years and then checked on that year against the flood days BPBD recorded. Figures are for the Jakarta decision model, compared with the old rules (river-post status + daily model)."}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-              <MetricBar label="AUC-ROC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.789} color="var(--safe)" format={dec3} />
+              <MetricBar label="ROC-AUC" hint={id ? "(aturan lama 0,694)" : "(old rules 0.694)"} value={0.789} color="var(--safe)" format={dec3} />
               <MetricBar label={id ? "Presisi status Tinggi" : "High precision"} hint={id ? "(aturan lama 73%)" : "(old rules 73%)"} value={0.772} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
               <MetricBar label={id ? "Banjir tertangkap di Tinggi" : "Floods caught at High"} hint={id ? "(aturan lama 13%)" : "(old rules 13%)"} value={0.228} color="var(--s2)" format={(v) => `${(v * 100).toFixed(0)}%`} />
               <MetricBar label={id ? "Presisi status Sangat tinggi" : "Very high precision"} hint={id ? "(aturan lama 76%)" : "(old rules 76%)"} value={0.83} color="var(--s1)" format={(v) => `${(v * 100).toFixed(0)}%`} />
