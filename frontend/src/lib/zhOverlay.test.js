@@ -31,3 +31,11 @@ test("number-only slots and comma lists", () => {
   assert.equal(toBilingual("In the last 14 days: 13 reached High or Very high, 1 went no higher than Medium."),
     "最近14天：13天达到高或很高，1天最高为中。 In the last 14 days: 13 reached High or Very high, 1 went no higher than Medium.");
 });
+
+test("a pattern never spans sentences and never leaves plain English words inside Chinese", () => {
+  const text = "Flood risk is high today. 2 posts are at the highest level (Siaga 1), worst at Rumah Pompa Atma Jaya. Need help: BPBD 117.";
+  const out = toBilingual(text);
+  assert.equal(out, `今天洪水风险很高。2个水位站处于最高级别（Siaga 1），最严重的在Rumah Pompa Atma Jaya。需要帮助：BPBD 117。 ${text}`);
+  assert.equal(out.split("Flood risk is high today.").length, 2); // the English appears once, not twice
+  assert.equal(toBilingual("worst at some plain words here. Another plain sentence."), null);
+});

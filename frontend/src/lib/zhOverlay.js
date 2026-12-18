@@ -20,10 +20,13 @@ const RULES = Object.entries(ZH)
   .map(([en, zh]) => {
     const slots = [...en.matchAll(SLOT)];
     const fixed = en.split(/\{#?\d\}/).map((s) => s.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&"));
-    const body = fixed.reduce((acc, s, i) => acc + s + (i < slots.length ? (slots[i][1] ? "([\\d.,:%]+)" : "(.*?)") : ""), "");
+    const body = fixed.reduce((acc, s, i) => acc + s + (i < slots.length ? (slots[i][1] ? "([\\d.,:%]+)" : "((?:(?![.!?。]\\s).)*?)") : ""), "");
     return { re: new RegExp(`^${body}$`), order: slots.map((m) => m[2]), zh, fixed: en.replace(SLOT, "").length };
   })
   .sort((a, b) => b.fixed - a.fixed);  // most specific pattern first
+
+// Every word with letters starts with a capital or a digit: a name, a date, a code.
+const nameLike = (text) => text.split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).every((w) => /^[^A-Za-z]*[A-Z0-9]/.test(w));
 
 function zhOf(core, depth = 0) {
   if (ZH[core] !== undefined) return ZH[core];
@@ -33,10 +36,19 @@ function zhOf(core, depth = 0) {
     if (!m) continue;
     const parts = Object.fromEntries(r.order.map((n, i) => [n, m[i + 1]]));
     // A changing part that is itself known text ("High") is shown in Chinese too.
-    return r.zh.replace(/\{(\d)\}/g, (_, n) => {
+    // One it cannot translate may stay English only when it is a name or a number
+    // ("Rumah Pompa Atma Jaya", "13 Dec 2026"); plain English words there would
+    // give half-translated text, so the rule does not apply.
+    let ok = true;
+    const zh = r.zh.replace(/\{(\d)\}/g, (_, n) => {
       const part = (parts[n] ?? "").trim();
-      return part ? (zhOf(part, depth + 1) ?? part) : "";
+      if (!part) return "";
+      const t = zhOf(part, depth + 1);
+      if (t) return t;
+      if (!nameLike(part)) ok = false;
+      return part;
     });
+    if (ok) return zh;
   }
   // A text built from several known sentences: translate each one.
   const sentences = core.split(/(?<=[.!?])\s+/);

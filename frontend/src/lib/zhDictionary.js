@@ -662,5 +662,19 @@ export const ZH = {
  "{1} {#2} December": "12月{2}日 {1}",
  "{#1} Dec": "12月{1}日",
  "AI Online": "AI在线",
- "AI Offline": "AI离线"
+ "AI Offline": "AI离线",
+ "Replay data, not live data.": "回放数据，非实时数据。",
+ "This is a stored snapshot from": "这是存档快照，时间：",
+ "WIB, played back through the same code.": "WIB，通过同一套代码回放。",
+ "Light rain ({1} mm/h)": "小雨（{1}毫米/小时）",
+ "Moderate rain ({1} mm/h)": "中雨（{1}毫米/小时）",
+ "Heavy rain ({1} mm/h)": "大雨（{1}毫米/小时）",
+ "risk rising": "风险上升",
+ "risk falling": "风险下降",
+ "{#1} posts are at the highest level (Siaga 1), worst at {2}.": "{1}个水位站处于最高级别（Siaga 1），最严重的在{2}。",
+ "1 post is at the highest level (Siaga 1), worst at {1}.": "1个水位站处于最高级别（Siaga 1），最严重的在{1}。",
+ "{#1} water-level posts are at Siaga 1, the highest level.": "{1}个水位站处于Siaga 1，最高级别。",
+ "1 water-level post is at Siaga 1, the highest level.": "1个水位站处于Siaga 1，最高级别。",
+ "Follow BPBD.": "请听从BPBD。",
+ "Help: 117.": "求助电话：117。"
 };
