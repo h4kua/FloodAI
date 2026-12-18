@@ -676,5 +676,17 @@ export const ZH = {
  "{#1} water-level posts are at Siaga 1, the highest level.": "{1}个水位站处于Siaga 1，最高级别。",
  "1 water-level post is at Siaga 1, the highest level.": "1个水位站处于Siaga 1，最高级别。",
  "Follow BPBD.": "请听从BPBD。",
- "Help: 117.": "求助电话：117。"
+ "Help: 117.": "求助电话：117。",
+ "Go about your day as usual.": "照常过日子。",
+ "Check again in heavy rain.": "下大雨时再查看。",
+ "Know your nearest safe place (Safe Route page).": "了解离你最近的安全地点（安全路线页面）。",
+ "Check this site every few hours.": "每隔几个小时查看本站。",
+ "Keep important papers somewhere high.": "把重要文件放在高处。",
+ "Do not park near rivers or drains.": "不要把车停在河边或排水沟旁。",
+ "Pack a go-bag: papers, medicine, torch, water.": "准备应急包：文件、药品、手电筒、饮用水。",
+ "Move valuables and vehicles to higher ground.": "把贵重物品和车辆移到高处。",
+ "Check a safe route on the Safe Route page.": "在安全路线页面查看安全路线。",
+ "Leave if water comes in or officials ask.": "水进来或工作人员要求时请撤离。",
+ "Switch off the power at the meter first.": "先在电表处关掉电源。",
+ "Never cross flowing floodwater. Emergency: 112.": "切勿涉过流动的洪水。紧急电话：112。"
 };
