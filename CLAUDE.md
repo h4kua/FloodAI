@@ -218,6 +218,11 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   only bug fixes; the monthly validation task keeps running.
 
 ## Resolved
+- 2026-12-17 (branch `feat/zh-bilingual-ui`, local commit, not pushed or deployed): 中文 + English mode for the course's
+  user manual (the lecturer asks for a UI like "登录 login"). The language button now cycles ID -> EN -> 中文; in 中文 mode
+  the app runs in English and `lib/zhOverlay.js` puts the Chinese in front of every English text it knows ("首页 Home"),
+  from `lib/zhDictionary.js` (662 entries; `{1}` = any text, `{#1}` = a number). Unknown texts (post names, AI answers,
+  backend sentences) stay English. Leaving 中文 reloads the page. Test: `lib/zhOverlay.test.js`.
 - 2026-12-16 (348d258, deployed Fly + Vercel): the home map showed only part of the posts. `stations_summary` was cut to
   the 20 highest Siaga ratios (31 scored posts, so the 11 calmest never reached the map), `_valid_jakarta_lat` dropped
   Katulampa/Cibalok (-6.63/-6.65, bound was -6.6, now -6.75), and the map sat at zoom 12 in the DKI box at 58vh (coast and
