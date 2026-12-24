@@ -334,7 +334,7 @@ Bahasa Indonesia explanation and falls back to a static template on failure.
   Leaving Beranda with a map popup open threw `setMaxBounds` on the removed map (`PopupKeeper`, now guarded). Tentang and
   Riwayat still showed the layer's figures from before the 5.5 h retrain (0.786, Tinggi 76 % / 22 %, Sangat tinggi 84 %,
   threshold 80 %): now 0.789, 77 % / 23 %, 83 %, 79 % (Riwayat reads `LEVEL_FROM` = the bundle's lag-1 thresholds), as in
-  the thesis (rev 409). Vite's dev proxy lacked `/history`. README rewritten for v1.0; `context.md` marked historical.
+  the thesis (rev 409). Vite's dev proxy lacked `/history`. README rewritten for v1.0; `context.md` (now `docs/history/context.md`) marked historical.
 - 2026-12-03 (night, later): Siaga-2 floor tested, NOT served (`scripts/siaga2_floor_experiment.py`,
   `artifacts/reports/siaga2_floor_experiment.md`; asked after Waduk Kaja Ciracas reached Siaga 2 on 3 Dec at Sedang). Rule: a river
   post at Siaga 2 -> city at least Tinggi. Archive lag 1 (2019-2021 + 2025): 44 of 3,090 snapshots raised (flood that day 55 %,

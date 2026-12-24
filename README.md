@@ -114,7 +114,7 @@ Yang perlu dibaca dari tabel ini:
 
 Laporan lengkap ada di `artifacts/reports/` (`status_evaluation.md`, `decision_layer.md`, `daily_live_model.md`,
 `news_2026_retrospective.md`, `live_validation.md`). Riwayat temuan ada di [`CLAUDE.md`](CLAUDE.md).
-[`context.md`](context.md) menggambarkan keadaan 24 Oktober 2026, sebelum model harian dan lapisan terlatih.
+[`docs/history/context.md`](docs/history/context.md) menggambarkan keadaan 24 Oktober 2026, sebelum model harian dan lapisan terlatih.
 
 ---
 

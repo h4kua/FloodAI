@@ -175,7 +175,7 @@ def _markdown(result: dict) -> str:
         *rows,
         "",
         "- Data: bootstrap-proxy kecamatan-month rows (2020–2024); several features are proxies "
-        "(see context.md, *Model & evaluation*). No observed field labels exist yet.",
+        "(see docs/history/context.md, *Model & evaluation*). No observed field labels exist yet.",
         "- The by-year view trains on 2020–2022, picks the threshold on 2023 and tests on 2024 "
         "(few positives, so its intervals are wide).",
         "- PR-AUC no-skill baseline = share of flood rows in the test set.",
