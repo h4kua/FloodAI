@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-16T09:17+07:00",
+ "generated": "2026-12-22T15:31+07:00",
  "source": "detik.com (mengutip BPBD DKI)",
- "through": "2026-12-14",
+ "through": "2026-12-21",
  "days": {
   "2026-01-12": {
    "first": "09:43",
@@ -906,11 +906,95 @@
      "title": "Kebon Pala Jaktim Masih Banjir, Polisi Angkut Warga Pakai Perahu Karet",
      "url": "https://news.detik.com/berita/d-8800088/kebon-pala-jaktim-masih-banjir-polisi-angkut-warga-pakai-perahu-karet",
      "time": "08:46"
+    },
+    {
+     "title": "Pramono Ungkap Banjir di Jakarta 14 Desember Surut dalam 3 Jam",
+     "url": "https://news.detik.com/berita/d-8800200/pramono-ungkap-banjir-di-jakarta-14-desember-surut-dalam-3-jam",
+     "time": "10:20"
+    },
+    {
+     "title": "4 RT di Kampung Melayu Jaktim Masih Banjir Siang Ini, Tinggi Air Capai 40 Cm",
+     "url": "https://news.detik.com/berita/d-8800661/4-rt-di-kampung-melayu-jaktim-masih-banjir-siang-ini-tinggi-air-capai-40-cm",
+     "time": "14:24"
     }
    ],
    "areas": {
     "names": [
      "Kebon Pala",
+     "Kampung Melayu",
+     "Jakarta Timur",
+     "Jakarta Selatan"
+    ],
+    "from": "titles"
+   }
+  },
+  "2026-12-17": {
+   "first": "07:20",
+   "articles": [
+    {
+     "title": "Titik Banjir Jakarta Meluas Jadi 79 RT Pagi Ini, Tinggi Air Capai 2 Meter",
+     "url": "https://news.detik.com/berita/d-8801634/titik-banjir-jakarta-meluas-jadi-79-rt-pagi-ini-tinggi-air-capai-2-meter",
+     "time": "07:20"
+    },
+    {
+     "title": "Sejumlah Wilayah di Jaksel-Jaktim Masih Banjir, Ketinggian Air Capai 170 Cm",
+     "url": "https://news.detik.com/berita/d-8801831/sejumlah-wilayah-di-jaksel-jaktim-masih-banjir-ketinggian-air-capai-170-cm",
+     "time": "10:46"
+    },
+    {
+     "title": "Titik Banjir di Jakarta Berkurang, Kini Tersisa 43 RT",
+     "url": "https://news.detik.com/berita/d-8801907/titik-banjir-di-jakarta-berkurang-kini-tersisa-43-rt",
+     "time": "11:41"
+    }
+   ],
+   "areas": {
+    "names": [
+     "Pejaten Timur",
+     "Jakarta Selatan",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
+  },
+  "2026-12-19": {
+   "first": "08:06",
+   "articles": [
+    {
+     "title": "Warga di Kampung Melayu Jaktim Kebanjiran, Minta Tolong Polisi buat Evakuasi",
+     "url": "https://news.detik.com/berita/d-8804702/warga-di-kampung-melayu-jaktim-kebanjiran-minta-tolong-polisi-buat-evakuasi",
+     "time": "08:06"
+    },
+    {
+     "title": "31 RT di Jaktim Terendam Banjir Pagi Ini, Ketinggian Air Capai 75 Cm",
+     "url": "https://news.detik.com/berita/d-8804770/31-rt-di-jaktim-terendam-banjir-pagi-ini-ketinggian-air-capai-75-cm",
+     "time": "09:41"
+    },
+    {
+     "title": "Banjir di Kebon Pala Jaktim Belum Surut, Warga Tetap Beraktivitas",
+     "url": "https://news.detik.com/berita/d-8804829/banjir-di-kebon-pala-jaktim-belum-surut-warga-tetap-beraktivitas",
+     "time": "10:51"
+    }
+   ],
+   "areas": {
+    "names": [
+     "Kampung Melayu",
+     "Kebon Pala",
+     "Jakarta Timur"
+    ],
+    "from": "titles"
+   }
+  },
+  "2026-12-21": {
+   "first": "12:11",
+   "articles": [
+    {
+     "title": "Banjir Masih Terjadi di 2 RT Jaktim, Wilayah Lain Sudah Surut",
+     "url": "https://news.detik.com/berita/d-8807143/banjir-masih-terjadi-di-2-rt-jaktim-wilayah-lain-sudah-surut",
+     "time": "12:11"
+    }
+   ],
+   "areas": {
+    "names": [
      "Jakarta Timur"
     ],
     "from": "titles"
